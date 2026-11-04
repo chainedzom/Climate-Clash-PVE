@@ -1,0 +1,81 @@
+export type LocalizedText = { en: string; "zh-CN": string };
+export type BattleLog =
+  | { type: "start" }
+  | { type: "card" | "enemy"; round: number; name: string; amount?: number }
+  | { type: "ongoing"; amount: number };
+export interface EducationalReference {
+  title: string;
+  url: string;
+  sourceName: string;
+  description?: string;
+}
+export interface GlobalModifiers {
+  cardsDrawnPerTurn: number;
+  energyGainedPerTurn: number;
+  EPChangePerTurn: number;
+}
+export type CardEffect =
+  | { type: "ep" | "energy" | "draw"; amount: number }
+  | { type: "modifiers"; changes: Partial<GlobalModifiers> }
+  | { type: "delayed"; rounds: number; effect: { type: "ep"; amount: number } };
+export interface CardDefinition {
+  id: string;
+  name: string;
+  description: LocalizedText;
+  cost: number;
+  type: "normal" | "special";
+  effects: CardEffect[];
+  references: EducationalReference[];
+}
+export interface CardInstance {
+  instanceId: string;
+  definitionId: string;
+  usedRound: number | null;
+}
+export interface EnemyIntent {
+  id: string;
+  name: string;
+  description: LocalizedText;
+  epLoss: number;
+  references: EducationalReference[];
+}
+export interface LevelConfig {
+  id: string;
+  name: string;
+  description: LocalizedText;
+  maxRounds: number;
+  EPThreshold: number;
+  enemyId: string;
+  enemyActionSequence: string[];
+  sequenceEnd: "loop" | "stop";
+  startingDeck: string[];
+  initialHandSize: number;
+  initialEP: number;
+}
+export interface PlayerState {
+  energy: number;
+  hand: CardInstance[];
+  drawPile: CardInstance[];
+  discardPile: CardInstance[];
+  activeEffects: CardInstance[];
+}
+export interface EnemyState {
+  id: string;
+  intentIndex: number;
+}
+export type GameResult = "playing" | "victory" | "defeat";
+export interface GameState {
+  level: LevelConfig;
+  round: number;
+  ep: number;
+  player: PlayerState;
+  enemy: EnemyState;
+  modifiers: GlobalModifiers;
+  result: GameResult;
+  delayed: { dueRound: number; effect: { type: "ep"; amount: number } }[];
+  log: BattleLog[];
+}
+export type ActionResult<T> =
+  | { success: true; state: T }
+  | { success: false; error: string };
+export type RandomSource = () => number;

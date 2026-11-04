@@ -1,0 +1,273 @@
+import { describe, it, expect } from "vitest";
+import {
+  initializeBattle,
+  playCard,
+  endTurn,
+  shuffle,
+} from "../src/game/core/battle";
+import { level01 } from "../src/game/levels/level01";
+import {
+  GlobalEffectManager,
+  defaultModifiers,
+} from "../src/game/effects/GlobalEffectManager";
+import {
+  EnemyIntentManager,
+  intentManager,
+} from "../src/game/enemies/EnemyIntentManager";
+import { cards } from "../src/game/cards/definitions";
+import type { ActionResult, CardInstance } from "../src/game/types";
+const rng = () => 0.999;
+const initial = () => initializeBattle(level01, rng);
+function ok<T>(result: ActionResult<T>): T {
+  if (!result.success) throw new Error(result.error);
+  return result.state;
+}
+const instance = (id: string, index = 0): CardInstance => ({
+  definitionId: id,
+  instanceId: `test-${index}`,
+  usedRound: null,
+});
+describe("initialization and drawing", () => {
+  it("starts with three cards plus the first draw, 100 EP and four energy", () => {
+    const s = initial();
+    expect(s.round).toBe(1);
+    expect(s.ep).toBe(100);
+    expect(s.player.energy).toBe(4);
+    expect(s.player.hand).toHaveLength(4);
+    expect(s.player.drawPile).toHaveLength(4);
+    expect(s.modifiers).toEqual(defaultModifiers);
+  });
+  it("shuffles reproducibly without mutating the input", () => {
+    const input = [1, 2, 3, 4];
+    expect(shuffle(input, () => 0)).toEqual([2, 3, 4, 1]);
+    expect(input).toEqual([1, 2, 3, 4]);
+    expect(shuffle(input, rng)).toEqual(input);
+  });
+  it("retains cards when the hand is full and stops when piles are empty", () => {
+    const s = initial();
+    s.player.hand = Array.from({ length: 99 }, (_, i) =>
+      instance("Card_001", i),
+    );
+    const pile = structuredClone(s.player.drawPile);
+    const next = ok(endTurn(s, rng));
+    expect(next.player.hand).toHaveLength(99);
+    expect(next.player.drawPile).toEqual(pile);
+    s.player.hand = [];
+    s.player.drawPile = [];
+    s.player.discardPile = [];
+    expect(ok(endTurn(s, rng)).player.hand).toHaveLength(0);
+  });
+  it("reshuffles discard only when draw pile is empty", () => {
+    const s = initial();
+    s.player.drawPile = [];
+    s.player.discardPile = [instance("Card_001")];
+    const n = ok(endTurn(s, rng));
+    expect(n.player.hand).toHaveLength(5);
+    expect(n.player.discardPile).toHaveLength(0);
+  });
+});
+describe("cards and resources", () => {
+  it("retains normal cards, rejects reuse atomically and restores use next round", () => {
+    const s = initial(),
+      id = s.player.hand[0].instanceId;
+    const n = ok(playCard(s, id, rng));
+    expect(n.ep).toBe(112);
+    expect(n.player.energy).toBe(3);
+    expect(n.player.hand).toHaveLength(4);
+    const before = structuredClone(n);
+    expect(playCard(n, id, rng).success).toBe(false);
+    expect(n).toEqual(before);
+    expect(playCard(ok(endTurn(n, rng)), id, rng).success).toBe(true);
+    expect(s.ep).toBe(100);
+  });
+  it("allows same-name instances independently", () => {
+    let s = initial();
+    s.player.hand = [instance("Card_001", 1), instance("Card_001", 2)];
+    s = ok(playCard(s, "test-1"));
+    s = ok(playCard(s, "test-2"));
+    expect(s.ep).toBe(124);
+  });
+  it("moves special cards into the effects zone once", () => {
+    let s = initial();
+    const id = s.player.hand[1].instanceId;
+    s = ok(playCard(s, id));
+    expect(s.player.hand.some((c) => c.instanceId === id)).toBe(false);
+    expect(s.player.activeEffects).toHaveLength(1);
+    expect(s.modifiers.energyGainedPerTurn).toBe(5);
+    s = ok(endTurn(s, rng));
+    expect(s.player.energy).toBe(7);
+    expect(playCard(s, id).success).toBe(false);
+  });
+  it("rejects insufficient energy and nonexistent cards without mutation", () => {
+    const s = initial();
+    s.player.energy = 0;
+    const before = structuredClone(s);
+    expect(playCard(s, s.player.hand[0].instanceId).success).toBe(false);
+    expect(playCard(s, "missing").success).toBe(false);
+    expect(s).toEqual(before);
+  });
+  it("accumulates energy and caps both turn and card gains at 999", () => {
+    let s = initial();
+    expect(ok(endTurn(s, rng)).player.energy).toBe(8);
+    s.player.energy = 998;
+    s = ok(endTurn(s, rng));
+    expect(s.player.energy).toBe(999);
+    s.player.hand = [instance("Card_004")];
+    s = ok(playCard(s, "test-0", rng));
+    expect(s.player.energy).toBe(999);
+  });
+  it("draws through resource effects and modifies persistent EP/draw counts", () => {
+    let s = initial();
+    const count = s.player.hand.length;
+    s = ok(playCard(s, s.player.hand[3].instanceId, rng));
+    expect(s.player.hand).toHaveLength(count + 1);
+    s.player.hand = [instance("Card_005")];
+    s = ok(playCard(s, "test-0"));
+    expect(s.modifiers.cardsDrawnPerTurn).toBe(2);
+    expect(s.modifiers.EPChangePerTurn).toBe(105);
+  });
+  it("executes delayed effects at next turn start once", () => {
+    let s = initial();
+    s = ok(playCard(s, s.player.hand[2].instanceId));
+    expect(s.ep).toBe(100);
+    s = ok(endTurn(s, rng));
+    expect(s.ep).toBe(200);
+    expect(s.delayed).toHaveLength(0);
+    s = ok(endTurn(s, rng));
+    expect(s.ep).toBe(270);
+  });
+  it("rejects an entire card when a later modifier fails", () => {
+    const original = cards.Card_001;
+    cards.Card_001 = {
+      ...original,
+      effects: [
+        { type: "ep", amount: 12 },
+        { type: "modifiers", changes: { cardsDrawnPerTurn: -2 } },
+      ],
+    };
+    try {
+      const s = initial(),
+        before = structuredClone(s);
+      expect(playCard(s, s.player.hand[0].instanceId).success).toBe(false);
+      expect(s).toEqual(before);
+    } finally {
+      cards.Card_001 = original;
+    }
+  });
+});
+describe("global modifiers", () => {
+  it("applies valid changes and clips upper bounds", () => {
+    const result = ok(
+      GlobalEffectManager.modify(defaultModifiers, {
+        cardsDrawnPerTurn: 1000,
+        energyGainedPerTurn: 1000,
+        EPChangePerTurn: 1000,
+      }),
+    );
+    expect(result).toEqual({
+      cardsDrawnPerTurn: 999,
+      energyGainedPerTurn: 999,
+      EPChangePerTurn: 999,
+    });
+    expect(
+      ok(
+        GlobalEffectManager.modify(defaultModifiers, {
+          EPChangePerTurn: -1099,
+        }),
+      ).EPChangePerTurn,
+    ).toBe(-999);
+  });
+  it("rejects multi-attribute updates below any lower limit atomically", () => {
+    const before = { ...defaultModifiers };
+    expect(
+      GlobalEffectManager.modify(before, {
+        energyGainedPerTurn: 2,
+        cardsDrawnPerTurn: -2,
+      }).success,
+    ).toBe(false);
+    expect(
+      GlobalEffectManager.modify(before, { EPChangePerTurn: -1100 }).success,
+    ).toBe(false);
+    expect(before).toEqual(defaultModifiers);
+  });
+});
+describe("turns, intents and outcomes", () => {
+  it("previews the actual action and advances once per turn", () => {
+    const s = initial();
+    expect(intentManager(s).current()?.epLoss).toBe(20);
+    const n = ok(endTurn(s, rng));
+    expect(n.ep).toBe(180);
+    expect(n.round).toBe(2);
+    expect(n.enemy.intentIndex).toBe(1);
+    expect(intentManager(n).current()).toEqual(intentManager(s).next());
+  });
+  it("supports configurable loops, stops and alternate sequences", () => {
+    const manager = new EnemyIntentManager(["EnemyAction_003"], 1, "loop");
+    expect(manager.current()?.epLoss).toBe(40);
+    expect(
+      new EnemyIntentManager(["EnemyAction_003"], 1, "stop").current(),
+    ).toBeUndefined();
+    expect(
+      initializeBattle(
+        { ...level01, enemyActionSequence: ["EnemyAction_002"] },
+        rng,
+      ).enemy.intentIndex,
+    ).toBe(0);
+  });
+  it.each([
+    [180, "victory"],
+    [181, "defeat"],
+  ])(
+    "uses threshold %s after the final full settlement",
+    (threshold, result) => {
+      const s = initializeBattle(
+        { ...level01, maxRounds: 1, EPThreshold: threshold },
+        rng,
+      );
+      const n = ok(endTurn(s, rng));
+      expect(n.ep).toBe(180);
+      expect(n.result).toBe(result);
+      const before = structuredClone(n);
+      expect(endTurn(n).success).toBe(false);
+      expect(playCard(n, n.player.hand[0].instanceId).success).toBe(false);
+      expect(n).toEqual(before);
+    },
+  );
+  it("completes the five-round battle", () => {
+    let s = initial();
+    for (let i = 0; i < 5; i++) s = ok(endTurn(s, rng));
+    expect(s.round).toBe(5);
+    expect(s.result).toBe("victory");
+    expect(s.enemy.intentIndex).toBe(5);
+  });
+  it("fails immediately at zero from enemy action without later recovery", () => {
+    const s = initial();
+    s.ep = 20;
+    const n = ok(endTurn(s, rng));
+    expect(n.ep).toBe(0);
+    expect(n.result).toBe("defeat");
+    expect(n.round).toBe(1);
+  });
+  it("clamps negative EP and fails after ongoing damage", () => {
+    const s = initial();
+    s.modifiers.EPChangePerTurn = -999;
+    const n = ok(endTurn(s, rng));
+    expect(n.ep).toBe(0);
+    expect(n.result).toBe("defeat");
+  });
+  it("supports immediate negative card EP and delay defeat", () => {
+    const original = cards.Card_001;
+    try {
+      cards.Card_001 = { ...original, effects: [{ type: "ep", amount: -100 }] };
+      const s = initial();
+      expect(ok(playCard(s, s.player.hand[0].instanceId)).result).toBe(
+        "defeat",
+      );
+    } finally {
+      cards.Card_001 = original;
+    }
+    const s = initial();
+    s.delayed = [{ dueRound: 2, effect: { type: "ep", amount: -999 } }];
+    expect(ok(endTurn(s, rng)).result).toBe("defeat");
+  });
+});

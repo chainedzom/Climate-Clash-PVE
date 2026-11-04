@@ -1,0 +1,176 @@
+import type { BattleLog } from "../game/types";
+export type Language = "en" | "zh-CN";
+const en = {
+  subtitle: "UCSD · Environmental education card prototype",
+  version: "v0.1 · Placeholder content",
+  tagline: "ACT · PLAN · MAKE A LASTING IMPACT",
+  hero: "Make choices for the environment, one round at a time.",
+  intro:
+    "Play cards, plan your time, and see how your actions affect future rounds. This numbered prototype uses placeholder content and unbalanced values.",
+  start: "Start Game",
+  battleStatus: "Battle status",
+  round: "Round",
+  ep: "Environment Points (EP)",
+  threshold: "Victory threshold",
+  energy: "Available energy",
+  noAction: "No further action",
+  ended: "Battle ended",
+  locked: "Actions are locked. You can restart the battle.",
+  nextIntent: "Next intent",
+  none: "None",
+  references: "Educational references coming soon",
+  endTurn: "End Turn",
+  victory: "Victory",
+  defeat: "Defeat",
+  finalEP: "Final EP",
+  restart: "Restart",
+  hand: "Your hand",
+  drawPile: "Draw pile",
+  discardPile: "Discard pile",
+  normal: "Normal card",
+  special: "Special card",
+  details: "Card details",
+  instance: "Instance",
+  play: "Play card",
+  effects: "Global modifiers & active effects",
+  energyPerTurn: "Energy per turn",
+  drawPerTurn: "Cards per turn",
+  ongoingEP: "EP after enemy action",
+  active: "Active cards",
+  delayed: "Delayed effects",
+  log: "Battle log",
+  restartLevel: "Restart level",
+  rules: "Game rules",
+  concepts: "Game concepts & real-world meaning",
+  rulesBody:
+    "Start with 100 EP and three cards, then draw one extra card on round one. Gain 4 energy each turn; unused energy carries over. Normal cards stay in your hand and can be used once per instance per round. Special cards enter the active effects zone. Reshuffle the discard pile when the draw pile is empty; the hand limit is 99. After the enemy acts, apply the ongoing EP change, initially +100. EP ≤ 0 causes immediate defeat. After the final round fully resolves, EP ≥ the threshold wins. All content and values are placeholders.",
+  time: "Each round provisionally represents a quarter (four months); this wording awaits confirmation. Each turn still grants four energy.",
+  footer:
+    "Level 01 · Numbered prototype · More levels and educational references coming later",
+  gameEnded: "Game has ended",
+  alreadyUsed: "Already used this round",
+  insufficientEnergy: "Not enough energy",
+  cardNotInHand: "Card is not in your hand",
+  invalidModifier: "Global modifier is invalid or below its minimum",
+  unknownError: "This action could not be completed",
+};
+const zh: typeof en = {
+  subtitle: "UCSD · 环境教育卡牌原型",
+  version: "v0.1 · 占位内容",
+  tagline: "行动 · 规划 · 持续影响",
+  hero: "在有限的回合里，为环境做出选择。",
+  intro:
+    "使用卡牌、安排时间，观察行动如何影响后续回合。当前为编号占位关卡，数值尚未平衡。",
+  start: "开始游戏",
+  battleStatus: "战斗状态",
+  round: "回合",
+  ep: "环境点数 EP",
+  threshold: "胜利阈值",
+  energy: "可用能量",
+  noAction: "无后续行动",
+  ended: "战斗已结束",
+  locked: "所有操作已锁定，可重新开始。",
+  nextIntent: "下一意图",
+  none: "无",
+  references: "教育资料待补充",
+  endTurn: "结束回合",
+  victory: "胜利",
+  defeat: "失败",
+  finalEP: "最终 EP",
+  restart: "重新开始",
+  hand: "你的手牌",
+  drawPile: "抽牌堆",
+  discardPile: "弃牌堆",
+  normal: "普通卡",
+  special: "特殊卡",
+  details: "卡牌详情",
+  instance: "实例",
+  play: "使用卡牌",
+  effects: "全局效果与效果区",
+  energyPerTurn: "每轮能量",
+  drawPerTurn: "每轮抽牌",
+  ongoingEP: "敌人行动后 EP",
+  active: "持续卡牌",
+  delayed: "延迟效果",
+  log: "战斗记录",
+  restartLevel: "重新开始关卡",
+  rules: "游戏规则",
+  concepts: "概念与现实对应说明",
+  rulesBody:
+    "初始 EP 100、起始三张手牌，第一轮额外抽一张。每轮能量 +4，未使用能量保留。普通卡每实例每轮一次，使用后保留；特殊卡进入效果区。抽牌堆耗尽后重洗弃牌堆，手牌上限 99。敌人行动后结算持续 EP 变化，初值为 +100。EP ≤ 0 立即失败；最后一轮完整结算后 EP ≥ 阈值获胜。当前所有内容和数值均为占位。",
+  time: "每轮暂代表一个季度（四个月），表述待确认；每轮仍补充四点能量。",
+  footer: "Level 01 · 编号原型 · 后续关卡与真实教育资料待开发",
+  gameEnded: "游戏已经结束",
+  alreadyUsed: "本回合已使用",
+  insufficientEnergy: "能量不足",
+  cardNotInHand: "卡牌不在手牌中",
+  invalidModifier: "全局属性低于下限或数值无效",
+  unknownError: "无法完成此操作",
+};
+export const messages = { en, "zh-CN": zh };
+export const concepts = {
+  en: [
+    [
+      "Level enemy",
+      "Groups, organizations, or entities that harm the environment",
+    ],
+    ["Playable character", "Ordinary people trying to improve the environment"],
+    ["Player cards", "Actions with positive environmental impacts"],
+    ["Enemy actions", "Actions with negative environmental impacts"],
+    ["Enemy turn", "Time between harmful environmental actions"],
+    ["Card energy cost", "Time required to carry out an environmental action"],
+    ["Player turn", "A period for planning environmental action"],
+    ["Energy gained each turn", "New time resources available in each period"],
+    ["Acquiring cards", "Learning new ways to improve the environment"],
+    [
+      "Environment Points",
+      "Environmental impact accumulated from environmental issues",
+    ],
+    [
+      "Global effects",
+      "Lasting impacts on environmental change or the ability to act",
+    ],
+  ],
+  "zh-CN": [
+    ["关卡敌人", "对环境产生不利影响的群体、组织或实体"],
+    ["可操作角色", "尝试改善环境的普通群众"],
+    ["玩家卡牌", "对环境产生正面影响的行为"],
+    ["敌人行动", "对环境产生不利影响的行为"],
+    ["敌人回合", "不利环境行为之间的时间间隔"],
+    ["卡牌能量消耗", "执行环境措施需要付出的时间成本"],
+    ["玩家回合", "安排环境改善行动的时间周期"],
+    ["每回合补充能量", "一个周期内可投入的新时间资源"],
+    ["获取卡牌", "了解到新的环境改善措施"],
+    ["环境点数", "环境问题累积造成的环境影响"],
+    ["全局效果", "对后续环境变化或行动能力的持续影响"],
+  ],
+};
+export const signed = (value: number) => `${value >= 0 ? "+" : ""}${value}`;
+export function formatLog(entry: BattleLog, language: Language): string {
+  const chinese = language === "zh-CN";
+  switch (entry.type) {
+    case "start":
+      return chinese ? "战斗开始" : "Battle started";
+    case "card":
+      return chinese
+        ? `第 ${entry.round} 轮：使用 ${entry.name}`
+        : `Round ${entry.round}: played ${entry.name}`;
+    case "enemy":
+      return chinese
+        ? `第 ${entry.round} 轮：${entry.name}，EP −${entry.amount}`
+        : `Round ${entry.round}: ${entry.name}, EP −${entry.amount}`;
+    case "ongoing":
+      return chinese
+        ? `持续效果：EP ${signed(entry.amount)}`
+        : `Ongoing effects: EP ${signed(entry.amount)}`;
+  }
+}
+export function initialLanguage(): Language {
+  try {
+    return localStorage.getItem("climate-clash-language") === "zh-CN"
+      ? "zh-CN"
+      : "en";
+  } catch {
+    return "en";
+  }
+}

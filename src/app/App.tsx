@@ -1,0 +1,242 @@
+import { useEffect, useState } from "react";
+import type { ActionResult, GameState } from "../game/types";
+import {
+  initializeBattle,
+  playCard,
+  endTurn,
+  cardUnavailable,
+} from "../game/core/battle";
+import { cards } from "../game/cards/definitions";
+import { level01 } from "../game/levels/level01";
+import { intentManager } from "../game/enemies/EnemyIntentManager";
+import { concepts, formatLog, initialLanguage, messages, signed } from "./i18n";
+import type { Language } from "./i18n";
+export default function App() {
+  const [state, setState] = useState<GameState | null>(null),
+    [error, setError] = useState("");
+  const [language, setLanguage] = useState<Language>(initialLanguage);
+  const t = messages[language];
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+  const changeLanguage = (value: Language) => {
+    setLanguage(value);
+    try {
+      localStorage.setItem("climate-clash-language", value);
+    } catch {
+      /* Language switching works even when storage is unavailable. */
+    }
+  };
+  const errorText = (code: string) =>
+    t[code as keyof typeof t] ?? t.unknownError;
+  const start = () => {
+    setState(initializeBattle(level01));
+    setError("");
+  };
+  const act = (result: ActionResult<GameState>) => {
+    if (result.success) {
+      setState(result.state);
+      setError("");
+    } else setError(result.error);
+  };
+  const intent = state ? intentManager(state) : null;
+  return (
+    <main>
+      <header>
+        <div>
+          <p className="eyebrow">{t.subtitle}</p>
+          <h1>Climate Clash</h1>
+        </div>
+        <div className="header-controls">
+          <label className="language-picker">
+            {language === "en" ? "Language" : "语言"}
+            <select
+              aria-label={language === "en" ? "Language" : "语言"}
+              value={language}
+              onChange={(event) =>
+                changeLanguage(event.target.value as Language)
+              }
+            >
+              <option value="en" lang="en">
+                English
+              </option>
+              <option value="zh-CN" lang="zh-CN">
+                简体中文
+              </option>
+            </select>
+          </label>
+          <span className="badge">{t.version}</span>
+        </div>
+      </header>
+      {!state ? (
+        <section className="hero">
+          <p className="eyebrow">{t.tagline}</p>
+          <h2>{t.hero}</h2>
+          <p>{t.intro}</p>
+          <button onClick={start}>{t.start}</button>
+        </section>
+      ) : (
+        <>
+          <section className="stats" aria-label={t.battleStatus}>
+            <div>
+              <small>{state.level.name}</small>
+              <strong>
+                {t.round} {state.round} / {state.level.maxRounds}
+              </strong>
+            </div>
+            <div>
+              <small>{t.ep}</small>
+              <strong aria-live="polite">{state.ep}</strong>
+            </div>
+            <div>
+              <small>{t.threshold}</small>
+              <strong>≥ {state.level.EPThreshold}</strong>
+            </div>
+            <div>
+              <small>{t.energy}</small>
+              <strong>
+                {state.player.energy} <small>/ 999</small>
+              </strong>
+            </div>
+          </section>
+          <section className="arena">
+            <div className="enemy-icon" aria-hidden="true">
+              ◇
+            </div>
+            <div>
+              <p className="eyebrow">{state.enemy.id}</p>
+              <h2>
+                {state.result === "playing"
+                  ? (intent?.current()?.name ?? t.noAction)
+                  : t.ended}
+              </h2>
+              <p>
+                {state.result === "playing"
+                  ? intent?.current()?.description[language]
+                  : t.locked}
+              </p>
+              <small>
+                {t.nextIntent}: {intent?.next()?.name ?? t.none} ·{" "}
+                {t.references}
+              </small>
+            </div>
+            <button
+              disabled={state.result !== "playing"}
+              onClick={() => act(endTurn(state))}
+            >
+              {t.endTurn} →
+            </button>
+          </section>
+          {state.result !== "playing" && (
+            <section className="result" role="status">
+              <h2>{state.result === "victory" ? t.victory : t.defeat}</h2>
+              <p>
+                {t.finalEP}: {state.ep} · {t.threshold} ≥{" "}
+                {state.level.EPThreshold}
+              </p>
+              <button onClick={start}>{t.restart}</button>
+            </section>
+          )}
+          <section>
+            <div className="section-title">
+              <h2>
+                {t.hand} <small>{state.player.hand.length} / 99</small>
+              </h2>
+              <span>
+                {t.drawPile} {state.player.drawPile.length} · {t.discardPile}{" "}
+                {state.player.discardPile.length}
+              </span>
+            </div>
+            <div className="cards">
+              {state.player.hand.map((instance) => {
+                const card = cards[instance.definitionId],
+                  reason = cardUnavailable(state, instance);
+                return (
+                  <article className="card" key={instance.instanceId}>
+                    <div className="section-title">
+                      <span className="badge">
+                        {card.type === "normal" ? t.normal : t.special}
+                      </span>
+                      <b className="cost">{card.cost}</b>
+                    </div>
+                    <h3>{card.name}</h3>
+                    <p>{card.description[language]}</p>
+                    <details>
+                      <summary>{t.details}</summary>
+                      <small>
+                        {t.instance}: {instance.instanceId}
+                        <br />
+                        {t.references}
+                      </small>
+                    </details>
+                    <button
+                      disabled={!!reason}
+                      onClick={() => act(playCard(state, instance.instanceId))}
+                    >
+                      {reason ? errorText(reason) : t.play}
+                    </button>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+          <p role="alert">{error ? errorText(error) : ""}</p>
+          <section className="effects">
+            <h2>{t.effects}</h2>
+            <p>
+              {t.energyPerTurn} +{state.modifiers.energyGainedPerTurn} ·{" "}
+              {t.drawPerTurn} {state.modifiers.cardsDrawnPerTurn} ·{" "}
+              {t.ongoingEP} {signed(state.modifiers.EPChangePerTurn)}
+            </p>
+            <p>
+              {t.active}:{" "}
+              {state.player.activeEffects
+                .map((card) => cards[card.definitionId].name)
+                .join(", ") || t.none}
+            </p>
+            <p>
+              {t.delayed}:{" "}
+              {state.delayed
+                .map((item) =>
+                  language === "en"
+                    ? `Start of round ${item.dueRound}: EP ${signed(item.effect.amount)}`
+                    : `第 ${item.dueRound} 轮开始 EP ${signed(item.effect.amount)}`,
+                )
+                .join("; ") || t.none}
+            </p>
+          </section>
+          <details>
+            <summary>{t.log}</summary>
+            <ol>
+              {state.log.map((entry, i) => (
+                <li key={i}>{formatLog(entry, language)}</li>
+              ))}
+            </ol>
+          </details>
+          <button className="secondary" onClick={start}>
+            {t.restartLevel}
+          </button>
+        </>
+      )}
+      <aside>
+        <details>
+          <summary>{t.rules}</summary>
+          <p>{t.rulesBody}</p>
+        </details>
+        <details>
+          <summary>{t.concepts}</summary>
+          <dl>
+            {concepts[language].map(([term, description]) => (
+              <div key={term}>
+                <dt>{term}</dt>
+                <dd>{description}</dd>
+              </div>
+            ))}
+          </dl>
+          <p>{t.time}</p>
+        </details>
+      </aside>
+      <footer>{t.footer}</footer>
+    </main>
+  );
+}
