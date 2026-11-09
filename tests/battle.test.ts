@@ -36,6 +36,7 @@ describe("initialization and drawing", () => {
     expect(s.player.hand).toHaveLength(4);
     expect(s.player.drawPile).toHaveLength(4);
     expect(s.modifiers).toEqual(defaultModifiers);
+    expect(s.modifiers.EPChangePerTurn).toBe(0);
   });
   it("shuffles reproducibly without mutating the input", () => {
     const input = [1, 2, 3, 4];
@@ -124,17 +125,17 @@ describe("cards and resources", () => {
     s.player.hand = [instance("Card_005")];
     s = ok(playCard(s, "test-0"));
     expect(s.modifiers.cardsDrawnPerTurn).toBe(2);
-    expect(s.modifiers.EPChangePerTurn).toBe(105);
+    expect(s.modifiers.EPChangePerTurn).toBe(5);
   });
   it("executes delayed effects at next turn start once", () => {
     let s = initial();
     s = ok(playCard(s, s.player.hand[2].instanceId));
     expect(s.ep).toBe(100);
     s = ok(endTurn(s, rng));
-    expect(s.ep).toBe(200);
+    expect(s.ep).toBe(100);
     expect(s.delayed).toHaveLength(0);
     s = ok(endTurn(s, rng));
-    expect(s.ep).toBe(270);
+    expect(s.ep).toBe(70);
   });
   it("rejects an entire card when a later modifier fails", () => {
     const original = cards.Card_001;
@@ -172,7 +173,7 @@ describe("global modifiers", () => {
     expect(
       ok(
         GlobalEffectManager.modify(defaultModifiers, {
-          EPChangePerTurn: -1099,
+          EPChangePerTurn: -999,
         }),
       ).EPChangePerTurn,
     ).toBe(-999);
@@ -186,7 +187,7 @@ describe("global modifiers", () => {
       }).success,
     ).toBe(false);
     expect(
-      GlobalEffectManager.modify(before, { EPChangePerTurn: -1100 }).success,
+      GlobalEffectManager.modify(before, { EPChangePerTurn: -1000 }).success,
     ).toBe(false);
     expect(before).toEqual(defaultModifiers);
   });
@@ -196,7 +197,7 @@ describe("turns, intents and outcomes", () => {
     const s = initial();
     expect(intentManager(s).current()?.epLoss).toBe(20);
     const n = ok(endTurn(s, rng));
-    expect(n.ep).toBe(180);
+    expect(n.ep).toBe(80);
     expect(n.round).toBe(2);
     expect(n.enemy.intentIndex).toBe(1);
     expect(intentManager(n).current()).toEqual(intentManager(s).next());
@@ -215,8 +216,8 @@ describe("turns, intents and outcomes", () => {
     ).toBe(0);
   });
   it.each([
-    [180, "victory"],
-    [181, "defeat"],
+    [100, "victory"],
+    [101, "defeat"],
   ])(
     "uses threshold %s after the final full settlement",
     (threshold, result) => {
@@ -224,8 +225,9 @@ describe("turns, intents and outcomes", () => {
         { ...level01, maxRounds: 1, EPThreshold: threshold },
         rng,
       );
+      s.modifiers.EPChangePerTurn = 20;
       const n = ok(endTurn(s, rng));
-      expect(n.ep).toBe(180);
+      expect(n.ep).toBe(100);
       expect(n.result).toBe(result);
       const before = structuredClone(n);
       expect(endTurn(n).success).toBe(false);
@@ -235,14 +237,17 @@ describe("turns, intents and outcomes", () => {
   );
   it("completes the five-round battle", () => {
     let s = initial();
+    s.ep = 250;
     for (let i = 0; i < 5; i++) s = ok(endTurn(s, rng));
     expect(s.round).toBe(5);
+    expect(s.ep).toBe(110);
     expect(s.result).toBe("victory");
     expect(s.enemy.intentIndex).toBe(5);
   });
   it("fails immediately at zero from enemy action without later recovery", () => {
     const s = initial();
     s.ep = 20;
+    s.modifiers.EPChangePerTurn = 100;
     const n = ok(endTurn(s, rng));
     expect(n.ep).toBe(0);
     expect(n.result).toBe("defeat");

@@ -3,13 +3,22 @@
 面向 UCSD 学生和周边居民的环境教育卡牌策略网页原型，以有限回合行动展示个人行动与持续环境影响的关系。当前已完成可游玩的编号占位原型，核心规则与界面流程已通过自动化测试。
 
 ## 规则
-初始EP100，三张起始手牌并在第一轮额外抽一张；每轮能量+4并累积，上限999；手牌上限99。普通卡保留、每轮可使用一次，特殊卡进入效果区。敌人按序行动，然后结算持续EP变化（初值100）。EP≤0立即失败，否则最后完整回合EP≥关卡阈值获胜。
+初始EP100，三张起始手牌并在第一轮额外抽一张；每轮能量+4并累积，上限999；手牌上限99。普通卡保留、每轮可使用一次，特殊卡进入效果区。敌人按序行动，然后结算持续EP变化（初值0）。EP≤0立即失败，否则最后完整回合EP≥关卡阈值获胜。
 
 ## 技术和目录
 React、TypeScript、Vite、Vitest、React Testing Library、ESLint、npm。src/game 下 types、cards、levels、enemies、effects、core 分离类型、数据与规则；src/app 放界面；tests 放测试；public 放静态资源。
 
 ## 安装与运行
-安装 Node.js 后执行 `npm install`、`npm run dev`。验证命令：`npm run test`、`npm run lint`、`npm run build`；生产预览：`npm run preview`。
+安装 Node.js 后执行 `npm ci` 安装依赖，执行 `npm run dev` 启动开发服务器。生产预览使用 `npm run preview`。
+
+## 手动运行测试
+
+在项目根目录安装依赖后，按需执行以下命令。
+
+- `npm test` 运行全部核心单元测试和 React 界面测试。
+- `npm test -- tests/battle.test.ts` 只运行核心单元测试。将文件路径换成 `tests/App.test.tsx` 可单独运行界面测试。
+- `npm run test:coverage` 运行全部测试，并在终端输出 `src/` 中 TypeScript 和 TSX 文件的覆盖率。用浏览器打开 `coverage/index.html` 可查看逐文件报告和未覆盖的代码。
+- `npm run lint` 检查代码规范，`npm run build` 验证类型检查和生产构建。
 
 ## Vercel
 未来通过 Vercel 导入仓库，选择 Vite，构建命令 npm run build，输出 dist。本次不执行部署。不含账户、密钥或后端。
@@ -36,8 +45,10 @@ src/
     effects/     全局效果管理类
   main.tsx
 tests/           规则与交互测试
-public/          静态资源预留
+public/cards/    按卡牌定义编号命名的卡图
 ```
+
+每张手牌的名称下方预留 16:9 的卡图区域。当前 `Card_001.svg` 至 `Card_005.svg` 均为空白占位图。替换 `public/cards/` 下的同名 SVG 即可更新卡图，同一编号的多个手牌实例共用对应图片。
 
 核心函数克隆状态后执行操作，失败返回明确错误，输入状态保持不变。敌人行动后先检查EP归零，再结算持续变化；归零不能被同轮后续正向效果挽救。特殊卡持续修正永久生效；延迟效果按卡牌使用回合加延迟轮数在回合开始触发。末轮后尚未到期的延迟效果不额外执行。后续关卡可通过独立配置扩展，当前不提供关卡选择界面。
 

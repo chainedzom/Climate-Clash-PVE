@@ -9,6 +9,18 @@ afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
 });
+it("reserves an art slot for each hand card with its own definition's image", () => {
+  const { container } = render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+  fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
+  const images = container.querySelectorAll(".card img");
+  expect(Array.from(images, (image) => image.getAttribute("src"))).toEqual(
+    ["Card_001", "Card_002", "Card_003", "Card_004", "Card_005"].map(
+      (id) => `${import.meta.env.BASE_URL}cards/${id}.svg`,
+    ),
+  );
+  for (const image of images) expect(image).toHaveAttribute("alt", "");
+});
 it("defaults to English, completes and restarts a battle", () => {
   render(<App />);
   expect(document.documentElement.lang).toBe("en");
@@ -16,9 +28,9 @@ it("defaults to English, completes and restarts a battle", () => {
   fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
   expect(screen.getByText("Immediately gain 12 EP.")).toBeInTheDocument();
   expect(screen.getByText("Placeholder action: EP −20")).toBeInTheDocument();
-  for (let i = 0; i < 5; i++)
+  for (let i = 0; i < 4; i++)
     fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
-  expect(screen.getByRole("heading", { name: "Victory" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Defeat" })).toBeInTheDocument();
   expect(screen.getByRole("button", { name: /End Turn/ })).toBeDisabled();
   fireEvent.click(screen.getByRole("button", { name: "Restart" }));
   expect(screen.getByText("Round 1 / 5")).toBeInTheDocument();
@@ -37,12 +49,12 @@ it("switches all battle text and past logs without losing battle progress", () =
   });
   expect(document.documentElement.lang).toBe("zh-CN");
   expect(screen.getByText("回合 2 / 5")).toBeInTheDocument();
-  expect(screen.getByText("192")).toBeInTheDocument();
+  expect(screen.getByText("92")).toBeInTheDocument();
   expect(screen.getByText("立即增加 12 EP。")).toBeInTheDocument();
   expect(screen.getByText("占位行为：EP −30")).toBeInTheDocument();
   fireEvent.click(screen.getByText("战斗记录"));
   expect(screen.getByText("第 1 轮：使用 Card_001")).toBeInTheDocument();
-  expect(screen.getByText("持续效果：EP +100")).toBeInTheDocument();
+  expect(screen.getByText("持续效果：EP +0")).toBeInTheDocument();
   fireEvent.change(screen.getByRole("combobox", { name: "语言" }), {
     target: { value: "en" },
   });
@@ -65,7 +77,7 @@ it("supports a complete Chinese battle and localized disabled reasons", () => {
   expect(screen.getByRole("button", { name: "本回合已使用" })).toBeDisabled();
   for (let i = 0; i < 5; i++)
     fireEvent.click(screen.getByRole("button", { name: /结束回合/ }));
-  expect(screen.getByRole("heading", { name: "胜利" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "失败" })).toBeInTheDocument();
   for (const button of screen.getAllByRole("button", { name: "游戏已经结束" }))
     expect(button).toBeDisabled();
 });
