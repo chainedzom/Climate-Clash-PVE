@@ -160,6 +160,11 @@ export default function App() {
                       <b className="cost">{card.cost}</b>
                     </div>
                     <h3>{card.name}</h3>
+                    <img
+                      className="card-art"
+                      src={`${import.meta.env.BASE_URL}cards/${card.id}.svg`}
+                      alt=""
+                    />
                     <p>{card.description[language]}</p>
                     <details>
                       <summary>{t.details}</summary>

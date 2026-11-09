@@ -78,3 +78,41 @@
 - Test Results: 26 tests passed in 2 files; lint passed; TypeScript and production build passed.
 - Status: Complete.
 - Notes: Formatting-only change; runtime behavior and game values were not intentionally changed.
+
+## Task 005 — Player card art placeholders
+
+- Start Time: 2026-11-09 (exact task start unavailable)
+- End Time: 2026-11-09 (exact task end unavailable)
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Reserve a responsive art slot on each hand card and load blank SVG assets by card definition ID.
+- Files Created: public/cards/Card_001.svg through public/cards/Card_005.svg.
+- Files Modified: src/app/App.tsx; src/app/styles.css; tests/App.test.tsx; README.md; Stages.md; Agent_Usage_Log.md.
+- Tests Executed: npm run test; npm run lint; npm run build; compared built SVG hashes with source assets.
+- Test Results: Art mapping test passed. Full suite reported 17 passing and 10 failing tests. The branch already sets the default per-turn EP change to 0, while the failing tests expect behavior based on 100. Lint and build passed. All five built assets matched their sources.
+- Status: Card art placeholders complete.
+- Notes: The 16:9 aspect ratio is provisional. Final artwork and real-browser visual verification remain outstanding.
+
+## Task 006 — Align EP tests and add coverage reporting
+
+- Start Time: 2026-11-09 (exact task start unavailable)
+- End Time: 2026-11-09 (exact task end unavailable)
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Align core and UI tests with the user-confirmed zero default per-turn EP change, and document a local test and coverage workflow.
+- Files Created: None tracked. The coverage command generates coverage/index.html and related report files.
+- Files Modified: tests/battle.test.ts; tests/App.test.tsx; package.json; package-lock.json; vite.config.ts; eslint.config.js; .gitignore; src/app/i18n.ts; AGENTS.md; DataPath.md; README.md; Stages.md; Agent_Usage_Log.md.
+- Tests Executed: npm run test:coverage; npm run lint; npm run build.
+- Test Results: All 27 tests passed. V8 reported 89.17% statements, 90.78% branches, 93.10% functions, and 89.17% lines. Lint and build passed.
+- Status: Complete.
+- Notes: The English and Simplified Chinese rules text now reflects the existing runtime default. The coverage scope is TypeScript and TSX under src/.

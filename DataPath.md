@@ -26,7 +26,7 @@
 | 第一回合额外正常抽牌 | 1 张 | `src/game/effects/GlobalEffectManager.ts` 的 `defaultModifiers.cardsDrawnPerTurn`；`initializeBattle` 调用回合开始逻辑 |
 | 后续每回合抽牌数 | 1 张 | 同上；`src/game/core/battle.ts` 的 `beginRound` 执行，卡牌可通过全局修正改变 |
 | 每回合能量 | 4 点 | `src/game/effects/GlobalEffectManager.ts` 的 `defaultModifiers.energyGainedPerTurn`；`beginRound` 增加并限制上限 |
-| 初始每回合 EP 变化 | 100 | `src/game/effects/GlobalEffectManager.ts` 的 `defaultModifiers.EPChangePerTurn`；`endTurn` 在敌人行动后结算 |
+| 初始每回合 EP 变化 | 0 | `src/game/effects/GlobalEffectManager.ts` 的 `defaultModifiers.EPChangePerTurn`；`endTurn` 在敌人行动后结算 |
 | 能量上限 | 999 | `src/game/core/battle.ts` 的 `beginRound` 和效果执行逻辑 |
 | 手牌上限 | 99 | `src/game/core/battle.ts` 的 `draw` |
 | 全局抽牌/能量下限 | 0 | `src/game/effects/GlobalEffectManager.ts` 的 `GlobalEffectManager.modify` |
