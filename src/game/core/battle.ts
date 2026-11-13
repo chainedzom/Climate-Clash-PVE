@@ -4,6 +4,7 @@ import type {
   CardInstance,
   GameState,
   LevelConfig,
+  ModifierSource,
   RandomSource,
 } from "../types";
 import { cards } from "../cards/definitions";
@@ -85,6 +86,7 @@ export function initializeBattle(
     },
     enemy: { id: level.enemyId, intentIndex: 0 },
     modifiers: { ...defaultModifiers },
+    modifierSources: [],
     delayed: [],
     log: [{ type: "start" }],
   };
@@ -105,6 +107,7 @@ function applyEffect(
   state: GameState,
   effect: CardEffect,
   random: RandomSource,
+  source: ModifierSource,
 ): string | null {
   switch (effect.type) {
     case "ep":
@@ -117,15 +120,8 @@ function applyEffect(
     case "draw":
       draw(state, effect.amount, random);
       break;
-    case "modifiers": {
-      const result = GlobalEffectManager.modify(
-        state.modifiers,
-        effect.changes,
-      );
-      if (!result.success) return result.error;
-      state.modifiers = result.state;
-      break;
-    }
+    case "modifiers":
+      return GlobalEffectManager.apply(state, effect.changes, source);
     case "delayed":
       state.delayed.push({
         dueRound: state.round + effect.rounds,
@@ -160,7 +156,10 @@ export function playCard(
     state.player.activeEffects.push(played);
   }
   for (const effect of definition.effects) {
-    const issue = applyEffect(state, effect, random);
+    const issue = applyEffect(state, effect, random, {
+      kind: "card",
+      id: definition.id,
+    });
     if (issue) return { success: false, error: issue };
     if (state.result !== "playing") break;
   }
@@ -187,6 +186,13 @@ export function endTurn(
   }
   state.enemy.intentIndex = manager.advance();
   if (state.result !== "playing") return { success: true, state };
+  if (intent?.modifierChanges) {
+    const issue = GlobalEffectManager.apply(state, intent.modifierChanges, {
+      kind: "enemy",
+      id: intent.id,
+    });
+    if (issue) return { success: false, error: issue };
+  }
   changeEP(state, state.modifiers.EPChangePerTurn);
   state.log.push({ type: "ongoing", amount: state.modifiers.EPChangePerTurn });
   if (state.result !== "playing") return { success: true, state };

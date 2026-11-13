@@ -1,6 +1,7 @@
-import { fireEvent, render, screen, cleanup } from "@testing-library/react";
+import { fireEvent, render, screen, cleanup, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import App from "../src/app/App";
+import { enemyActions } from "../src/game/enemies/EnemyIntentManager";
 beforeEach(() => {
   localStorage.clear();
   vi.spyOn(Math, "random").mockReturnValue(0.999);
@@ -8,6 +9,36 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+});
+it("shows modifier artwork in the effects area when its source first applies", () => {
+  const original = enemyActions.EnemyAction_001;
+  enemyActions.EnemyAction_001 = {
+    ...original,
+    modifierChanges: { EPChangePerTurn: 5 },
+  };
+  try {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+    const artwork = screen.getByRole("list", { name: "Global modifier artwork" });
+    expect(artwork).toBeEmptyDOMElement();
+    fireEvent.click(
+      within(screen.getByText("Card_002").closest("article")!).getByRole(
+        "button",
+        { name: "Play card" },
+      ),
+    );
+    fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
+    expect(
+      within(artwork).getAllByAltText("").map((image) => image.getAttribute("src")),
+    ).toEqual([
+      `${import.meta.env.BASE_URL}cards/Card_002.svg`,
+      `${import.meta.env.BASE_URL}enemy-actions/EnemyAction_001.svg`,
+    ]);
+    fireEvent.click(screen.getByRole("button", { name: "Restart level" }));
+    expect(artwork).toBeEmptyDOMElement();
+  } finally {
+    enemyActions.EnemyAction_001 = original;
+  }
 });
 it("reserves an art slot for each hand card with its own definition's image", () => {
   const { container } = render(<App />);

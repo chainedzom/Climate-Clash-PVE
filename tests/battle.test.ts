@@ -12,6 +12,7 @@ import {
 } from "../src/game/effects/GlobalEffectManager";
 import {
   EnemyIntentManager,
+  enemyActions,
   intentManager,
 } from "../src/game/enemies/EnemyIntentManager";
 import { cards } from "../src/game/cards/definitions";
@@ -157,6 +158,49 @@ describe("cards and resources", () => {
   });
 });
 describe("global modifiers", () => {
+  it("records a card definition once even when another copy changes a modifier", () => {
+    let s = initial();
+    s.player.hand = [instance("Card_002", 1), instance("Card_002", 2)];
+    s = ok(playCard(s, "test-1"));
+    s = ok(playCard(s, "test-2"));
+    expect(s.modifiers.energyGainedPerTurn).toBe(6);
+    expect(s.modifierSources).toEqual([{ kind: "card", id: "Card_002" }]);
+  });
+
+  it("skips capped modifier changes when recording artwork sources", () => {
+    const s = initial();
+    s.modifiers.energyGainedPerTurn = 999;
+    const next = ok(playCard(s, s.player.hand[1].instanceId));
+    expect(next.player.activeEffects).toHaveLength(1);
+    expect(next.modifierSources).toEqual([]);
+  });
+
+  it("records an enemy action once and applies its changes on each use", () => {
+    const original = enemyActions.EnemyAction_001;
+    enemyActions.EnemyAction_001 = {
+      ...original,
+      modifierChanges: { EPChangePerTurn: 5 },
+    };
+    try {
+      const s = initializeBattle(
+        { ...level01, enemyActionSequence: [original.id] },
+        rng,
+      );
+      const first = ok(endTurn(s, rng));
+      expect(first.ep).toBe(85);
+      const second = ok(endTurn(first, rng));
+      expect(second.ep).toBe(75);
+      expect(second.modifierSources).toEqual([{ kind: "enemy", id: original.id }]);
+
+      enemyActions.EnemyAction_001.modifierChanges = { cardsDrawnPerTurn: -2 };
+      const before = structuredClone(second);
+      expect(endTurn(second, rng)).toEqual({ success: false, error: "invalidModifier" });
+      expect(second).toEqual(before);
+    } finally {
+      enemyActions.EnemyAction_001 = original;
+    }
+  });
+
   it("applies valid changes and clips upper bounds", () => {
     const result = ok(
       GlobalEffectManager.modify(defaultModifiers, {

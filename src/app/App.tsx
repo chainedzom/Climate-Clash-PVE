@@ -199,6 +199,18 @@ export default function App() {
                 .map((card) => cards[card.definitionId].name)
                 .join(", ") || t.none}
             </p>
+            <ul className="effect-art-list" aria-label={t.effectArt}>
+              {state.modifierSources.map(({ kind, id }) => (
+                <li key={`${kind}:${id}`}>
+                  <img
+                    className="card-art"
+                    src={`${import.meta.env.BASE_URL}${kind === "card" ? "cards" : "enemy-actions"}/${id}.svg`}
+                    alt=""
+                  />
+                  <small>{id}</small>
+                </li>
+              ))}
+            </ul>
             <p>
               {t.delayed}:{" "}
               {state.delayed

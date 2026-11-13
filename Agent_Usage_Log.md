@@ -116,3 +116,22 @@
 - Test Results: All 27 tests passed. V8 reported 89.17% statements, 90.78% branches, 93.10% functions, and 89.17% lines. Lint and build passed.
 - Status: Complete.
 - Notes: The English and Simplified Chinese rules text now reflects the existing runtime default. The coverage scope is TypeScript and TSX under src/.
+
+## Task 007 — Global modifier artwork
+
+- Start Time: 2026-11-12
+- End Time: 2026-11-12
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Reserve artwork space in the effects area and show one image per card definition or enemy action after its first effective global modifier change in each battle.
+- Files Created: public/enemy-actions/EnemyAction_001.svg through EnemyAction_003.svg.
+- Files Modified: src/game/types/index.ts, src/game/effects/GlobalEffectManager.ts, src/game/core/battle.ts, src/app/App.tsx, src/app/i18n.ts, src/app/styles.css, tests/battle.test.ts, tests/App.test.tsx, README.md, Stages.md, and Agent_Usage_Log.md.
+- Tests Executed: npm run test, npm run lint, and npm run build.
+- Test Results: All 31 tests passed. Lint and production build passed. The production output includes all three blank enemy action images.
+- Status: Complete.
+- Notes: Enemy modifier changes were exercised with test fixtures. Existing enemy actions have no configured modifier changes. Final enemy artwork remains pending.

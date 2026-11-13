@@ -9,3 +9,15 @@
   background: #fff;
   border: 1px solid #bdcfc2;
 }
+
+.effect-art-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  min-height: 88px;
+  margin: 0 0 14px;
+  padding: 12px;
+  border: 1px solid #cfddd3;
+  border-radius: 8px;
+  list-style: none;
+}
