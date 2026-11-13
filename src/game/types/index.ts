@@ -14,6 +14,10 @@ export interface GlobalModifiers {
   energyGainedPerTurn: number;
   EPChangePerTurn: number;
 }
+export type ModifierSource = {
+  kind: "card" | "enemy";
+  id: string;
+};
 export type CardEffect =
   | { type: "ep" | "energy" | "draw"; amount: number }
   | { type: "modifiers"; changes: Partial<GlobalModifiers> }
@@ -37,6 +41,7 @@ export interface EnemyIntent {
   name: string;
   description: LocalizedText;
   epLoss: number;
+  modifierChanges?: Partial<GlobalModifiers>;
   references: EducationalReference[];
 }
 export interface LevelConfig {
@@ -71,6 +76,7 @@ export interface GameState {
   player: PlayerState;
   enemy: EnemyState;
   modifiers: GlobalModifiers;
+  modifierSources: ModifierSource[];
   result: GameResult;
   delayed: { dueRound: number; effect: { type: "ep"; amount: number } }[];
   log: BattleLog[];

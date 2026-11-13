@@ -1,10 +1,39 @@
-import type { ActionResult, GlobalModifiers } from "../types";
+import type {
+  ActionResult,
+  GameState,
+  GlobalModifiers,
+  ModifierSource,
+} from "../types";
 export const defaultModifiers: GlobalModifiers = {
   cardsDrawnPerTurn: 1,
   energyGainedPerTurn: 4,
   EPChangePerTurn: 0,
 };
 export class GlobalEffectManager {
+  static apply(
+    state: GameState,
+    changes: Partial<GlobalModifiers>,
+    source: ModifierSource,
+  ): string | null {
+    const result = this.modify(state.modifiers, changes);
+    if (!result.success) return result.error;
+    const previous = state.modifiers;
+    state.modifiers = result.state;
+    const changed =
+      previous.cardsDrawnPerTurn !== result.state.cardsDrawnPerTurn ||
+      previous.energyGainedPerTurn !== result.state.energyGainedPerTurn ||
+      previous.EPChangePerTurn !== result.state.EPChangePerTurn;
+    if (
+      changed &&
+      !state.modifierSources.some(
+        (entry) => entry.kind === source.kind && entry.id === source.id,
+      )
+    ) {
+      state.modifierSources.push(source);
+    }
+    return null;
+  }
+
   static modify(
     current: GlobalModifiers,
     changes: Partial<GlobalModifiers>,
