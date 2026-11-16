@@ -2,6 +2,10 @@ import { fireEvent, render, screen, cleanup, within } from "@testing-library/rea
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import App from "../src/app/App";
 import { enemyActions } from "../src/game/enemies/EnemyIntentManager";
+const campaignName = "Awareness campaign for food waste";
+const campaignNameZh = "进行减少食物浪费的宣传活动";
+const citationUrl =
+  "https://www.sciencedirect.com/science/article/pii/S2772912524000538?via%3Dihub";
 beforeEach(() => {
   localStorage.clear();
   vi.spyOn(Math, "random").mockReturnValue(0.999);
@@ -34,11 +38,41 @@ it("shows modifier artwork in the effects area when its source first applies", (
       `${import.meta.env.BASE_URL}cards/Card_002.svg`,
       `${import.meta.env.BASE_URL}enemy-actions/EnemyAction_001.svg`,
     ]);
+    const [playerArtwork, enemyArtwork] = within(artwork).getAllByRole("listitem");
+    expect(playerArtwork).toHaveTextContent("ACTION / ENERGY");
+    expect(enemyArtwork).toHaveTextContent(/^EnemyAction_001$/);
     fireEvent.click(screen.getByRole("button", { name: "Restart level" }));
     expect(artwork).toBeEmptyDOMElement();
   } finally {
     enemyActions.EnemyAction_001 = original;
   }
+});
+it("shows each hand card's classification and translates it in place", () => {
+  render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+  fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
+
+  const hand = screen.getAllByRole("article");
+  const classifications = hand.map((card) => card.querySelector(".card-classification"));
+  expect(classifications.map((label) => label?.textContent)).toEqual([
+    "EVENT",
+    "ACTION / ENERGY",
+    "ACTION / WATER",
+    "ACTION / MATERIALS",
+    "EVENT",
+  ]);
+
+  fireEvent.change(screen.getByRole("combobox", { name: "Language" }), {
+    target: { value: "zh-CN" },
+  });
+  expect(classifications.map((label) => label?.textContent)).toEqual([
+    "事件牌",
+    "行动牌 / 能源",
+    "行动牌 / 水资源",
+    "行动牌 / 材料资源",
+    "事件牌",
+  ]);
+  expect(screen.getByText("回合 2 / 5")).toBeInTheDocument();
 });
 it("reserves an art slot for each hand card with its own definition's image", () => {
   const { container } = render(<App />);
@@ -57,7 +91,7 @@ it("defaults to English, completes and restarts a battle", () => {
   expect(document.documentElement.lang).toBe("en");
   expect(screen.getByRole("combobox", { name: "Language" })).toHaveValue("en");
   fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
-  expect(screen.getByText("Immediately gain 12 EP.")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: campaignName })).toBeInTheDocument();
   expect(screen.getByText("Placeholder action: EP −20")).toBeInTheDocument();
   for (let i = 0; i < 4; i++)
     fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
@@ -69,10 +103,27 @@ it("defaults to English, completes and restarts a battle", () => {
 it("switches all battle text and past logs without losing battle progress", () => {
   const view = render(<App />);
   fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
-  fireEvent.click(screen.getAllByRole("button", { name: "Play card" })[0]);
+  const campaign = within(
+    screen.getByRole("heading", { name: campaignName }).closest("article")!,
+  );
+  fireEvent.click(campaign.getByText("Card details"));
   expect(
-    screen.getByRole("button", { name: "Already used this round" }),
-  ).toBeDisabled();
+    campaign.getByRole("link", { name: /Research reference/ }),
+  ).toHaveAttribute("href", citationUrl);
+  fireEvent.change(screen.getByRole("combobox", { name: "Language" }), {
+    target: { value: "zh-CN" },
+  });
+  expect(campaign.getByRole("heading", { name: campaignNameZh })).toBeInTheDocument();
+  expect(campaign.getByText("进入效果区。每回合结束时 EP +10。")).toBeInTheDocument();
+  expect(campaign.getByRole("link", { name: /研究文献/ })).toHaveAttribute(
+    "href",
+    citationUrl,
+  );
+  fireEvent.change(screen.getByRole("combobox", { name: "语言" }), {
+    target: { value: "en" },
+  });
+  fireEvent.click(campaign.getByRole("button", { name: "Play card" }));
+  expect(screen.queryByRole("heading", { name: campaignName })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
   fireEvent.click(screen.getByRole("combobox", { name: "Language" }));
   fireEvent.change(screen.getByRole("combobox", { name: "Language" }), {
@@ -80,17 +131,18 @@ it("switches all battle text and past logs without losing battle progress", () =
   });
   expect(document.documentElement.lang).toBe("zh-CN");
   expect(screen.getByText("回合 2 / 5")).toBeInTheDocument();
-  expect(screen.getByText("92")).toBeInTheDocument();
-  expect(screen.getByText("立即增加 12 EP。")).toBeInTheDocument();
+  expect(screen.getByText("90")).toBeInTheDocument();
+  expect(screen.getByRole("list", { name: /卡图/ })).toHaveTextContent(campaignNameZh);
+  expect(within(screen.getByRole("list", { name: /卡图/ })).getByText("事件牌")).toBeInTheDocument();
   expect(screen.getByText("占位行为：EP −30")).toBeInTheDocument();
   fireEvent.click(screen.getByText("战斗记录"));
-  expect(screen.getByText("第 1 轮：使用 Card_001")).toBeInTheDocument();
-  expect(screen.getByText("持续效果：EP +0")).toBeInTheDocument();
+  expect(screen.getByText(`第 1 轮：使用 ${campaignNameZh}`)).toBeInTheDocument();
+  expect(screen.getByText("持续效果：EP +10")).toBeInTheDocument();
   fireEvent.change(screen.getByRole("combobox", { name: "语言" }), {
     target: { value: "en" },
   });
   expect(screen.getByText("Round 2 / 5")).toBeInTheDocument();
-  expect(screen.getByText("Round 1: played Card_001")).toBeInTheDocument();
+  expect(screen.getByText(`Round 1: played ${campaignName}`)).toBeInTheDocument();
   fireEvent.change(screen.getByRole("combobox", { name: "Language" }), {
     target: { value: "zh-CN" },
   });
@@ -104,7 +156,10 @@ it("supports a complete Chinese battle and localized disabled reasons", () => {
     target: { value: "zh-CN" },
   });
   fireEvent.click(screen.getByRole("button", { name: "开始游戏" }));
-  fireEvent.click(screen.getAllByRole("button", { name: "使用卡牌" })[0]);
+  const card = within(
+    screen.getByRole("heading", { name: "Card_003" }).closest("article")!,
+  );
+  fireEvent.click(card.getByRole("button", { name: "使用卡牌" }));
   expect(screen.getByRole("button", { name: "本回合已使用" })).toBeDisabled();
   for (let i = 0; i < 5; i++)
     fireEvent.click(screen.getByRole("button", { name: /结束回合/ }));

@@ -12,7 +12,8 @@ import {
   defaultModifiers,
   GlobalEffectManager,
 } from "../effects/GlobalEffectManager";
-import { intentManager } from "../enemies/EnemyIntentManager";
+import { resolveEnemyAction } from "../enemies/resolveEnemyAction";
+import { changeEP } from "./changeEP";
 export function shuffle<T>(items: T[], random: RandomSource): T[] {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
@@ -23,10 +24,6 @@ export function shuffle<T>(items: T[], random: RandomSource): T[] {
     [result[i], result[j]] = [result[j], result[i]];
   }
   return result;
-}
-function changeEP(state: GameState, amount: number) {
-  state.ep = Math.max(0, state.ep + amount);
-  if (state.ep === 0) state.result = "defeat";
 }
 function draw(state: GameState, amount: number, random: RandomSource) {
   for (let i = 0; i < amount && state.player.hand.length < 99; i++) {
@@ -163,7 +160,7 @@ export function playCard(
     if (issue) return { success: false, error: issue };
     if (state.result !== "playing") break;
   }
-  state.log.push({ type: "card", round: state.round, name: definition.name });
+  state.log.push({ type: "card", round: state.round, cardId: definition.id });
   return { success: true, state };
 }
 export function endTurn(
@@ -172,27 +169,10 @@ export function endTurn(
 ): ActionResult<GameState> {
   if (current.result !== "playing")
     return { success: false, error: "gameEnded" };
-  const state = structuredClone(current),
-    manager = intentManager(state),
-    intent = manager.current();
-  if (intent) {
-    changeEP(state, -intent.epLoss);
-    state.log.push({
-      type: "enemy",
-      round: state.round,
-      name: intent.name,
-      amount: intent.epLoss,
-    });
-  }
-  state.enemy.intentIndex = manager.advance();
+  const state = structuredClone(current);
+  const issue = resolveEnemyAction(state);
+  if (issue) return { success: false, error: issue };
   if (state.result !== "playing") return { success: true, state };
-  if (intent?.modifierChanges) {
-    const issue = GlobalEffectManager.apply(state, intent.modifierChanges, {
-      kind: "enemy",
-      id: intent.id,
-    });
-    if (issue) return { success: false, error: issue };
-  }
   changeEP(state, state.modifiers.EPChangePerTurn);
   state.log.push({ type: "ongoing", amount: state.modifiers.EPChangePerTurn });
   if (state.result !== "playing") return { success: true, state };

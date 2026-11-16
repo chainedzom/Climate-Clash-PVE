@@ -135,3 +135,60 @@
 - Test Results: All 31 tests passed. Lint and production build passed. The production output includes all three blank enemy action images.
 - Status: Complete.
 - Notes: Enemy modifier changes were exercised with test fixtures. Existing enemy actions have no configured modifier changes. Final enemy artwork remains pending.
+
+## Task 008 — Organize enemy intent and action code
+
+- Start Time: 2026-11-13 (exact task start unavailable)
+- End Time: 2026-11-13 (exact task end unavailable)
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Centralize enemy action definitions and resolution in the existing enemies directory, preserve current battle behavior, and document available and planned actions.
+- Files Created: src/game/enemies/definitions.ts, src/game/enemies/resolveEnemyAction.ts, src/game/enemies/EnemyActions.md, and src/game/core/changeEP.ts.
+- Files Modified: src/game/enemies/EnemyIntentManager.ts, src/game/core/battle.ts, DataPath.md, README.md, Stages.md, and Agent_Usage_Log.md.
+- Tests Executed: npm run test, npm run lint, and npm run build.
+- Test Results: All 31 tests passed. Lint and production build passed.
+- Status: Complete.
+- Notes: The intent manager retains its existing exports. Proposed hand, draw pile, and global effect actions are documented and pending implementation.
+
+## Task 009 — Implement the food waste awareness campaign card
+
+- Start Time: 2026-11-13 (exact time Unavailable)
+- End Time: 2026-11-13 (exact time Unavailable)
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Replace Card_001 with a bilingual special card that adds 10 ongoing EP per turn and displays the supplied ScienceDirect reference.
+- Files Created: None.
+- Files Modified: src/game/cards/definitions.ts, src/game/types/index.ts, src/game/core/battle.ts, src/app/App.tsx, src/app/i18n.ts, tests/battle.test.ts, tests/App.test.tsx, README.md, Stages.md, and Agent_Usage_Log.md.
+- Tests Executed: npm test, npm run lint, and npm run build.
+- Test Results: All 32 tests passed. Lint and production build passed.
+- Status: Card implementation complete.
+- Notes: Kept the existing 1-energy prototype cost. ScienceDirect returned HTTP 403 during verification, so the reference uses the platform name and article identifier pending title verification.
+
+## Task 010 — Add frontend card classification
+
+- Start Time: 2026-11-16 (exact time Unavailable)
+- End Time: 2026-11-16 (exact time Unavailable)
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Add typed action and event classifications and reusable bilingual labels for hand cards and player artwork in the effects zone.
+- Files Created: src/app/CardClassificationLabel.tsx.
+- Files Modified: src/game/types/index.ts, src/game/cards/definitions.ts, src/app/App.tsx, src/app/i18n.ts, src/app/styles.css, tests/App.test.tsx, README.md, Stages.md, and Agent_Usage_Log.md.
+- Tests Executed: npm test, npm run lint, and npm run build.
+- Test Results: All 33 tests passed. Lint, TypeScript checks, and production build passed.
+- Status: Implementation complete.
+- Notes: Card_002 through Card_005 have provisional classifications pending theme decisions. Browser visual verification remains outstanding.

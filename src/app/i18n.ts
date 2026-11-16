@@ -1,5 +1,25 @@
-import type { BattleLog } from "../game/types";
+import type {
+  BattleLog,
+  CardClassification,
+  LocalizedText,
+  ResourceCategory,
+} from "../game/types";
+import { cards } from "../game/cards/definitions";
 export type Language = "en" | "zh-CN";
+export const cardTypes: Record<CardClassification["cardType"], LocalizedText> = {
+  action: { en: "ACTION", "zh-CN": "行动牌" },
+  event: { en: "EVENT", "zh-CN": "事件牌" },
+};
+export const resourceCategories: Record<ResourceCategory, LocalizedText> = {
+  water: { en: "WATER", "zh-CN": "水资源" },
+  energy: { en: "ENERGY", "zh-CN": "能源" },
+  food: { en: "FOOD", "zh-CN": "食物" },
+  air: { en: "AIR", "zh-CN": "空气" },
+  land: { en: "LAND", "zh-CN": "土地" },
+  materials: { en: "MATERIALS", "zh-CN": "材料资源" },
+  wildlife: { en: "WILDLIFE", "zh-CN": "野生动植物与生态" },
+  ocean: { en: "OCEAN", "zh-CN": "海洋" },
+};
 const en = {
   subtitle: "UCSD · Environmental education card prototype",
   version: "v0.1 · Placeholder content",
@@ -19,6 +39,7 @@ const en = {
   nextIntent: "Next intent",
   none: "None",
   references: "Educational references coming soon",
+  researchReference: "Research reference",
   endTurn: "End Turn",
   victory: "Victory",
   defeat: "Defeat",
@@ -74,6 +95,7 @@ const zh: typeof en = {
   nextIntent: "下一意图",
   none: "无",
   references: "教育资料待补充",
+  researchReference: "研究文献",
   endTurn: "结束回合",
   victory: "胜利",
   defeat: "失败",
@@ -155,8 +177,8 @@ export function formatLog(entry: BattleLog, language: Language): string {
       return chinese ? "战斗开始" : "Battle started";
     case "card":
       return chinese
-        ? `第 ${entry.round} 轮：使用 ${entry.name}`
-        : `Round ${entry.round}: played ${entry.name}`;
+        ? `第 ${entry.round} 轮：使用 ${cards[entry.cardId].name[language]}`
+        : `Round ${entry.round}: played ${cards[entry.cardId].name[language]}`;
     case "enemy":
       return chinese
         ? `第 ${entry.round} 轮：${entry.name}，EP −${entry.amount}`
