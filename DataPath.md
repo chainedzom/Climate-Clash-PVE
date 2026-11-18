@@ -7,10 +7,11 @@
 | 数据项 | 定义或设置文件 | 关键字段/说明 |
 | --- | --- | --- |
 | 领域数据类型 | `src/game/types/index.ts` | `CardDefinition`、`LevelConfig`、`EnemyIntent`、`GlobalModifiers`、`GameState` 等类型 |
-| 卡牌数据 | `src/game/cards/definitions.ts` | `cards`；每张卡的编号、双语名称/描述、费用、普通或特殊类型、效果和资料字段 |
+| 卡牌数据 | `src/game/cards/definitions.ts` | `cards`；每张卡的编号、双语名称/描述、费用、行动/事件分类（`cardType`）、资源类别、效果和资料字段 |
 | 卡牌费用 | `src/game/cards/definitions.ts` | 各 `Card_###` 的 `cost` 字段；卡牌使用时由 `src/game/core/battle.ts` 校验并扣除 |
 | 卡牌效果 | `src/game/cards/definitions.ts` | 各卡的 `effects` 字段；效果执行由 `src/game/core/battle.ts` 分派 |
-| 敌人行为数据 | `src/game/enemies/EnemyIntentManager.ts` | `enemyActions`；编号、双语描述和 `epLoss` |
+| 敌人行为数据 | `src/game/enemies/definitions.ts` | `enemyActions`，包含编号、双语描述、`epLoss` 和可选的 `modifierChanges` |
+| 敌人行为结算 | `src/game/enemies/resolveEnemyAction.ts` | `resolveEnemyAction`，由 `endTurn` 调用 |
 | 敌人行为序列 | `src/game/levels/level01.ts` | `enemyActionSequence`、`sequenceEnd`；序列管理由 `src/game/enemies/EnemyIntentManager.ts` 执行 |
 | 关卡数据 | `src/game/levels/level01.ts` | `level01`；关卡编号、轮数、胜利阈值、敌人、牌堆和初始手牌设置 |
 | 全局默认效果 | `src/game/effects/GlobalEffectManager.ts` | `defaultModifiers`：每回合抽牌数、每回合能量、每回合 EP 变化的初值 |
@@ -31,7 +32,7 @@
 | 手牌上限 | 99 | `src/game/core/battle.ts` 的 `draw` |
 | 全局抽牌/能量下限 | 0 | `src/game/effects/GlobalEffectManager.ts` 的 `GlobalEffectManager.modify` |
 | EP 变化下限 | -999 | `src/game/effects/GlobalEffectManager.ts` 的 `GlobalEffectManager.modify` |
-| EP 归零失败 | EP 截断为 0 并立即失败 | `src/game/core/battle.ts` 的 `changeEP` |
+| EP 归零失败 | EP 截断为 0 并立即失败 | `src/game/core/changeEP.ts` 的 `changeEP` |
 | 最终胜利条件 | 完整结算后 EP ≥ 关卡阈值 | `src/game/core/battle.ts` 的 `endTurn`；阈值来自 `level01.EPThreshold` |
 
 ## 牌堆与随机数据

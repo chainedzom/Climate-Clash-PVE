@@ -21,3 +21,42 @@
   border-radius: 8px;
   list-style: none;
 }
+
+.card > .section-title,
+.card > h3 {
+  margin-block-start: 0;
+}
+
+.card > .section-title {
+  margin-block-end: 0;
+}
+
+.card-classification {
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: #edf4ef;
+  padding: 2px 6px;
+  color: #245749;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.card-classification[data-card-type="event"] {
+  border-radius: 20px;
+  background: #f4eaf8;
+  color: #633771;
+}
+
+.card-classification [data-resource-category="water"] { color: #164f79; }
+.card-classification [data-resource-category="energy"] { color: #775000; }
+.card-classification [data-resource-category="food"] { color: #913c28; }
+.card-classification [data-resource-category="air"] { color: #495881; }
+.card-classification [data-resource-category="land"] { color: #674733; }
+.card-classification [data-resource-category="materials"] { color: #48545a; }
+.card-classification [data-resource-category="wildlife"] { color: #3c622b; }
+.card-classification [data-resource-category="ocean"] { color: #00605e; }

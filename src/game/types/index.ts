@@ -1,7 +1,8 @@
 export type LocalizedText = { en: string; "zh-CN": string };
 export type BattleLog =
   | { type: "start" }
-  | { type: "card" | "enemy"; round: number; name: string; amount?: number }
+  | { type: "card"; round: number; cardId: string }
+  | { type: "enemy"; round: number; name: string; amount?: number }
   | { type: "ongoing"; amount: number };
 export interface EducationalReference {
   title: string;
@@ -22,15 +23,26 @@ export type CardEffect =
   | { type: "ep" | "energy" | "draw"; amount: number }
   | { type: "modifiers"; changes: Partial<GlobalModifiers> }
   | { type: "delayed"; rounds: number; effect: { type: "ep"; amount: number } };
-export interface CardDefinition {
+export type ResourceCategory =
+  | "water"
+  | "energy"
+  | "food"
+  | "air"
+  | "land"
+  | "materials"
+  | "wildlife"
+  | "ocean";
+export type CardClassification =
+  | { cardType: "action"; resourceCategory: ResourceCategory }
+  | { cardType: "event"; resourceCategory: null };
+export type CardDefinition = CardClassification & {
   id: string;
-  name: string;
+  name: LocalizedText;
   description: LocalizedText;
   cost: number;
-  type: "normal" | "special";
   effects: CardEffect[];
   references: EducationalReference[];
-}
+};
 export interface CardInstance {
   instanceId: string;
   definitionId: string;

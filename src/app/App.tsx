@@ -11,6 +11,7 @@ import { level01 } from "../game/levels/level01";
 import { intentManager } from "../game/enemies/EnemyIntentManager";
 import { concepts, formatLog, initialLanguage, messages, signed } from "./i18n";
 import type { Language } from "./i18n";
+import { CardClassificationLabel } from "./CardClassificationLabel";
 export default function App() {
   const [state, setState] = useState<GameState | null>(null),
     [error, setError] = useState("");
@@ -154,12 +155,13 @@ export default function App() {
                 return (
                   <article className="card" key={instance.instanceId}>
                     <div className="section-title">
-                      <span className="badge">
-                        {card.type === "normal" ? t.normal : t.special}
-                      </span>
                       <b className="cost">{card.cost}</b>
                     </div>
-                    <h3>{card.name}</h3>
+                    <CardClassificationLabel
+                      classification={card}
+                      language={language}
+                    />
+                    <h3>{card.name[language]}</h3>
                     <img
                       className="card-art"
                       src={`${import.meta.env.BASE_URL}cards/${card.id}.svg`}
@@ -171,7 +173,18 @@ export default function App() {
                       <small>
                         {t.instance}: {instance.instanceId}
                         <br />
-                        {t.references}
+                        {card.references.length
+                          ? card.references.map((reference) => (
+                              <a
+                                key={reference.url}
+                                href={reference.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                {t.researchReference} · {reference.title}
+                              </a>
+                            ))
+                          : t.references}
                       </small>
                     </details>
                     <button
@@ -196,7 +209,7 @@ export default function App() {
             <p>
               {t.active}:{" "}
               {state.player.activeEffects
-                .map((card) => cards[card.definitionId].name)
+                .map((card) => cards[card.definitionId].name[language])
                 .join(", ") || t.none}
             </p>
             <ul className="effect-art-list" aria-label={t.effectArt}>
@@ -207,7 +220,13 @@ export default function App() {
                     src={`${import.meta.env.BASE_URL}${kind === "card" ? "cards" : "enemy-actions"}/${id}.svg`}
                     alt=""
                   />
-                  <small>{id}</small>
+                  <small>{kind === "card" ? cards[id].name[language] : id}</small>
+                  {kind === "card" && (
+                    <CardClassificationLabel
+                      classification={cards[id]}
+                      language={language}
+                    />
+                  )}
                 </li>
               ))}
             </ul>
