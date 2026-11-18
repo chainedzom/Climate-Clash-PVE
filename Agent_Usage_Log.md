@@ -192,3 +192,22 @@
 - Test Results: All 33 tests passed. Lint, TypeScript checks, and production build passed.
 - Status: Implementation complete.
 - Notes: Card_002 through Card_005 have provisional classifications pending theme decisions. Browser visual verification remains outstanding.
+
+## Task 011 — Remove the card type field
+
+- Start Time: 2026-11-18 (exact time Unavailable)
+- End Time: 2026-11-18 (exact time Unavailable)
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Remove CardDefinition.type and use cardType for post-play placement, as confirmed by the user.
+- Files Created: None.
+- Files Modified: AGENTS.md, DataPath.md, README.md, Stages.md, Agent_Usage_Log.md, src/game/types/index.ts, src/game/cards/definitions.ts, src/game/core/battle.ts, src/app/App.tsx, src/app/i18n.ts, tests/battle.test.ts, and tests/App.test.tsx.
+- Tests Executed: npm test, npm run lint, and npm run build.
+- Test Results: All 34 tests passed. Lint, TypeScript checks, and production build passed.
+- Status: Complete.
+- Notes: Action cards remain in hand; event cards enter the effects zone. Card_002 can reapply its modifier on later rounds. Removed obsolete bilingual labels and updated rules. Preserved existing name formatting edits. Effect and log discriminator fields remain intact. Browser visual verification was not performed.

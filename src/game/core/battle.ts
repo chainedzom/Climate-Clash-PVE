@@ -146,7 +146,7 @@ export function playCard(
     (card) => card.instanceId === instanceId,
   )!;
   played.usedRound = state.round;
-  if (definition.type === "special") {
+  if (definition.cardType === "event") {
     state.player.hand = state.player.hand.filter(
       (card) => card.instanceId !== instanceId,
     );

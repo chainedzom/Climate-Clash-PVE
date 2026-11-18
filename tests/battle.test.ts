@@ -69,7 +69,22 @@ describe("initialization and drawing", () => {
   });
 });
 describe("cards and resources", () => {
-  it("retains normal cards, rejects reuse atomically and restores use next round", () => {
+  it("retains modifier action cards and allows reapplying them next round", () => {
+    const s = initial();
+    const id = s.player.hand[1].instanceId;
+    const played = ok(playCard(s, id, rng));
+    expect(played.player.hand.find((card) => card.instanceId === id)?.usedRound).toBe(1);
+    expect(played.player.activeEffects).toEqual([]);
+    expect(played.modifiers.energyGainedPerTurn).toBe(5);
+    expect(playCard(played, id, rng)).toEqual({ success: false, error: "alreadyUsed" });
+    const replayed = ok(playCard(ok(endTurn(played, rng)), id, rng));
+    expect(replayed.modifiers.energyGainedPerTurn).toBe(6);
+    expect(replayed.player.energy).toBe(5);
+    expect(replayed.modifierSources).toEqual([{ kind: "card", id: "Card_002" }]);
+    expect(s.player.energy).toBe(4);
+    expect(s.modifiers.energyGainedPerTurn).toBe(4);
+  });
+  it("retains action cards, rejects reuse atomically and restores use next round", () => {
     const s = initial(),
       id = s.player.hand[2].instanceId;
     const n = ok(playCard(s, id, rng));
@@ -109,15 +124,16 @@ describe("cards and resources", () => {
     s = ok(playCard(s, "test-2"));
     expect(s.modifiers.EPChangePerTurn).toBe(20);
   });
-  it("moves special cards into the effects zone once", () => {
+  it("moves event cards into the effects zone once", () => {
     let s = initial();
-    const id = s.player.hand[1].instanceId;
+    s.player.hand = [instance("Card_005")];
+    const id = s.player.hand[0].instanceId;
     s = ok(playCard(s, id));
     expect(s.player.hand.some((c) => c.instanceId === id)).toBe(false);
     expect(s.player.activeEffects).toHaveLength(1);
-    expect(s.modifiers.energyGainedPerTurn).toBe(5);
+    expect(s.modifiers.EPChangePerTurn).toBe(5);
     s = ok(endTurn(s, rng));
-    expect(s.player.energy).toBe(7);
+    expect(s.player.energy).toBe(5);
     expect(playCard(s, id).success).toBe(false);
   });
   it("rejects insufficient energy and nonexistent cards without mutation", () => {
@@ -191,7 +207,8 @@ describe("global modifiers", () => {
     const s = initial();
     s.modifiers.energyGainedPerTurn = 999;
     const next = ok(playCard(s, s.player.hand[1].instanceId));
-    expect(next.player.activeEffects).toHaveLength(1);
+    expect(next.player.activeEffects).toHaveLength(0);
+    expect(next.player.hand).toHaveLength(4);
     expect(next.modifierSources).toEqual([]);
   });
 

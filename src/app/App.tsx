@@ -155,9 +155,6 @@ export default function App() {
                 return (
                   <article className="card" key={instance.instanceId}>
                     <div className="section-title">
-                      <span className="badge">
-                        {card.type === "normal" ? t.normal : t.special}
-                      </span>
                       <b className="cost">{card.cost}</b>
                     </div>
                     <CardClassificationLabel

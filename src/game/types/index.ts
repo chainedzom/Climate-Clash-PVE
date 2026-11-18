@@ -40,7 +40,6 @@ export type CardDefinition = CardClassification & {
   name: LocalizedText;
   description: LocalizedText;
   cost: number;
-  type: "normal" | "special";
   effects: CardEffect[];
   references: EducationalReference[];
 };

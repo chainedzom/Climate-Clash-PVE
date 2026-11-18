@@ -52,6 +52,8 @@ it("shows each hand card's classification and translates it in place", () => {
   fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
   fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
 
+  expect(screen.queryByText("Normal card")).not.toBeInTheDocument();
+  expect(screen.queryByText("Special card")).not.toBeInTheDocument();
   const hand = screen.getAllByRole("article");
   const classifications = hand.map((card) => card.querySelector(".card-classification"));
   expect(classifications.map((label) => label?.textContent)).toEqual([
@@ -72,6 +74,8 @@ it("shows each hand card's classification and translates it in place", () => {
     "行动牌 / 材料资源",
     "事件牌",
   ]);
+  expect(screen.queryByText("普通卡")).not.toBeInTheDocument();
+  expect(screen.queryByText("特殊卡")).not.toBeInTheDocument();
   expect(screen.getByText("回合 2 / 5")).toBeInTheDocument();
 });
 it("reserves an art slot for each hand card with its own definition's image", () => {

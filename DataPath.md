@@ -7,7 +7,7 @@
 | 数据项 | 定义或设置文件 | 关键字段/说明 |
 | --- | --- | --- |
 | 领域数据类型 | `src/game/types/index.ts` | `CardDefinition`、`LevelConfig`、`EnemyIntent`、`GlobalModifiers`、`GameState` 等类型 |
-| 卡牌数据 | `src/game/cards/definitions.ts` | `cards`；每张卡的编号、双语名称/描述、费用、普通或特殊类型、效果和资料字段 |
+| 卡牌数据 | `src/game/cards/definitions.ts` | `cards`；每张卡的编号、双语名称/描述、费用、行动/事件分类（`cardType`）、资源类别、效果和资料字段 |
 | 卡牌费用 | `src/game/cards/definitions.ts` | 各 `Card_###` 的 `cost` 字段；卡牌使用时由 `src/game/core/battle.ts` 校验并扣除 |
 | 卡牌效果 | `src/game/cards/definitions.ts` | 各卡的 `effects` 字段；效果执行由 `src/game/core/battle.ts` 分派 |
 | 敌人行为数据 | `src/game/enemies/definitions.ts` | `enemyActions`，包含编号、双语描述、`epLoss` 和可选的 `modifierChanges` |

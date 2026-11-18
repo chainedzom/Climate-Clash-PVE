@@ -48,8 +48,6 @@ const en = {
   hand: "Your hand",
   drawPile: "Draw pile",
   discardPile: "Discard pile",
-  normal: "Normal card",
-  special: "Special card",
   details: "Card details",
   instance: "Instance",
   play: "Play card",
@@ -65,7 +63,7 @@ const en = {
   rules: "Game rules",
   concepts: "Game concepts & real-world meaning",
   rulesBody:
-    "Start with 100 EP and three cards, then draw one extra card on round one. Gain 4 energy each turn; unused energy carries over. Normal cards stay in your hand and can be used once per instance per round. Special cards enter the active effects zone. Reshuffle the discard pile when the draw pile is empty; the hand limit is 99. After the enemy acts, apply the ongoing EP change, initially 0. EP ≤ 0 causes immediate defeat. After the final round fully resolves, EP ≥ the threshold wins. All content and values are placeholders.",
+    "Start with 100 EP and three cards, then draw one extra card on round one. Gain 4 energy each turn; unused energy carries over. Action cards stay in your hand and can be used once per instance per round. Event cards enter the active effects zone. Reshuffle the discard pile when the draw pile is empty; the hand limit is 99. After the enemy acts, apply the ongoing EP change, initially 0. EP ≤ 0 causes immediate defeat. After the final round fully resolves, EP ≥ the threshold wins. All content and values are placeholders.",
   time: "Each round provisionally represents a quarter (four months); this wording awaits confirmation. Each turn still grants four energy.",
   footer:
     "Level 01 · Numbered prototype · More levels and educational references coming later",
@@ -104,8 +102,6 @@ const zh: typeof en = {
   hand: "你的手牌",
   drawPile: "抽牌堆",
   discardPile: "弃牌堆",
-  normal: "普通卡",
-  special: "特殊卡",
   details: "卡牌详情",
   instance: "实例",
   play: "使用卡牌",
@@ -121,7 +117,7 @@ const zh: typeof en = {
   rules: "游戏规则",
   concepts: "概念与现实对应说明",
   rulesBody:
-    "初始 EP 100、起始三张手牌，第一轮额外抽一张。每轮能量 +4，未使用能量保留。普通卡每实例每轮一次，使用后保留；特殊卡进入效果区。抽牌堆耗尽后重洗弃牌堆，手牌上限 99。敌人行动后结算持续 EP 变化，初值为 0。EP ≤ 0 立即失败；最后一轮完整结算后 EP ≥ 阈值获胜。当前所有内容和数值均为占位。",
+    "初始 EP 100、起始三张手牌，第一轮额外抽一张。每轮能量 +4，未使用能量保留。行动牌每实例每轮一次，使用后保留；事件牌进入效果区。抽牌堆耗尽后重洗弃牌堆，手牌上限 99。敌人行动后结算持续 EP 变化，初值为 0。EP ≤ 0 立即失败；最后一轮完整结算后 EP ≥ 阈值获胜。当前所有内容和数值均为占位。",
   time: "每轮暂代表一个季度（四个月），表述待确认；每轮仍补充四点能量。",
   footer: "Level 01 · 编号原型 · 后续关卡与真实教育资料待开发",
   gameEnded: "游戏已经结束",
