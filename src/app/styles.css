@@ -60,3 +60,17 @@
 .card-classification [data-resource-category="materials"] { color: #48545a; }
 .card-classification [data-resource-category="wildlife"] { color: #3c622b; }
 .card-classification [data-resource-category="ocean"] { color: #00605e; }
+
+.level-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px; }
+.level-option { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; text-align: left; background: #fafcf8; color: #153d36; border: 1px solid #bdcfc2; }
+.level-option:hover:not(:disabled) { background: #dce9df; }
+.level-option[aria-current="true"] { border: 3px solid #174e40; }
+.level-option span { font-size: 13px; }
+.level-option strong { font-size: 20px; }
+.level-page { background: #dce9df; border-radius: 16px; padding: clamp(20px, 4vw, 36px); }
+.level-description { min-height: 4.8em; max-width: 65ch; }
+.level-navigation { display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; }
+
+.battle-back.secondary { margin: 0 0 18px; }
+.leave-dialog { max-width: min(520px, calc(100% - 32px)); padding: 28px; border: 1px solid #bdcfc2; border-radius: 12px; color: #153d36; background: #fafcf8; }
+.leave-dialog::backdrop { background: rgb(15 40 32 / 55%); }

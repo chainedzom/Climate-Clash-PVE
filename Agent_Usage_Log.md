@@ -211,3 +211,61 @@
 - Test Results: All 34 tests passed. Lint, TypeScript checks, and production build passed.
 - Status: Complete.
 - Notes: Action cards remain in hand; event cards enter the effects zone. Card_002 can reapply its modifier on later rounds. Removed obsolete bilingual labels and updated rules. Preserved existing name formatting edits. Effect and log discriminator fields remain intact. Browser visual verification was not performed.
+
+## Task 012 — Level selection and descriptions
+
+- Date: 2026-11-18
+- Start Time: Unavailable
+- End Time: Unavailable
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Add five selectable level descriptions and validated launching by stable ID, reusing the existing test battle as Campus.
+- Files Created: src/game/levels/catalog.ts, src/game/core/initializeLevel.ts, tests/levels.test.ts.
+- Files Modified: src/app/App.tsx, src/app/i18n.ts, src/app/styles.css, tests/App.test.tsx, README.md, Stages.md, Agent_Usage_Log.md.
+- Tests Executed: npm test, npm run lint, npm run build.
+- Test Results: All 46 tests passed; lint, TypeScript checks, and production build passed.
+- Status: Complete.
+- Notes: Preserved gameplay and current branch. No commit, push, or deployment. Levels 2–5 and final descriptions remain future content. Browser visual verification was not performed.
+
+## Task 013 — Confirm returning from battle to level selection
+
+- Date: 2026-11-18
+- Start Time: Unavailable
+- End Time: Unavailable
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Add a battle exit button with a bilingual modal confirmation, cancellation, and progress discard on departure.
+- Files Modified: src/app/App.tsx, src/app/i18n.ts, src/app/styles.css, tests/App.test.tsx, README.md, Stages.md, Agent_Usage_Log.md.
+- Tests Executed: npm test, npm run lint, npm run build.
+- Test Results: All 48 tests passed; lint and production build passed.
+- Status: Complete.
+- Notes: Native dialog provides modal keyboard behavior. Tests emulate dialog methods absent in jsdom and cover both languages, cancellation preserving round two, departure, and a fresh round-one battle. Browser visual verification was not performed. No commit, push, or deployment.
+
+## Task 014 — Separate level catalog entries
+
+- Date: 2026-11-18
+- Start Time: Unavailable
+- End Time: Unavailable
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Replace generated level metadata and level-one conditionals with five independently editable objects.
+- Files Modified: src/game/levels/catalog.ts, README.md, Stages.md, Agent_Usage_Log.md.
+- Tests Executed: npm test, npm run lint, npm run build.
+- Test Results: All 48 tests passed; lint and production build passed.
+- Status: Complete.
+- Notes: Preserved bilingual descriptions, IDs, availability, battle configuration, and existing workspace changes. No new mechanics, commit, push, or deployment. No outstanding work within scope.
