@@ -6,6 +6,12 @@ const campaignName = "Awareness campaign for food waste";
 const campaignNameZh = "进行减少食物浪费的宣传活动";
 const citationUrl =
   "https://www.sciencedirect.com/science/article/pii/S2772912524000538?via%3Dihub";
+function startLevel(chinese = false) {
+  const start = chinese ? "开始游戏" : "Start Game";
+  fireEvent.click(screen.getByRole("button", { name: start }));
+  fireEvent.click(screen.getByRole("button", { name: chinese ? /关卡 1 校园环境/ : /Level 1 Campus/ }));
+  fireEvent.click(screen.getByRole("button", { name: start }));
+}
 beforeEach(() => {
   localStorage.clear();
   vi.spyOn(Math, "random").mockReturnValue(0.999);
@@ -22,7 +28,7 @@ it("shows modifier artwork in the effects area when its source first applies", (
   };
   try {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+    startLevel();
     const artwork = screen.getByRole("list", { name: "Global modifier artwork" });
     expect(artwork).toBeEmptyDOMElement();
     fireEvent.click(
@@ -49,7 +55,7 @@ it("shows modifier artwork in the effects area when its source first applies", (
 });
 it("shows each hand card's classification and translates it in place", () => {
   render(<App />);
-  fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+  startLevel();
   fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
 
   expect(screen.queryByText("Normal card")).not.toBeInTheDocument();
@@ -80,7 +86,7 @@ it("shows each hand card's classification and translates it in place", () => {
 });
 it("reserves an art slot for each hand card with its own definition's image", () => {
   const { container } = render(<App />);
-  fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+  startLevel();
   fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
   const images = container.querySelectorAll(".card img");
   expect(Array.from(images, (image) => image.getAttribute("src"))).toEqual(
@@ -94,7 +100,7 @@ it("defaults to English, completes and restarts a battle", () => {
   render(<App />);
   expect(document.documentElement.lang).toBe("en");
   expect(screen.getByRole("combobox", { name: "Language" })).toHaveValue("en");
-  fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+  startLevel();
   expect(screen.getByRole("heading", { name: campaignName })).toBeInTheDocument();
   expect(screen.getByText("Placeholder action: EP −20")).toBeInTheDocument();
   for (let i = 0; i < 4; i++)
@@ -106,7 +112,7 @@ it("defaults to English, completes and restarts a battle", () => {
 });
 it("switches all battle text and past logs without losing battle progress", () => {
   const view = render(<App />);
-  fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+  startLevel();
   const campaign = within(
     screen.getByRole("heading", { name: campaignName }).closest("article")!,
   );
@@ -159,7 +165,7 @@ it("supports a complete Chinese battle and localized disabled reasons", () => {
   fireEvent.change(screen.getByRole("combobox", { name: "Language" }), {
     target: { value: "zh-CN" },
   });
-  fireEvent.click(screen.getByRole("button", { name: "开始游戏" }));
+  startLevel(true);
   const card = within(
     screen.getByRole("heading", { name: "Card_003" }).closest("article")!,
   );
@@ -189,4 +195,62 @@ it("falls back to English with invalid or unavailable storage", () => {
     target: { value: "zh-CN" },
   });
   expect(screen.getByRole("button", { name: "开始游戏" })).toBeInTheDocument();
+});
+
+it("browses all five descriptions, remembers selection, and returns to menu", () => {
+  render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+  expect(screen.queryByRole("button", { name: /End Turn/ })).not.toBeInTheDocument();
+  expect(screen.getAllByRole("button", { name: /^Level [1-5] / })).toHaveLength(5);
+  for (let id = 1; id <= 5; id++) {
+    fireEvent.click(screen.getByRole("button", { name: new RegExp(`^Level ${id} `) }));
+    expect(screen.getByRole("heading", { name: id === 1 ? "Campus" : `Placeholder ${id}` })).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`^Level ${id} description placeholder`))).toBeInTheDocument();
+    const start = screen.getByRole("button", { name: "Start Game" });
+    if (id > 1) {
+      expect(start).toBeDisabled();
+      fireEvent.click(start);
+      expect(screen.queryByRole("button", { name: /End Turn/ })).not.toBeInTheDocument();
+    } else expect(start).toBeEnabled();
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "zh-CN" } });
+    expect(screen.getByRole("heading", { name: id === 1 ? "校园环境" : `占位主题 ${id}` })).toBeInTheDocument();
+    expect(screen.getByText(new RegExp(`^关卡 ${id} 介绍占位文字`))).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "返回关卡选择" }));
+    expect(screen.getByRole("button", { name: new RegExp(`^关卡 ${id} `) })).toHaveAttribute("aria-current", "true");
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "en" } });
+  }
+  fireEvent.click(screen.getByRole("button", { name: "Back to Main Menu" }));
+  expect(screen.getByRole("button", { name: "Start Game" })).toBeInTheDocument();
+});
+
+it.each([false, true])("confirms leaving a battle and discards progress (Chinese: %s)", (chinese) => {
+  // jsdom has no native modal implementation; emulate its open/close state.
+  Object.defineProperty(HTMLDialogElement.prototype, "showModal", {
+    configurable: true,
+    value: function (this: HTMLDialogElement) { this.setAttribute("open", ""); },
+  });
+  Object.defineProperty(HTMLDialogElement.prototype, "close", {
+    configurable: true,
+    value: function (this: HTMLDialogElement) { this.removeAttribute("open"); },
+  });
+  render(<App />);
+  if (chinese) fireEvent.change(screen.getByRole("combobox"), { target: { value: "zh-CN" } });
+  startLevel(chinese);
+  fireEvent.click(screen.getByRole("button", { name: chinese ? /结束回合/ : /End Turn/ }));
+  const back = screen.getByRole("button", { name: chinese ? "返回关卡选择" : "Back to Level Selection" });
+  fireEvent.click(back);
+  const warning = chinese ? "返回选关页面时，当前进度不会保存！" : "Your current progress will not be saved when you return to level selection!";
+  const dialog = screen.getByRole("dialog", { name: warning });
+  fireEvent.click(within(dialog).getByRole("button", { name: chinese ? "返回战斗" : "Return to Battle" }));
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(screen.getByText(chinese ? "回合 2 / 5" : "Round 2 / 5")).toBeInTheDocument();
+  fireEvent.click(back);
+  fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: chinese ? "我要离开" : "Leave Battle" }));
+  expect(screen.getByRole("heading", { name: chinese ? "关卡选择" : "Level Selection" })).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: chinese ? /结束回合/ : /End Turn/ })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: chinese ? /关卡 1 校园环境/ : /Level 1 Campus/ }));
+  fireEvent.click(screen.getByRole("button", { name: chinese ? "开始游戏" : "Start Game" }));
+  expect(screen.getByText(chinese ? "回合 1 / 5" : "Round 1 / 5")).toBeInTheDocument();
+  expect(screen.getByText("100")).toBeInTheDocument();
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 });

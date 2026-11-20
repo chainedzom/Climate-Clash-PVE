@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ActionResult, GameState } from "../game/types";
 import {
-  initializeBattle,
   playCard,
   endTurn,
   cardUnavailable,
 } from "../game/core/battle";
 import { cards } from "../game/cards/definitions";
-import { level01 } from "../game/levels/level01";
+import { findLevel, levels } from "../game/levels/catalog";
+import { initializeLevel } from "../game/core/initializeLevel";
 import { intentManager } from "../game/enemies/EnemyIntentManager";
 import { concepts, formatLog, initialLanguage, messages, signed } from "./i18n";
 import type { Language } from "./i18n";
@@ -16,6 +16,10 @@ export default function App() {
   const [state, setState] = useState<GameState | null>(null),
     [error, setError] = useState("");
   const [language, setLanguage] = useState<Language>(initialLanguage);
+  const [page, setPage] = useState<"menu" | "levels" | "description">("menu");
+  const [selectedLevelId, setSelectedLevelId] = useState(1);
+  const leaveDialog = useRef<HTMLDialogElement>(null);
+  const selectedLevel = findLevel(selectedLevelId);
   const t = messages[language];
   useEffect(() => {
     document.documentElement.lang = language;
@@ -31,8 +35,11 @@ export default function App() {
   const errorText = (code: string) =>
     t[code as keyof typeof t] ?? t.unknownError;
   const start = () => {
-    setState(initializeBattle(level01));
-    setError("");
+    const result = initializeLevel(selectedLevelId);
+    if (result.success) {
+      setState(result.state);
+      setError("");
+    } else setError(result.error);
   };
   const act = (result: ActionResult<GameState>) => {
     if (result.success) {
@@ -69,18 +76,69 @@ export default function App() {
           <span className="badge">{t.version}</span>
         </div>
       </header>
-      {!state ? (
+      {!state && page === "menu" ? (
         <section className="hero">
           <p className="eyebrow">{t.tagline}</p>
           <h2>{t.hero}</h2>
           <p>{t.intro}</p>
-          <button onClick={start}>{t.start}</button>
+          <button onClick={() => setPage("levels")}>{t.start}</button>
+        </section>
+      ) : !state ? (
+        <section className="level-page">
+          {page === "levels" ? (
+            <>
+              <h2>{t.levelSelection}</h2>
+              <div className="level-grid">
+                {levels.map((level) => (
+                  <button key={level.id} className="level-option"
+                    aria-current={selectedLevelId === level.id ? "true" : undefined}
+                    onClick={() => {
+                      setSelectedLevelId(level.id);
+                      setPage("description");
+                      setError("");
+                    }}>
+                    <span>{t.level} {level.id}</span>
+                    <strong>{level.title[language]}</strong>
+                    <span>{level.implemented ? t.available : t.comingSoon}</span>
+                  </button>
+                ))}
+              </div>
+              <button className="secondary" onClick={() => setPage("menu")}>{t.backMenu}</button>
+            </>
+          ) : (
+            <>
+              <p className="eyebrow">{t.level} {selectedLevelId}</p>
+              <h2>{selectedLevel?.title[language] ?? t.invalidLevel}</h2>
+              <p className="level-description">{selectedLevel?.description[language]}</p>
+              <p>{selectedLevel?.implemented ? t.available : t.comingSoon}</p>
+              <div className="level-navigation">
+                <button disabled={!selectedLevel?.implemented} onClick={start}>{t.start}</button>
+                <button className="secondary" onClick={() => setPage("levels")}>{t.backLevels}</button>
+              </div>
+            </>
+          )}
+          {error && <p role="alert">{errorText(error)}</p>}
         </section>
       ) : (
         <>
+          <button className="battle-back secondary" onClick={() => leaveDialog.current?.showModal()}>
+            {t.backLevels}
+          </button>
+          <dialog ref={leaveDialog} aria-labelledby="leave-warning" className="leave-dialog">
+            <p id="leave-warning">{t.leaveWarning}</p>
+            <div className="level-navigation">
+              <button autoFocus onClick={() => leaveDialog.current?.close()}>{t.returnBattle}</button>
+              <button className="secondary" onClick={() => {
+                leaveDialog.current?.close();
+                setState(null);
+                setError("");
+                setPage("levels");
+              }}>{t.confirmLeave}</button>
+            </div>
+          </dialog>
           <section className="stats" aria-label={t.battleStatus}>
             <div>
-              <small>{state.level.name}</small>
+              <small>{t.level} {selectedLevelId} · {selectedLevel?.title[language]}</small>
               <strong>
                 {t.round} {state.round} / {state.level.maxRounds}
               </strong>
