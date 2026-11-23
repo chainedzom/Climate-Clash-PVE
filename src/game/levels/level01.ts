@@ -1,3 +1,5 @@
+import { campusCardIds } from "../cards/balance";
+import { campusIntentIds } from "../enemies/balance";
 import type { LevelConfig } from "../types";
 export const level01: LevelConfig = {
   id: "Level_01",
@@ -9,22 +11,9 @@ export const level01: LevelConfig = {
   maxRounds: 5,
   EPThreshold: 100,
   enemyId: "Enemy_001",
-  enemyActionSequence: [
-    "EnemyAction_001",
-    "EnemyAction_002",
-    "EnemyAction_003",
-  ],
+  enemyActionSequence: campusIntentIds,
   sequenceEnd: "loop",
-  startingDeck: [
-    "Card_001",
-    "Card_002",
-    "Card_003",
-    "Card_004",
-    "Card_005",
-    "Card_001",
-    "Card_003",
-    "Card_004",
-  ],
+  startingDeck: campusCardIds,
   initialHandSize: 3,
   initialEP: 100,
 };

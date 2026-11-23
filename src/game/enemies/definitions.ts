@@ -1,7 +1,9 @@
 import type { EnemyIntent } from "../types";
 
+import { balanceIntents } from "./balance";
+
 export const enemyActions: Record<string, EnemyIntent> = Object.fromEntries(
-  [20, 30, 40].map((epLoss, i) => {
+  [...balanceIntents.map((intent) => [intent.id, intent] as const), ...[20, 30, 40].map((epLoss, i) => {
     const id = `EnemyAction_00${i + 1}`;
     return [
       id,
@@ -16,5 +18,5 @@ export const enemyActions: Record<string, EnemyIntent> = Object.fromEntries(
         references: [],
       },
     ];
-  }),
+  })],
 );

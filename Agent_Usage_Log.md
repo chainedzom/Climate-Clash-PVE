@@ -269,3 +269,80 @@
 - Test Results: All 48 tests passed; lint and production build passed.
 - Status: Complete.
 - Notes: Preserved bilingual descriptions, IDs, availability, battle configuration, and existing workspace changes. No new mechanics, commit, push, or deployment. No outstanding work within scope.
+
+## Task 015 — Level availability badges and illustration slots
+
+- Date: 2026-11-20
+- Start Time: Unavailable
+- End Time: Unavailable
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Separate level availability from body text and add responsive illustration slots with blank PNG assets.
+- Files Modified: src/app/App.tsx, src/app/styles.css, src/app/i18n.ts, src/game/levels/catalog.ts, public/levels/Level_01.png through Level_05.png, tests/App.test.tsx, README.md, Stages.md, Agent_Usage_Log.md.
+- Tests Executed: npm test, npm run lint, npm run build.
+- Test Results: All 49 tests passed; lint and production build passed. Updated stale bilingual placeholder-description assertions to match the user's revised level-one introduction.
+- Status: Complete.
+- Notes: Preserved the user's existing bilingual introduction. Image filenames are configurable and support browser image formats including JPG, JPEG, and PNG. Blank assets are 640 by 360 pixels; the 16:9 display ratio is provisional. No runtime upload, browser visual verification, commit, push, or deployment. No outstanding implementation work within scope.
+
+## Task 016 — Approved Campus and City card and intent balance
+
+- Date: 2026-11-23
+- Start Time: Unavailable
+- End Time: Unavailable
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Implement the attached balance specification after obtaining explicit confirmation of conflicts: retain legacy definitions and assets, replace the Campus deck, keep City unavailable, use energy for new Action categories, preserve enemy-before-ongoing timing, and omit Print Cookbooks.
+- Files Modified: src/game/types/index.ts; src/game/cards/definitions.ts; src/game/cards/balance.ts (new); src/game/enemies/definitions.ts; src/game/enemies/balance.ts (new); src/game/enemies/resolveEnemyAction.ts; src/game/enemies/EnemyActions.md; src/game/effects/GlobalEffectManager.ts; src/game/core/battle.ts; src/game/levels/level01.ts; src/game/levels/pools.ts (new); src/app/App.tsx; src/app/i18n.ts; public/cards/Card_006.svg through Card_019.svg (new blank assets); tests/battle.test.ts; tests/App.test.tsx; tests/balance.test.ts (new); tests/balanceApp.test.tsx (new); README.md; Stages.md; Agent_Usage_Log.md.
+- Implementation: Campus registers seven new cards and seven intents; City separately registers seven cards and five intents without inventing playable stage settings. Extend GlobalEffectManager with independently stacked, source-tagged future-turn EP effects and expiry; retain existing permanent modifiers, delayed effects, energy carryover, immediate defeat, and final threshold checks. Add bilingual descriptions, intent names/logs, and remaining-duration display in the existing UI. No extra scheduled draw or energy mechanism is needed by the approved cards.
+- Tests Executed: npm test -- --reporter=dot; npm run lint; npm run build.
+- Test Results: All 83 tests passed; lint and TypeScript/production build passed. Legacy behavior uses explicit legacy-pool test fixtures; new tests cover real Campus integration, all balance entries, costs, independent stacking and expiration, future-turn timing, energy floor/carryover, immediate defeat, final-round boundaries, localization and locked City.
+- Status: Complete.
+- Notes: Preserved pre-existing staged work and all legacy definitions, references, and image paths. New Action energy categories are temporary pending user review. No Print Cookbooks, City unlock, Ocean changes, invented education URLs, browser visual verification, commit, push, or deployment. New art remains blank; practical gameplay balance has not been assessed. No outstanding implementation work within the approved scope.
+
+## 2026-11-23 — Fixed horizontal hand and selected-card controls
+- Start Time: Unavailable
+- End Time: Unavailable
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Implement approved option two with fixed-size horizontal cards, selection highlighting, centered Use/Cancel controls, and black/white enabled versus gray disabled scroll controls.
+- Files Modified: src/app/Hand.tsx (new); src/app/App.tsx; src/app/styles.css; src/app/i18n.ts; tests/Hand.test.tsx (new); tests/App.test.tsx; tests/balanceApp.test.tsx; Stages.md; README.md; Agent_Usage_Log.md.
+- Implementation: Fixed 220x340 CSS pixel cards, separate scrollable full-details panel and research references, hover and persistent single selection, bilingual labels, keyboard activation and focus visibility. Use calls the existing engine only after selection; failed actions retain selection. Successful use, turn changes, restart and battle exit clear selection; language changes preserve it. Scroll controls independently reflect actual boundaries, track scrolling and resizing, and move approximately one viewport per click.
+- Tests Executed: npm test -- --reporter=dot; npm run lint; npm run build; localhost browser interaction and visual checks.
+- Test Results: All 86 tests passed; lint and TypeScript/production build passed. Added selection/switch/cancel, localization retention, failed/successful use, energy rejection, scroll boundary/resize and observer cleanup checks. Browser verified selected highlighting, centered controls and enabled/disabled arrows at both horizontal boundaries.
+- Status: Complete.
+- Notes: No new dependencies, external assets, engine changes, deployment, commit or push. Card dimensions and highlight colors remain prototype parameters. Preserved unrelated existing workspace changes. Preview saved outside the project in the authorized visualization directory. No outstanding work within scope.
+
+## Task 018 — Current card design reference
+
+- Date: 2026-11-23
+- Start Time: Unavailable
+- End Time: Unavailable
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Document every currently defined player card in the cards directory with bilingual names, implemented effects, and code IDs.
+- Files Modified: src/game/cards/CardDesigns.md (new), Stages.md, Agent_Usage_Log.md.
+- Implementation: Documented all 19 cards, grouped as seven Campus cards, seven locked-City cards and five retained legacy cards. Included costs, card types, duration timing, legacy modifier timing and the omission of Print Cookbooks. Preserved runtime code and existing workspace work.
+- Tests Executed: npm test -- --reporter=dot; npm run lint; npm run build.
+- Test Results: All 86 tests passed; lint and production build passed.
+- Status: Complete.
+- Notes: Documentation only. No game rule or value changes, commit, push, or deployment. No outstanding work within scope.

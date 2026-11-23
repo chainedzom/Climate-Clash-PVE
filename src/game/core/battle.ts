@@ -84,6 +84,7 @@ export function initializeBattle(
     enemy: { id: level.enemyId, intentIndex: 0 },
     modifiers: { ...defaultModifiers },
     modifierSources: [],
+    ongoingEffects: [],
     delayed: [],
     log: [{ type: "start" }],
   };
@@ -105,8 +106,12 @@ function applyEffect(
   effect: CardEffect,
   random: RandomSource,
   source: ModifierSource,
+  instanceId: string,
 ): string | null {
   switch (effect.type) {
+    case "ongoing":
+      GlobalEffectManager.schedule(state, source, effect.amount, effect.duration, instanceId);
+      break;
     case "ep":
       changeEP(state, effect.amount);
       break;
@@ -156,7 +161,7 @@ export function playCard(
     const issue = applyEffect(state, effect, random, {
       kind: "card",
       id: definition.id,
-    });
+    }, instanceId);
     if (issue) return { success: false, error: issue };
     if (state.result !== "playing") break;
   }
@@ -175,6 +180,8 @@ export function endTurn(
   if (state.result !== "playing") return { success: true, state };
   changeEP(state, state.modifiers.EPChangePerTurn);
   state.log.push({ type: "ongoing", amount: state.modifiers.EPChangePerTurn });
+  if (state.result !== "playing") return { success: true, state };
+  GlobalEffectManager.resolveOngoing(state);
   if (state.result !== "playing") return { success: true, state };
   if (state.round === state.level.maxRounds)
     state.result = state.ep >= state.level.EPThreshold ? "victory" : "defeat";

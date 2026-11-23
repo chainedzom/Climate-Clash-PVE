@@ -4,6 +4,7 @@ import type {
   LocalizedText,
   ResourceCategory,
 } from "../game/types";
+import { enemyActions } from "../game/enemies/definitions";
 import { cards } from "../game/cards/definitions";
 export type Language = "en" | "zh-CN";
 export const cardTypes: Record<CardClassification["cardType"], LocalizedText> = {
@@ -30,6 +31,7 @@ const en = {
   start: "Start Game",
   levelSelection: "Level Selection",
   level: "Level",
+  levelIllustration: "Level illustration",
   available: "Available",
   comingSoon: "Coming Soon · Not implemented",
   backMenu: "Back to Main Menu",
@@ -62,6 +64,13 @@ const en = {
   details: "Card details",
   instance: "Instance",
   play: "Play card",
+  useCard: "Use",
+  cancelCard: "Cancel",
+  selectCard: "Select card",
+  selectedCard: "Selected",
+  selectCardHint: "Select a card to read its details, then choose Use or Cancel.",
+  scrollHandLeft: "Scroll hand left",
+  scrollHandRight: "Scroll hand right",
   effects: "Global modifiers & active effects",
   energyPerTurn: "Energy per turn",
   drawPerTurn: "Cards per turn",
@@ -69,6 +78,11 @@ const en = {
   active: "Active cards",
   effectArt: "Global modifier artwork",
   delayed: "Delayed effects",
+  scheduled: "Scheduled EP effects",
+  remaining: "turns remaining",
+  begins: "Starts in round",
+  playerSource: "Player",
+  enemySource: "Enemy",
   log: "Battle log",
   restartLevel: "Restart level",
   rules: "Game rules",
@@ -95,6 +109,7 @@ const zh: typeof en = {
   start: "开始游戏",
   levelSelection: "关卡选择",
   level: "关卡",
+  levelIllustration: "关卡插图",
   available: "可开始",
   comingSoon: "即将推出 · 尚未实现",
   backMenu: "返回主菜单",
@@ -127,6 +142,13 @@ const zh: typeof en = {
   details: "卡牌详情",
   instance: "实例",
   play: "使用卡牌",
+  useCard: "使用",
+  cancelCard: "取消",
+  selectCard: "选中卡牌",
+  selectedCard: "已选中",
+  selectCardHint: "选中卡牌以查看详情，然后点击使用或取消。",
+  scrollHandLeft: "向左滚动手牌",
+  scrollHandRight: "向右滚动手牌",
   effects: "全局效果与效果区",
   energyPerTurn: "每轮能量",
   drawPerTurn: "每轮抽牌",
@@ -134,6 +156,11 @@ const zh: typeof en = {
   active: "持续卡牌",
   effectArt: "全局效果卡图",
   delayed: "延迟效果",
+  scheduled: "持续 EP 效果",
+  remaining: "剩余回合",
+  begins: "起始回合",
+  playerSource: "玩家",
+  enemySource: "敌人",
   log: "战斗记录",
   restartLevel: "重新开始关卡",
   rules: "游戏规则",
@@ -199,8 +226,8 @@ export function formatLog(entry: BattleLog, language: Language): string {
         : `Round ${entry.round}: played ${cards[entry.cardId].name[language]}`;
     case "enemy":
       return chinese
-        ? `第 ${entry.round} 轮：${entry.name}，EP −${entry.amount}`
-        : `Round ${entry.round}: ${entry.name}, EP −${entry.amount}`;
+        ? `第 ${entry.round} 轮：${enemyActions[entry.name]?.displayName?.[language] ?? entry.name}，EP −${entry.amount}`
+        : `Round ${entry.round}: ${enemyActions[entry.name]?.displayName?.[language] ?? entry.name}, EP −${entry.amount}`;
     case "ongoing":
       return chinese
         ? `持续效果：EP ${signed(entry.amount)}`

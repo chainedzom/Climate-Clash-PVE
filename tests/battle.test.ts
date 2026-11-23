@@ -17,8 +17,13 @@ import {
 } from "../src/game/enemies/EnemyIntentManager";
 import { cards } from "../src/game/cards/definitions";
 import type { ActionResult, CardInstance } from "../src/game/types";
+const legacyLevel = {
+  ...level01,
+  startingDeck: ["Card_001", "Card_002", "Card_003", "Card_004", "Card_005", "Card_001", "Card_003", "Card_004"],
+  enemyActionSequence: ["EnemyAction_001", "EnemyAction_002", "EnemyAction_003"],
+};
 const rng = () => 0.999;
-const initial = () => initializeBattle(level01, rng);
+const initial = () => initializeBattle(legacyLevel, rng);
 function ok<T>(result: ActionResult<T>): T {
   if (!result.success) throw new Error(result.error);
   return result.state;
@@ -220,7 +225,7 @@ describe("global modifiers", () => {
     };
     try {
       const s = initializeBattle(
-        { ...level01, enemyActionSequence: [original.id] },
+        { ...legacyLevel, enemyActionSequence: [original.id] },
         rng,
       );
       const first = ok(endTurn(s, rng));
@@ -291,7 +296,7 @@ describe("turns, intents and outcomes", () => {
     ).toBeUndefined();
     expect(
       initializeBattle(
-        { ...level01, enemyActionSequence: ["EnemyAction_002"] },
+        { ...legacyLevel, enemyActionSequence: ["EnemyAction_002"] },
         rng,
       ).enemy.intentIndex,
     ).toBe(0);
@@ -303,7 +308,7 @@ describe("turns, intents and outcomes", () => {
     "uses threshold %s after the final full settlement",
     (threshold, result) => {
       const s = initializeBattle(
-        { ...level01, maxRounds: 1, EPThreshold: threshold },
+        { ...legacyLevel, maxRounds: 1, EPThreshold: threshold },
         rng,
       );
       s.modifiers.EPChangePerTurn = 20;
