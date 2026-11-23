@@ -5,6 +5,7 @@ export interface LevelEntry {
   id: number;
   title: LocalizedText;
   description: LocalizedText;
+  illustration: string;
   implemented: boolean;
   gameplay?: LevelConfig;
 }
@@ -12,17 +13,29 @@ export interface LevelEntry {
 export const levels: readonly LevelEntry[] = [
   {
     id: 1,
-    title: { en: "Campus", "zh-CN": "校园环境" },
+    illustration: "levels/Level_01.png",
+    title: { en: "Campus", "zh-CN": "校园" },
     description: {
-      en: "Level 1 description placeholder. Theme details and educational context will be added here.",
-      "zh-CN": "关卡 1 介绍占位文字。主题详情与教育背景将在此补充。",
+      en: `The bell rings, and a new day begins on campus. However, behind this seemingly peaceful daily routine,
+           the environment is quietly paying the price—hot water runs continuously in dormitory bathrooms; 
+           exhaust fumes from solo commuters blend into the morning mist; 
+           delivery stations are piled high with "fast fashion" packages in single-use packaging; 
+           leftover food piles up on cafeteria trays; recycling signs by trash bins are ignored; 
+           and air conditioners and fans in classrooms run all night long without anyone paying attention… 
+           These small, everyday habits—which we've come to take for granted—
+           are gradually depleting the campus's energy and resources.`,
+      "zh-CN": `铃声响起，新的一天在校园里开始。然而，看似平静的日常背后，环境正在悄悄付出代价——
+              宿舍浴室里热水长流不歇，通勤路上单人驾车的尾气汇入晨雾，快递站堆满了一次性包装的“快时尚”包裹，
+              食堂餐盘里剩饭越堆越高，垃圾桶前的分类标牌形同虚设，教室的空调和风扇彻夜运转无人问津……
+              这些习以为常的小事，正在一点点消耗着校园的能源与资源。`,
     },
     implemented: true,
     gameplay: level01,
   },
   {
     id: 2,
-    title: { en: "Placeholder 2", "zh-CN": "占位主题 2" },
+    illustration: "levels/Level_02.png",
+    title: { en: "City", "zh-CN": "城市" },
     description: {
       en: "Level 2 description placeholder. Theme details and educational context will be added here.",
       "zh-CN": "关卡 2 介绍占位文字。主题详情与教育背景将在此补充。",
@@ -31,7 +44,8 @@ export const levels: readonly LevelEntry[] = [
   },
   {
     id: 3,
-    title: { en: "Placeholder 3", "zh-CN": "占位主题 3" },
+    illustration: "levels/Level_03.png",
+    title: { en: "Ocean", "zh-CN": "海洋" },
     description: {
       en: "Level 3 description placeholder. Theme details and educational context will be added here.",
       "zh-CN": "关卡 3 介绍占位文字。主题详情与教育背景将在此补充。",
@@ -40,6 +54,7 @@ export const levels: readonly LevelEntry[] = [
   },
   {
     id: 4,
+    illustration: "levels/Level_04.png",
     title: { en: "Placeholder 4", "zh-CN": "占位主题 4" },
     description: {
       en: "Level 4 description placeholder. Theme details and educational context will be added here.",
@@ -49,6 +64,7 @@ export const levels: readonly LevelEntry[] = [
   },
   {
     id: 5,
+    illustration: "levels/Level_05.png",
     title: { en: "Placeholder 5", "zh-CN": "占位主题 5" },
     description: {
       en: "Level 5 description placeholder. Theme details and educational context will be added here.",

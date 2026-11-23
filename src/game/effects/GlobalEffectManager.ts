@@ -1,3 +1,4 @@
+import { changeEP } from "../core/changeEP";
 import type {
   ActionResult,
   GameState,
@@ -9,7 +10,28 @@ export const defaultModifiers: GlobalModifiers = {
   energyGainedPerTurn: 4,
   EPChangePerTurn: 0,
 };
+
 export class GlobalEffectManager {
+  static schedule(state: GameState, source: ModifierSource, amount: number, duration: number, instanceId?: string) {
+    state.ongoingEffects.push({ source, amount, remaining: duration, startRound: state.round + 1, instanceId });
+  }
+
+  static resolveOngoing(state: GameState) {
+    for (const effect of state.ongoingEffects) {
+      if (effect.startRound > state.round) continue;
+      changeEP(state, effect.amount);
+      state.log.push({ type: "ongoing", amount: effect.amount });
+      effect.remaining--;
+      if (state.result !== "playing") break;
+    }
+    const expired = state.ongoingEffects.filter((effect) => effect.remaining === 0);
+    state.ongoingEffects = state.ongoingEffects.filter((effect) => effect.remaining > 0);
+    state.player.activeEffects = state.player.activeEffects.filter((card) =>
+      !expired.some((effect) => effect.instanceId === card.instanceId) ||
+      state.ongoingEffects.some((effect) => effect.instanceId === card.instanceId),
+    );
+  }
+
   static apply(
     state: GameState,
     changes: Partial<GlobalModifiers>,

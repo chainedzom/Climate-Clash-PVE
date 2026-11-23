@@ -27,3 +27,9 @@
 - [definitions.ts](./definitions.ts) 保存行动编号、双语描述和效果配置。
 - [EnemyIntentManager.ts](./EnemyIntentManager.ts) 按关卡序列查找当前意图、预览下一意图并计算下一索引。
 - [resolveEnemyAction.ts](./resolveEnemyAction.ts) 在回合结束时结算当前行动。
+
+## 当前 Campus / City 意图（2026-11-23）
+- 原 EnemyAction_001–003 保留用于旧原型兼容，不再进入 Campus 的行动序列。
+- Campus：EnemyAction_004–010 分别对应 30 Minute Shower、Solo Car Commute、Fast Fashion Haul、Contaminate Trash、Leave Electronics Plugged/Running、Ruin Dining Halls、Construct Parking。
+- City：EnemyAction_011–015 分别对应 Idle Away、Food to the Trashcan、Sprinkler Spill、Use Once Throw、Cool an Empty House；仅注册数据，关卡继续未开放。
+- 具体数值和双语描述在 balance.ts。每回合仍仅按现有顺序选择一个意图；新持续损失由 GlobalEffectManager 按独立实例在后续回合的敌人行动后结算。Cool an Empty House 扣除即时能量并截断到 0，不修改每回合能量属性。

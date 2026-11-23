@@ -1,0 +1,27 @@
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
+import App from "../src/app/App";
+afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+it("plays the real Campus pool and translates duration, enemy names and history in place", () => {
+  localStorage.clear();
+  vi.spyOn(Math, "random").mockReturnValue(0.999);
+  render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+  fireEvent.click(screen.getByRole("button", { name: /^Level 1 Campus/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+  expect(screen.getByRole("heading", { name: "30 Minute Shower" })).toBeInTheDocument();
+  const card = within(screen.getByRole("heading", { name: "Resident Hall Competition" }).closest("article")!);
+  fireEvent.click(card.getByRole("button"));
+  fireEvent.click(screen.getByRole("button", { name: "Use" }));
+  expect(screen.getByText(/Player: Resident Hall Competition/)).toHaveTextContent("turns remaining: 3");
+  fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
+  expect(screen.getByText("91")).toBeInTheDocument();
+  fireEvent.change(screen.getByRole("combobox"), { target: { value: "zh-CN" } });
+  expect(screen.getByText("回合 2 / 5")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "独自驾车通勤" })).toBeInTheDocument();
+  expect(screen.getByText(/玩家: 宿舍竞赛/)).toHaveTextContent("剩余回合: 3");
+  expect(screen.getByText("第 1 轮：淋浴三十分钟，EP −9")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /结束回合/ }));
+  expect(screen.getByText(/玩家: 宿舍竞赛/)).toHaveTextContent("剩余回合: 2");
+  expect(screen.getByText("86")).toBeInTheDocument();
+});

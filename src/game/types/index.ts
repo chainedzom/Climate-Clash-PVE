@@ -19,7 +19,15 @@ export type ModifierSource = {
   kind: "card" | "enemy";
   id: string;
 };
+export interface OngoingEffect {
+  source: ModifierSource;
+  startRound: number;
+  remaining: number;
+  amount: number;
+  instanceId?: string;
+}
 export type CardEffect =
+  | { type: "ongoing"; amount: number; duration: number }
   | { type: "ep" | "energy" | "draw"; amount: number }
   | { type: "modifiers"; changes: Partial<GlobalModifiers> }
   | { type: "delayed"; rounds: number; effect: { type: "ep"; amount: number } };
@@ -53,6 +61,9 @@ export interface EnemyIntent {
   name: string;
   description: LocalizedText;
   epLoss: number;
+  displayName?: LocalizedText;
+  energyChange?: number;
+  ongoingEffects?: { amount: number; duration: number }[];
   modifierChanges?: Partial<GlobalModifiers>;
   references: EducationalReference[];
 }
@@ -90,6 +101,7 @@ export interface GameState {
   modifiers: GlobalModifiers;
   modifierSources: ModifierSource[];
   result: GameResult;
+  ongoingEffects: OngoingEffect[];
   delayed: { dueRound: number; effect: { type: "ep"; amount: number } }[];
   log: BattleLog[];
 }

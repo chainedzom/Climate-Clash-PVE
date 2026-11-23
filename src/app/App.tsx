@@ -3,14 +3,15 @@ import type { ActionResult, GameState } from "../game/types";
 import {
   playCard,
   endTurn,
-  cardUnavailable,
 } from "../game/core/battle";
 import { cards } from "../game/cards/definitions";
 import { findLevel, levels } from "../game/levels/catalog";
 import { initializeLevel } from "../game/core/initializeLevel";
+import { enemyActions } from "../game/enemies/definitions";
 import { intentManager } from "../game/enemies/EnemyIntentManager";
 import { concepts, formatLog, initialLanguage, messages, signed } from "./i18n";
 import type { Language } from "./i18n";
+import { Hand } from "./Hand";
 import { CardClassificationLabel } from "./CardClassificationLabel";
 export default function App() {
   const [state, setState] = useState<GameState | null>(null),
@@ -18,6 +19,7 @@ export default function App() {
   const [language, setLanguage] = useState<Language>(initialLanguage);
   const [page, setPage] = useState<"menu" | "levels" | "description">("menu");
   const [selectedLevelId, setSelectedLevelId] = useState(1);
+  const [battleVersion, setBattleVersion] = useState(0);
   const leaveDialog = useRef<HTMLDialogElement>(null);
   const selectedLevel = findLevel(selectedLevelId);
   const t = messages[language];
@@ -38,6 +40,7 @@ export default function App() {
     const result = initializeLevel(selectedLevelId);
     if (result.success) {
       setState(result.state);
+      setBattleVersion((version) => version + 1);
       setError("");
     } else setError(result.error);
   };
@@ -99,7 +102,7 @@ export default function App() {
                     }}>
                     <span>{t.level} {level.id}</span>
                     <strong>{level.title[language]}</strong>
-                    <span>{level.implemented ? t.available : t.comingSoon}</span>
+                    <span className="level-availability" data-available={level.implemented}>{level.implemented ? t.available : t.comingSoon}</span>
                   </button>
                 ))}
               </div>
@@ -109,8 +112,21 @@ export default function App() {
             <>
               <p className="eyebrow">{t.level} {selectedLevelId}</p>
               <h2>{selectedLevel?.title[language] ?? t.invalidLevel}</h2>
-              <p className="level-description">{selectedLevel?.description[language]}</p>
-              <p>{selectedLevel?.implemented ? t.available : t.comingSoon}</p>
+              <p className="level-availability" data-available={!!selectedLevel?.implemented}>
+                {selectedLevel?.implemented ? t.available : t.comingSoon}
+              </p>
+              <div className="level-content">
+                <p className="level-description">{selectedLevel?.description[language]}</p>
+                {selectedLevel && (
+                  <img
+                    className="level-illustration"
+                    src={`${import.meta.env.BASE_URL}${selectedLevel.illustration}`}
+                    alt={`${t.levelIllustration} · ${t.level} ${selectedLevel.id} · ${selectedLevel.title[language]}`}
+                    width={640}
+                    height={360}
+                  />
+                )}
+              </div>
               <div className="level-navigation">
                 <button disabled={!selectedLevel?.implemented} onClick={start}>{t.start}</button>
                 <button className="secondary" onClick={() => setPage("levels")}>{t.backLevels}</button>
@@ -166,7 +182,7 @@ export default function App() {
               <p className="eyebrow">{state.enemy.id}</p>
               <h2>
                 {state.result === "playing"
-                  ? (intent?.current()?.name ?? t.noAction)
+                  ? (intent?.current()?.displayName?.[language] ?? intent?.current()?.name ?? t.noAction)
                   : t.ended}
               </h2>
               <p>
@@ -175,7 +191,7 @@ export default function App() {
                   : t.locked}
               </p>
               <small>
-                {t.nextIntent}: {intent?.next()?.name ?? t.none} ·{" "}
+                {t.nextIntent}: {intent?.next()?.displayName?.[language] ?? intent?.next()?.name ?? t.none} ·{" "}
                 {t.references}
               </small>
             </div>
@@ -196,66 +212,12 @@ export default function App() {
               <button onClick={start}>{t.restart}</button>
             </section>
           )}
-          <section>
-            <div className="section-title">
-              <h2>
-                {t.hand} <small>{state.player.hand.length} / 99</small>
-              </h2>
-              <span>
-                {t.drawPile} {state.player.drawPile.length} · {t.discardPile}{" "}
-                {state.player.discardPile.length}
-              </span>
-            </div>
-            <div className="cards">
-              {state.player.hand.map((instance) => {
-                const card = cards[instance.definitionId],
-                  reason = cardUnavailable(state, instance);
-                return (
-                  <article className="card" key={instance.instanceId}>
-                    <div className="section-title">
-                      <b className="cost">{card.cost}</b>
-                    </div>
-                    <CardClassificationLabel
-                      classification={card}
-                      language={language}
-                    />
-                    <h3>{card.name[language]}</h3>
-                    <img
-                      className="card-art"
-                      src={`${import.meta.env.BASE_URL}cards/${card.id}.svg`}
-                      alt=""
-                    />
-                    <p>{card.description[language]}</p>
-                    <details>
-                      <summary>{t.details}</summary>
-                      <small>
-                        {t.instance}: {instance.instanceId}
-                        <br />
-                        {card.references.length
-                          ? card.references.map((reference) => (
-                              <a
-                                key={reference.url}
-                                href={reference.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                {t.researchReference} · {reference.title}
-                              </a>
-                            ))
-                          : t.references}
-                      </small>
-                    </details>
-                    <button
-                      disabled={!!reason}
-                      onClick={() => act(playCard(state, instance.instanceId))}
-                    >
-                      {reason ? errorText(reason) : t.play}
-                    </button>
-                  </article>
-                );
-              })}
-            </div>
-          </section>
+          <Hand key={`${battleVersion}:${state.round}:${state.result}`}
+            state={state} language={language} onPlay={(id) => {
+              const result = playCard(state, id);
+              act(result);
+              return result.success;
+            }} />
           <p role="alert">{error ? errorText(error) : ""}</p>
           <section className="effects">
             <h2>{t.effects}</h2>
@@ -285,6 +247,17 @@ export default function App() {
                       language={language}
                     />
                   )}
+                </li>
+              ))}
+            </ul>
+            <p>{t.scheduled}:</p>
+            <ul>
+              {state.ongoingEffects.map((effect, index) => (
+                <li key={index}>
+                  {effect.source.kind === "card" ? t.playerSource : t.enemySource}: {effect.source.kind === "card"
+                    ? cards[effect.source.id].name[language]
+                    : enemyActions[effect.source.id].displayName?.[language] ?? effect.source.id}
+                  {` · EP ${signed(effect.amount)} · ${t.remaining}: ${effect.remaining} · ${t.begins}: ${effect.startRound}`}
                 </li>
               ))}
             </ul>
