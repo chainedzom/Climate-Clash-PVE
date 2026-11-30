@@ -190,6 +190,9 @@ export default function App() {
                   ? (intent?.current()?.displayName?.[language] ?? intent?.current()?.name ?? t.noAction)
                   : t.ended}
               </h2>
+              {state.result === "playing" && intent?.current()?.context?.[language].map((paragraph, index) => (
+                <p className="intent-context" key={index}>{paragraph}</p>
+              ))}
               <p>
                 {state.result === "playing"
                   ? [intent?.current()?.description[language], intent?.current()?.environmentalDescription?.[language]].filter(Boolean).join(" ")

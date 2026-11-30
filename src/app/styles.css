@@ -111,3 +111,5 @@
 .intent-text { min-width: 0; overflow-wrap: anywhere; }
 .intent-art { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: white; border: 2px solid #b9d2c1; border-radius: 10px; }
 @media (max-width: 750px) { .arena { grid-template-columns: minmax(0, 1fr); } }
+
+.intent-context { font: inherit; white-space: pre-line; }

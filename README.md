@@ -134,3 +134,8 @@ App 将所选数字 ID 显式传给 `src/game/core/initializeLevel.ts` 的 initi
 - 128 项测试、lint、类型检查和生产构建通过，已进行桌面与 375px 窄屏浏览器检查。无新增依赖，未部署。
 
 敌方图片补全约定（2026-11-29）：artwork.ts 已为 balance.ts 定义的 EnemyAction_004–015 配置同编号 PNG（enemy-actions/EnemyAction_编号.png）。文件可逐步放入 public/enemy-actions/；暂不检查敌方图片文件完整性，缺失时沿用统一占位图。保留其他编号的现有配置。
+
+
+## 敌人意图背景描述（2026-11-29）
+- `src/game/enemies/balance.ts` 中每个意图在 `displayName` 与 `description` 之间维护 `context`，格式为 `{ "en": ["Short context."], "zh-CN": ["简短背景。"] }`，每种语言可提供多段文字或空数组。
+- 当前意图名称下方以普通正文字体逐段显示，每段结束后换行，再另起段显示效果说明；语言切换即时更新且保留战斗。旧意图可省略该字段。新增文字为可编辑原型草稿。

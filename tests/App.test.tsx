@@ -301,3 +301,27 @@ it("shares a configured PNG between hand and effect artwork", () => {
     cardArtwork.Card_002 = previous;
   }
 });
+
+it("renders intent context as separate bilingual body paragraphs without resetting battle", () => {
+  level01.enemyActionSequence = ["EnemyAction_004", "EnemyAction_005"];
+  const intent = enemyActions.EnemyAction_004;
+  const original = intent.context;
+  try {
+    intent.context = { en: ["First context paragraph.", "Second context paragraph."], "zh-CN": ["第一段背景。", "第二段背景。"] };
+    render(<App />);
+    startLevel();
+    const first = screen.getByText("First context paragraph.");
+    expect(first.tagName).toBe("P");
+    expect(first).toHaveClass("intent-context");
+    expect(first.nextElementSibling).toHaveTextContent("Second context paragraph.");
+    expect(first.nextElementSibling?.nextElementSibling).toHaveTextContent("Immediately lose 9 EP.");
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "zh-CN" } });
+    expect(screen.getByText("第一段背景。").nextElementSibling).toHaveTextContent("第二段背景。");
+    expect(screen.getByText("回合 1 / 5")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /结束回合/ }));
+    expect(screen.queryByText("第一段背景。")).not.toBeInTheDocument();
+    expect(screen.getByText("独自开车完成一次通勤。")).toBeInTheDocument();
+  } finally {
+    intent.context = original;
+  }
+});

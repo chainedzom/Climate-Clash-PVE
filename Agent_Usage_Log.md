@@ -448,3 +448,12 @@
 - Status: Complete; image files to be supplied progressively by the user.
 - Notes: No image completeness checks, resource creation, game rule changes, or deployment.
 - Final Validation: Lint rerun passed.
+
+
+## 2026-11-29 — Enemy intent context
+- Request: Add bilingual context arrays between displayName and description in balance.ts and display brief body text with paragraph breaks.
+- Changes: Added optional typed context to EnemyIntent, populated all 12 balance intents, moved the existing shower context out of its mechanical description, and rendered context paragraphs before effects with inherited body typography. Updated README.md and Stages.md. Preserved existing user edits and gameplay values.
+- Validation: 131 tests passed; ESLint passed. Added bilingual multi-paragraph rendering, language/state preservation, intent transition and data coverage. Production build result recorded below. No browser visual inspection or deployment.
+- Remaining: Context copy is editable prototype text; no unfinished implementation.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+- Final validation: Production build including TypeScript checks passed.
