@@ -4,6 +4,7 @@ import type {
   GameState,
   GlobalModifiers,
   ModifierSource,
+  ScheduledResource,
 } from "../types";
 export const defaultModifiers: GlobalModifiers = {
   cardsDrawnPerTurn: 1,
@@ -12,18 +13,38 @@ export const defaultModifiers: GlobalModifiers = {
 };
 
 export class GlobalEffectManager {
-  static schedule(state: GameState, source: ModifierSource, amount: number, duration: number, instanceId?: string) {
-    state.ongoingEffects.push({ source, amount, remaining: duration, startRound: state.round + 1, instanceId });
+  static schedule(state: GameState, source: ModifierSource, amount: number, duration: number, instanceId?: string, resource?: ScheduledResource) {
+    state.ongoingEffects.push({ source, amount, remaining: duration, startRound: state.round + 1, instanceId, resource });
+  }
+
+  static resolveTurnStart(state: GameState, draw: (amount: number) => void) {
+    // Apply all energy changes before any extra draws, regardless of registration order.
+    for (const resource of ["energy", "draw"] as const) {
+      for (const effect of state.ongoingEffects) {
+        if (effect.startRound > state.round || effect.resource !== resource) continue;
+        if (resource === "energy") {
+          state.player.energy = Math.max(0, Math.min(999, state.player.energy + effect.amount));
+        } else {
+          draw(effect.amount);
+        }
+        effect.remaining--;
+      }
+    }
+    this.removeExpired(state);
   }
 
   static resolveOngoing(state: GameState) {
     for (const effect of state.ongoingEffects) {
-      if (effect.startRound > state.round) continue;
+      if (effect.startRound > state.round || (effect.resource && effect.resource !== "ep")) continue;
       changeEP(state, effect.amount);
       state.log.push({ type: "ongoing", amount: effect.amount });
       effect.remaining--;
       if (state.result !== "playing") break;
     }
+    this.removeExpired(state);
+  }
+
+  private static removeExpired(state: GameState) {
     const expired = state.ongoingEffects.filter((effect) => effect.remaining === 0);
     state.ongoingEffects = state.ongoingEffects.filter((effect) => effect.remaining > 0);
     state.player.activeEffects = state.player.activeEffects.filter((card) =>

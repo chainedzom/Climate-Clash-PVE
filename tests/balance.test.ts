@@ -22,7 +22,7 @@ describe("approved stage balance", () => {
     expect(campusCardIds).toHaveLength(7);
     expect(cityCardIds).toHaveLength(7);
     expect(campusIntentIds).toHaveLength(7);
-    expect(cityIntentIds).toHaveLength(5);
+    expect(cityIntentIds).toHaveLength(7);
     expect(balanceCards.some((card) => card.name.en === "Print Cookbooks")).toBe(false);
     expect(level01.startingDeck).toEqual(stagePools.Level_01.cardIds);
     expect(level01.enemyActionSequence).toEqual(stagePools.Level_01.intentIds);

@@ -1,7 +1,9 @@
 import type { CardDefinition } from "../types";
+import { oceanCards } from "./ocean";
 import { balanceCards } from "./balance";
 export const cards: Record<string, CardDefinition> = {
   ...Object.fromEntries(balanceCards.map((card) => [card.id, card])),
+  ...Object.fromEntries(oceanCards.map((card) => [card.id, card])),
   Card_001: {
     id: "Card_001",
     cardType: "event",

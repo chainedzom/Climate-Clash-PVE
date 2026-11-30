@@ -49,6 +49,7 @@ export function Hand({ state, language, onPlay }: {
         {selected && instance ? <>
           <strong>{selected.name[language]}</strong>
           <p>{selected.description[language]}</p>
+            {selected.environmentalDescription && <p>{selected.environmentalDescription[language]}</p>}
           <small>{t.instance}: {instance.instanceId}</small>
           <div>{selected.references.length ? selected.references.map((reference) => (
             <a key={reference.url} href={reference.url} target="_blank" rel="noopener noreferrer">

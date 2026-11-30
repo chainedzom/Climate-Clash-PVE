@@ -20,7 +20,7 @@ export function resolveEnemyAction(state: GameState): string | null {
   if (state.result !== "playing" || !intent) return null;
   state.player.energy = Math.max(0, Math.min(999, state.player.energy + (intent.energyChange ?? 0)));
   for (const effect of intent.ongoingEffects ?? []) {
-    GlobalEffectManager.schedule(state, { kind: "enemy", id: intent.id }, effect.amount, effect.duration);
+    GlobalEffectManager.schedule(state, { kind: "enemy", id: intent.id }, effect.amount, effect.duration, undefined, effect.resource);
   }
   if (!intent.modifierChanges) return null;
 

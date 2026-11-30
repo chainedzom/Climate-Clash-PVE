@@ -33,3 +33,21 @@
 - Campus：EnemyAction_004–010 分别对应 30 Minute Shower、Solo Car Commute、Fast Fashion Haul、Contaminate Trash、Leave Electronics Plugged/Running、Ruin Dining Halls、Construct Parking。
 - City：EnemyAction_011–015 分别对应 Idle Away、Food to the Trashcan、Sprinkler Spill、Use Once Throw、Cool an Empty House；仅注册数据，关卡继续未开放。
 - 具体数值和双语描述在 balance.ts。每回合仍仅按现有顺序选择一个意图；新持续损失由 GlobalEffectManager 按独立实例在后续回合的敌人行动后结算。Cool an Empty House 扣除即时能量并截断到 0，不修改每回合能量属性。
+
+## City / Ocean 新增意图（2026-11-29）
+
+定义位于 `incremental.ts`，沿用顺序选择机制，不新增 Big 意图权重或稀有度规则。所有持续效果从执行后的下一回合开始，EP 仍在敌人行动后结算。
+
+| ID | English name | 中文名 | 效果 |
+| --- | --- | --- | --- |
+| EnemyAction_016 | Cut Transit Service | 削减公交服务 | 未来 3 回合正常补充能量后扣 1 能量（最低 0），敌人行动后扣 6 EP；最多扣 3 能量、18 EP。 |
+| EnemyAction_017 | Pave Over Green Space | 铺平绿地 | 立即扣 8 EP，未来 3 回合各扣 6 EP，最多扣 26 EP。 |
+| EnemyAction_018 | Oily Runoff | 含油径流 | 立即扣 10 EP。 |
+| EnemyAction_019 | Plastic Litter | 塑料垃圾 | 未来 3 回合各扣 5 EP，最多扣 15 EP。 |
+| EnemyAction_020 | Tide-Pool Trampling | 踩踏潮池 | 立即扣 9 EP。 |
+| EnemyAction_021 | Bucket Collectors | 提桶采集者 | 立即扣 10 EP。 |
+| EnemyAction_022 | Sunscreen Wash off | 防晒产品冲入海水 | 立即扣 7 EP。 |
+| EnemyAction_023 | Runoff Surge | 径流激增 | 立即扣 14 EP，未来 2 回合各扣 6 EP，最多扣 26 EP。 |
+| EnemyAction_024 | Plastic Tide | 塑料潮 | 未来 4 回合各扣 7 EP，最多扣 28 EP。 |
+
+016–017 加入 City，018–024 加入 Ocean；两个关卡保持未开放，旧定义保留。

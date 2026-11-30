@@ -19,7 +19,14 @@ export type ModifierSource = {
   kind: "card" | "enemy";
   id: string;
 };
+export type ScheduledResource = "ep" | "energy" | "draw";
+export interface ScheduledComponent {
+  resource?: ScheduledResource; // Omitted means legacy end-of-turn EP.
+  amount: number;
+  duration: number;
+}
 export interface OngoingEffect {
+  resource?: ScheduledResource;
   source: ModifierSource;
   startRound: number;
   remaining: number;
@@ -27,7 +34,7 @@ export interface OngoingEffect {
   instanceId?: string;
 }
 export type CardEffect =
-  | { type: "ongoing"; amount: number; duration: number }
+  | ({ type: "ongoing" } & ScheduledComponent)
   | { type: "ep" | "energy" | "draw"; amount: number }
   | { type: "modifiers"; changes: Partial<GlobalModifiers> }
   | { type: "delayed"; rounds: number; effect: { type: "ep"; amount: number } };
@@ -47,6 +54,7 @@ export type CardDefinition = CardClassification & {
   id: string;
   name: LocalizedText;
   description: LocalizedText;
+  environmentalDescription?: LocalizedText;
   cost: number;
   effects: CardEffect[];
   references: EducationalReference[];
@@ -60,10 +68,11 @@ export interface EnemyIntent {
   id: string;
   name: string;
   description: LocalizedText;
+  environmentalDescription?: LocalizedText;
   epLoss: number;
   displayName?: LocalizedText;
   energyChange?: number;
-  ongoingEffects?: { amount: number; duration: number }[];
+  ongoingEffects?: ScheduledComponent[];
   modifierChanges?: Partial<GlobalModifiers>;
   references: EducationalReference[];
 }
