@@ -187,7 +187,7 @@ export default function App() {
               </h2>
               <p>
                 {state.result === "playing"
-                  ? intent?.current()?.description[language]
+                  ? [intent?.current()?.description[language], intent?.current()?.environmentalDescription?.[language]].filter(Boolean).join(" ")
                   : t.locked}
               </p>
               <small>
@@ -257,7 +257,7 @@ export default function App() {
                   {effect.source.kind === "card" ? t.playerSource : t.enemySource}: {effect.source.kind === "card"
                     ? cards[effect.source.id].name[language]
                     : enemyActions[effect.source.id].displayName?.[language] ?? effect.source.id}
-                  {` · EP ${signed(effect.amount)} · ${t.remaining}: ${effect.remaining} · ${t.begins}: ${effect.startRound}`}
+                  {` · ${effect.resource === "energy" ? t.energy : effect.resource === "draw" ? t.drawPerTurn : "EP"} ${signed(effect.amount)} · ${t.remaining}: ${effect.remaining} · ${t.begins}: ${effect.startRound} · ${effect.resource && effect.resource !== "ep" ? t.turnStart : t.afterEnemy}`}
                 </li>
               ))}
             </ul>

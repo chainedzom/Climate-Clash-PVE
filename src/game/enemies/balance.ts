@@ -1,3 +1,4 @@
+import { extraCityIntentIds } from "./incremental";
 import type { EnemyIntent } from "../types";
 
 export const balanceIntents: EnemyIntent[] = [
@@ -197,4 +198,4 @@ export const balanceIntents: EnemyIntent[] = [
 ];
 
 export const campusIntentIds = balanceIntents.slice(0, 7).map((intent) => intent.id);
-export const cityIntentIds = balanceIntents.slice(7).map((intent) => intent.id);
+export const cityIntentIds = [...balanceIntents.slice(7).map((intent) => intent.id), ...extraCityIntentIds];

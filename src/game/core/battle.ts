@@ -47,6 +47,7 @@ function beginRound(state: GameState, random: RandomSource) {
     999,
     state.player.energy + state.modifiers.energyGainedPerTurn,
   );
+  GlobalEffectManager.resolveTurnStart(state, (amount) => draw(state, amount, random));
   draw(state, state.modifiers.cardsDrawnPerTurn, random);
 }
 export function initializeBattle(
@@ -110,7 +111,7 @@ function applyEffect(
 ): string | null {
   switch (effect.type) {
     case "ongoing":
-      GlobalEffectManager.schedule(state, source, effect.amount, effect.duration, instanceId);
+      GlobalEffectManager.schedule(state, source, effect.amount, effect.duration, instanceId, effect.resource);
       break;
     case "ep":
       changeEP(state, effect.amount);

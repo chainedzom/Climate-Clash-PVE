@@ -346,3 +346,45 @@
 - Test Results: All 86 tests passed; lint and production build passed.
 - Status: Complete.
 - Notes: Documentation only. No game rule or value changes, commit, push, or deployment. No outstanding work within scope.
+
+## Task 019 — Require synchronized card design documentation
+
+- Date: 2026-11-29
+- Start Time: Unavailable
+- End Time: Unavailable
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Require agents to maintain CardDesigns.md when changing card designs.
+- Files Modified: AGENTS.md, Stages.md, Agent_Usage_Log.md.
+- Implementation: Added an explicit same-task requirement to synchronize bilingual names, code IDs, effects and timing, types, costs, and pool or retained status in src/game/cards/CardDesigns.md whenever designs are added, changed, or removed.
+- Tests Executed: npm test -- --reporter=dot; npm run lint; npm run build.
+- Test Results: All 86 tests passed; lint and production build passed.
+- Status: Complete.
+- Notes: Documentation policy only; no runtime or card design changes. No outstanding work within scope.
+
+## Task 020 — Incremental City and Ocean cards and enemy intents
+
+- Date: 2026-11-29
+- Start Time: Unavailable
+- End Time: Unavailable
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Add two City enemy intents, seven Ocean player cards and seven Ocean enemy intents from the supplied incremental specification, preserving existing content and mechanics.
+- Files Created: src/game/cards/ocean.ts; src/game/enemies/incremental.ts; public/cards/Card_020.svg through Card_026.svg; tests/incremental.test.ts; tests/incrementalApp.test.tsx; tests/incrementalValidation.test.ts.
+- Files Modified: src/game/types/index.ts; src/game/cards/definitions.ts; src/game/cards/CardDesigns.md; src/game/enemies/definitions.ts; src/game/enemies/balance.ts; src/game/enemies/resolveEnemyAction.ts; src/game/enemies/EnemyActions.md; src/game/effects/GlobalEffectManager.ts; src/game/core/battle.ts; src/game/levels/pools.ts; src/app/App.tsx; src/app/Hand.tsx; src/app/i18n.ts; tests/balance.test.ts; README.md; Stages.md; Agent_Usage_Log.md.
+- Implementation: Added Card_020-026 and EnemyAction_016-024 without changing existing content values. City and Ocean each have seven cards and seven intents; Campus remains at the previously approved seven cards and seven intents, with Print Cookbooks omitted. Extended the existing ongoing effect system with optional EP/energy/draw resource components, independently counted at their applicable start or end timing. Reused existing draw and shuffle logic; retained energy floors/carryover, immediate defeat and final resolution order. Added bilingual gameplay/environment descriptions and duration timing to existing UI. Updated all 26 card designs in CardDesigns.md.
+- User Confirmation: The user explicitly authorized any existing Action resource category as a placeholder pending manual assignment. All five Ocean Actions temporarily use energy; no category schema, existing assignments or category UI changed.
+- Tests Executed: npm test -- --reporter=dot; npm run lint; npm run build.
+- Test Results: All 115 tests passed. Lint and production build, including TypeScript checking, passed. Tests cover counts and IDs, approved costs/lifetime totals, separate pools, locked stages, existing content regressions, independent start/end duration counters, stacking, energy floors/carryover, immediate and scheduled defeat, final-round boundaries and expiration, extra draws with reshuffling/exhaustion/hand limits, bilingual environment context and active-effect display.
+- Status: Complete for content registration and tested engine support.
+- Limitations: City and Ocean remain unavailable because formal round counts, victory thresholds, enemy and complete gameplay configurations are absent; no production values or unlock rules were invented. A playable Ocean stage awaits these settings and explicit opening. New art is blank SVG placeholders; no generated or external artwork. No browser visual verification or practical gameplay balance assessment. Existing staged/unstaged documentation work was preserved. No commit, push, or deployment.
