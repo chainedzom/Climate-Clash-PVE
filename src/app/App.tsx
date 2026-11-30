@@ -175,12 +175,6 @@ export default function App() {
               <small>{t.threshold}</small>
               <strong>≥ {state.level.EPThreshold}</strong>
             </div>
-            <div>
-              <small>{t.energy}</small>
-              <strong>
-                {state.player.energy} <small>/ 999</small>
-              </strong>
-            </div>
           </section>
           <section className="arena">
             <div className="intent-text">

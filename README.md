@@ -139,3 +139,5 @@ App 将所选数字 ID 显式传给 `src/game/core/initializeLevel.ts` 的 initi
 ## 敌人意图背景描述（2026-11-29）
 - `src/game/enemies/balance.ts` 中每个意图在 `displayName` 与 `description` 之间维护 `context`，格式为 `{ "en": ["Short context."], "zh-CN": ["简短背景。"] }`，每种语言可提供多段文字或空数组。
 - 当前意图名称下方以普通正文字体逐段显示，每段结束后换行，再另起段显示效果说明；语言切换即时更新且保留战斗。旧意图可省略该字段。新增文字为可编辑原型草稿。
+
+可用能量展示框位于手牌操作行左侧，与 Use / 使用、Cancel / 取消、End Turn / 结束回合共同居中；窄屏空间不足时沿用自动换行。

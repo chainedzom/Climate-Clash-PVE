@@ -457,3 +457,12 @@
 - Remaining: Context copy is editable prototype text; no unfinished implementation.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
 - Final validation: Production build including TypeScript checks passed.
+
+## 2026-11-29 — Move available energy into the hand action row
+- Request: Place available energy on the same row as Use, Cancel and End Turn.
+- Files: src/app/App.tsx; src/app/Hand.tsx; src/app/styles.css; README.md; Stages.md; Agent_Usage_Log.md.
+- Changes: Move the existing bilingual energy display to the left of the hand buttons, retain centered wrapping controls and use three columns for the remaining desktop status boxes. No gameplay or card design changes.
+- Baseline validation: 129 of 131 tests passed; two existing failures in artwork.test.tsx and incrementalValidation.test.ts are caused by missing configured card assets.
+- Visual verification: No browser inspection. No deployment.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+- Final validation: All 20 relevant UI tests passed; lint, TypeScript checks and production build passed. Layout implementation complete; existing missing-card-asset failures remain outside scope.
