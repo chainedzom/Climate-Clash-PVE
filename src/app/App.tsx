@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ActionResult, GameState } from "../game/types";
 import {
   playCard,
@@ -13,6 +13,9 @@ import { concepts, formatLog, initialLanguage, messages, signed } from "./i18n";
 import type { Language } from "./i18n";
 import { Hand } from "./Hand";
 import { CardClassificationLabel } from "./CardClassificationLabel";
+import { ArtworkImage } from "./ArtworkImage";
+import { placeholderArtwork, getArtworkPath } from "./assets/artwork";
+
 export default function App() {
   const [state, setState] = useState<GameState | null>(null),
     [error, setError] = useState("");
@@ -20,12 +23,17 @@ export default function App() {
   const [page, setPage] = useState<"menu" | "levels" | "description">("menu");
   const [selectedLevelId, setSelectedLevelId] = useState(1);
   const [battleVersion, setBattleVersion] = useState(0);
+  const restartCancel = useRef<HTMLButtonElement>(null);
+  const restartDialog = useRef<HTMLDialogElement>(null);
   const leaveDialog = useRef<HTMLDialogElement>(null);
   const selectedLevel = findLevel(selectedLevelId);
   const t = messages[language];
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
+  useLayoutEffect(() => {
+    if (battleVersion > 0) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [battleVersion]);
   const changeLanguage = (value: Language) => {
     setLanguage(value);
     try {
@@ -118,9 +126,9 @@ export default function App() {
               <div className="level-content">
                 <p className="level-description">{selectedLevel?.description[language]}</p>
                 {selectedLevel && (
-                  <img
+                  <ArtworkImage
                     className="level-illustration"
-                    src={`${import.meta.env.BASE_URL}${selectedLevel.illustration}`}
+                    path={selectedLevel.illustration}
                     alt={`${t.levelIllustration} · ${t.level} ${selectedLevel.id} · ${selectedLevel.title[language]}`}
                     width={640}
                     height={360}
@@ -175,10 +183,7 @@ export default function App() {
             </div>
           </section>
           <section className="arena">
-            <div className="enemy-icon" aria-hidden="true">
-              ◇
-            </div>
-            <div>
+            <div className="intent-text">
               <p className="eyebrow">{state.enemy.id}</p>
               <h2>
                 {state.result === "playing"
@@ -195,12 +200,12 @@ export default function App() {
                 {t.references}
               </small>
             </div>
-            <button
-              disabled={state.result !== "playing"}
-              onClick={() => act(endTurn(state))}
-            >
-              {t.endTurn} →
-            </button>
+            <ArtworkImage className="intent-art"
+              path={state.result === "playing" && intent?.current()
+                ? getArtworkPath("enemy", intent.current()!.id) : placeholderArtwork}
+              alt={state.result === "playing" && intent?.current()
+                ? `${t.intentIllustration}: ${intent.current()?.displayName?.[language] ?? intent.current()?.name}`
+                : t.intentIllustrationEnded} />
           </section>
           {state.result !== "playing" && (
             <section className="result" role="status">
@@ -209,10 +214,11 @@ export default function App() {
                 {t.finalEP}: {state.ep} · {t.threshold} ≥{" "}
                 {state.level.EPThreshold}
               </p>
-              <button onClick={start}>{t.restart}</button>
             </section>
           )}
           <Hand key={`${battleVersion}:${state.round}:${state.result}`}
+            endTurnControl={<button className="end-turn" disabled={state.result !== "playing"}
+              onClick={() => act(endTurn(state))}>{t.endTurn} →</button>}
             state={state} language={language} onPlay={(id) => {
               const result = playCard(state, id);
               act(result);
@@ -235,9 +241,9 @@ export default function App() {
             <ul className="effect-art-list" aria-label={t.effectArt}>
               {state.modifierSources.map(({ kind, id }) => (
                 <li key={`${kind}:${id}`}>
-                  <img
+                  <ArtworkImage
                     className="card-art"
-                    src={`${import.meta.env.BASE_URL}${kind === "card" ? "cards" : "enemy-actions"}/${id}.svg`}
+                    path={getArtworkPath(kind, id)}
                     alt=""
                   />
                   <small>{kind === "card" ? cards[id].name[language] : id}</small>
@@ -280,9 +286,22 @@ export default function App() {
               ))}
             </ol>
           </details>
-          <button className="secondary" onClick={start}>
+          <button className="secondary restart-level" onClick={() => {
+            restartDialog.current?.showModal();
+            restartCancel.current?.focus();
+          }}>
             {t.restartLevel}
           </button>
+          <dialog ref={restartDialog} aria-labelledby="restart-warning" className="leave-dialog">
+            <p id="restart-warning">{t.restartWarning}</p>
+            <div className="level-navigation">
+              <button onClick={() => {
+                restartDialog.current?.close();
+                start();
+              }}>{t.restart}</button>
+              <button ref={restartCancel} onClick={() => restartDialog.current?.close()}>{t.cancelCard}</button>
+            </div>
+          </dialog>
         </>
       )}
       <aside>

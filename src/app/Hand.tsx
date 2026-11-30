@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import type { GameState } from "../game/types";
 import { cards } from "../game/cards/definitions";
@@ -5,7 +6,11 @@ import { cardUnavailable } from "../game/core/battle";
 import { messages, type Language } from "./i18n";
 import { CardClassificationLabel } from "./CardClassificationLabel";
 
-export function Hand({ state, language, onPlay }: {
+import { ArtworkImage } from "./ArtworkImage";
+import { getArtworkPath } from "./assets/artwork";
+
+export function Hand({ state, language, onPlay, endTurnControl }: {
+  endTurnControl?: ReactNode;
   state: GameState;
   language: Language;
   onPlay: (id: string) => boolean;
@@ -64,6 +69,7 @@ export function Hand({ state, language, onPlay }: {
           if (instance && onPlay(instance.instanceId)) setSelectedId(null);
         }}>{t.useCard}</button>
         <button disabled={!instance} onClick={() => setSelectedId(null)}>{t.cancelCard}</button>
+        {endTurnControl}
       </div>
       <div className="hand-row">
         <button className="hand-scroll" aria-label={t.scrollHandLeft} aria-controls="hand-rail"
@@ -81,7 +87,7 @@ export function Hand({ state, language, onPlay }: {
                 <span className="card-top"><b className="cost">{card.cost}</b><span>{isSelected ? t.selectedCard : ""}</span></span>
                 <CardClassificationLabel classification={card} language={language} />
                 <h3>{card.name[language]}</h3>
-                <img className="card-art" src={`${import.meta.env.BASE_URL}cards/${card.id}.svg`} alt="" />
+                <ArtworkImage className="card-art" path={getArtworkPath("card", card.id)} alt="" />
                 <span className="card-description">{card.description[language]}</span>
                 <small className="card-availability">{unavailable ? errorText(unavailable) : ""}</small>
               </button>

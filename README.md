@@ -51,11 +51,11 @@ public/enemy-actions/  按敌方行动编号命名的占位卡图
 
 敌人的当前行为与候选行为见 [EnemyActions.md](src/game/enemies/EnemyActions.md)。战斗引擎在结束回合时调用该目录的 `resolveEnemyAction`。
 
-每张手牌的名称下方预留 16:9 的卡图区域。替换 `public/cards/` 下的同名 SVG 即可更新卡图，同一编号的多个手牌实例共用对应图片。
+每张手牌的名称下方预留 16:9 的卡图区域。图片路径集中配置于 `src/app/assets/artwork.ts` 的 `cardArtwork`，支持 PNG、JPG、JPEG、WebP、SVG 等浏览器图片格式混用；同一编号的手牌实例和效果区共用对应图片。
 
 手牌和效果区的玩家卡图共用分类标签。行动牌（`cardType: "action"`）恰有一个主要资源类别（`resourceCategory`），可选水资源、能源、食物、空气、土地、材料资源、野生动植物与生态、海洋。事件牌（`cardType: "event"`）的 `resourceCategory` 为 `null`，界面仅显示事件牌标签。已删除卡牌的 `type` 字段，使用后去向由 `cardType` 决定：行动牌留在手牌，事件牌进入效果区。Card_002 的全局能量修正可在后续回合再次使用并叠加。占位卡的临时分类见 Stages.md。
 
-「全局效果与效果区」预留卡图区域。每场战斗中，卡牌定义或敌方行动首次实际改变任一全局属性时，按来源编号显示一张卡图。重复触发仍按规则结算，图片只显示一次。卡牌沿用手牌卡图。敌方行动可通过 `modifierChanges` 配置全局属性变化，图片使用 `public/enemy-actions/` 下的同名 SVG。
+「全局效果与效果区」预留卡图区域。每场战斗中，卡牌定义或敌方行动首次实际改变任一全局属性时，按来源编号显示一张卡图。重复触发仍按规则结算，图片只显示一次。卡牌沿用手牌卡图。敌方行动可通过 `modifierChanges` 配置全局属性变化，图片通过 `src/app/assets/artwork.ts` 的 `enemyArtwork` 配置，文件放入 `public/enemy-actions/`；未配置时使用统一空白占位图。
 
 核心函数克隆状态后执行操作，失败返回明确错误，输入状态保持不变。敌人行动后先检查EP归零，再结算持续变化；归零不能被同轮后续正向效果挽救。卡牌的全局属性修正持续生效；延迟效果按卡牌使用回合加延迟轮数在回合开始触发。末轮后尚未到期的延迟效果不额外执行。后续关卡可通过独立配置扩展，现提供五个关卡的选择及详情页面，仅关卡 1 可启动。
 
@@ -116,3 +116,21 @@ App 将所选数字 ID 显式传给 `src/game/core/initializeLevel.ts` 的 initi
 - Cut Transit Service 的扣能量与扣 EP、Tide-Pool Protection 的抽牌与加 EP 各计时三次；开始组件到期不会移除同来源的结束组件。额外抽牌调用原抽牌逻辑，保留 99 手牌上限、空堆重洗和抽不到不补发规则。
 - 双语游戏描述、环境背景及剩余次数整合进现有界面，保留 Sun Short 与 Cool an Empty House 名称；新增卡图仅使用空白 SVG 占位，未生成美术或引入外部素材。CardDesigns.md 已同步全部 26 张已定义卡牌。
 - 验证与限制见本次交付记录；未提交、推送或部署。
+
+## 图片配置与缺图占位（2026-11-29）
+
+- 卡牌和敌方行动图片集中维护于 src/app/assets/artwork.ts，分别使用 cardArtwork 和 enemyArtwork；路径相对 public，不带开头斜杠。组件统一添加 Vite BASE_URL。
+- 示例：将图片放入 public/cards/Card_006.png，并把 cardArtwork 的 Card_006 改为 "cards/Card_006.png"。手牌和效果区会同步使用该图；新增敌方图片按同样方式添加 enemyArtwork 映射。支持各编号使用不同图片格式，无需新增依赖或修改规则数据。
+- 关卡插图继续维护在 src/game/levels/catalog.ts 的 illustration 字段，也接入统一加载失败回退。
+- **统一空白占位图的项目相对路径：public/images/artwork-placeholder.png**。当前为 640×360 纯白 PNG，可自行用同名 PNG 替换；若改用其他文件名或格式，同时更新 artwork.ts 的 placeholderArtwork（值不含 public/）。
+- 未配置图片、空路径或图片加载失败时显示占位图；占位图本身失败时停止重试。图片路径变化后重新尝试新图。现有 SVG 及路径保留，可逐张迁移。图片不会自动查找同编号的其他扩展名，也不提供运行时上传功能。
+- 保持 16:9 与 object-fit: contain 的现有显示规则。实际文件格式必须与扩展名相符；文件路径大小写需一致。替换资源后需重新构建并发布，才会更新线上版本。
+
+## 战斗操作与意图插图（2026-11-29）
+- 手牌操作区排列为「Use / 使用」「Cancel / 取消」「End Turn / 结束回合」，整体居中，窄屏空间不足时换行。结束回合以绿色填充区分，战斗结束禁用。
+- 仅底部保留加粗的「Restart level / 重新开始关卡」。点击弹出「This will restart the current level! / 这将重新开始本关！」确认框，提供「Restart / 重新开始」「Cancel / 取消」；默认聚焦取消，取消或 Esc 保留当前战斗和选中卡牌。
+- 敌人当前意图为左文右图，窄屏上下排列；图片框按 16:9 完整展示。通过 src/app/assets/artwork.ts 的 enemyArtwork 按 EnemyAction ID 配图，随意图变化更新，复用已有缺图回退；战斗结束展示统一占位图。当前未配置正式插图的意图显示占位图。
+- 首次进入、离开后重新进入、确认重开时立即回到页面顶部；出牌、结束回合和语言切换保持当前浏览位置。
+- 128 项测试、lint、类型检查和生产构建通过，已进行桌面与 375px 窄屏浏览器检查。无新增依赖，未部署。
+
+敌方图片补全约定（2026-11-29）：artwork.ts 已为 balance.ts 定义的 EnemyAction_004–015 配置同编号 PNG（enemy-actions/EnemyAction_编号.png）。文件可逐步放入 public/enemy-actions/；暂不检查敌方图片文件完整性，缺失时沿用统一占位图。保留其他编号的现有配置。

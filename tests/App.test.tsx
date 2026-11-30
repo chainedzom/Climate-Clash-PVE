@@ -1,3 +1,4 @@
+import { cardArtwork, getArtworkPath, publicAssetUrl } from "../src/app/assets/artwork";
 import { fireEvent, render, screen, cleanup, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import App from "../src/app/App";
@@ -15,6 +16,8 @@ function startLevel(chinese = false) {
   fireEvent.click(screen.getByRole("button", { name: start }));
 }
 beforeEach(() => {
+  Object.defineProperty(HTMLDialogElement.prototype, "showModal", { configurable: true, value: function(this: HTMLDialogElement) { this.setAttribute("open", ""); } });
+  Object.defineProperty(HTMLDialogElement.prototype, "close", { configurable: true, value: function(this: HTMLDialogElement) { this.removeAttribute("open"); } });
   Object.assign(level01, { ...currentLevel,
     startingDeck: ["Card_001", "Card_002", "Card_003", "Card_004", "Card_005", "Card_001", "Card_003", "Card_004"],
     enemyActionSequence: ["EnemyAction_001", "EnemyAction_002", "EnemyAction_003"],
@@ -44,13 +47,14 @@ it("shows modifier artwork in the effects area when its source first applies", (
     expect(
       within(artwork).getAllByAltText("").map((image) => image.getAttribute("src")),
     ).toEqual([
-      `${import.meta.env.BASE_URL}cards/Card_002.svg`,
-      `${import.meta.env.BASE_URL}enemy-actions/EnemyAction_001.svg`,
+      publicAssetUrl(getArtworkPath("card", "Card_002")),
+      publicAssetUrl(getArtworkPath("enemy", "EnemyAction_001")),
     ]);
     const [playerArtwork, enemyArtwork] = within(artwork).getAllByRole("listitem");
     expect(playerArtwork).toHaveTextContent("ACTION / ENERGY");
     expect(enemyArtwork).toHaveTextContent(/^EnemyAction_001$/);
     fireEvent.click(screen.getByRole("button", { name: "Restart level" }));
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Restart" }));
     expect(artwork).toBeEmptyDOMElement();
   } finally {
     enemyActions.EnemyAction_001 = original;
@@ -94,7 +98,7 @@ it("reserves an art slot for each hand card with its own definition's image", ()
   const images = container.querySelectorAll(".card img");
   expect(Array.from(images, (image) => image.getAttribute("src"))).toEqual(
     ["Card_001", "Card_002", "Card_003", "Card_004", "Card_005"].map(
-      (id) => `${import.meta.env.BASE_URL}cards/${id}.svg`,
+      (id) => publicAssetUrl(getArtworkPath("card", id)),
     ),
   );
   for (const image of images) expect(image).toHaveAttribute("alt", "");
@@ -110,7 +114,9 @@ it("defaults to English, completes and restarts a battle", () => {
     fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
   expect(screen.getByRole("heading", { name: "Defeat" })).toBeInTheDocument();
   expect(screen.getByRole("button", { name: /End Turn/ })).toBeDisabled();
-  fireEvent.click(screen.getByRole("button", { name: "Restart" }));
+  expect(screen.queryByRole("button", { name: "Restart" })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Restart level" }));
+  fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Restart" }));
   expect(screen.getByText("Round 1 / 5")).toBeInTheDocument();
 });
 it("switches all battle text and past logs without losing battle progress", () => {
@@ -276,5 +282,22 @@ it("separates availability from descriptions and localizes level illustrations",
     expect(screen.getByRole("img", { name: /^关卡插图/ })).toHaveAttribute("src", image.getAttribute("src"));
     fireEvent.change(screen.getByRole("combobox", { name: "语言" }), { target: { value: "en" } });
     fireEvent.click(screen.getByRole("button", { name: "Back to Level Selection" }));
+  }
+});
+
+it("shares a configured PNG between hand and effect artwork", () => {
+  const previous = cardArtwork.Card_002;
+  cardArtwork.Card_002 = "images/artwork-placeholder.png";
+  try {
+    render(<App />);
+    startLevel();
+    const card = screen.getByRole("heading", { name: "Card_002" }).closest("article")!;
+    expect(card.querySelector("img")).toHaveAttribute("src", publicAssetUrl(cardArtwork.Card_002));
+    fireEvent.click(within(card).getByRole("button"));
+    fireEvent.click(screen.getByRole("button", { name: "Use" }));
+    const effects = screen.getByRole("list", { name: "Global modifier artwork" });
+    expect(effects.querySelector("img")).toHaveAttribute("src", card.querySelector("img")!.getAttribute("src"));
+  } finally {
+    cardArtwork.Card_002 = previous;
   }
 });
