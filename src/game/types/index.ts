@@ -65,6 +65,7 @@ export interface CardInstance {
   usedRound: number | null;
 }
 export interface EnemyIntent {
+  context?: { en: string[]; "zh-CN": string[] };
   id: string;
   name: string;
   description: LocalizedText;

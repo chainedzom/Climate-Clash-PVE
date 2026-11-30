@@ -388,3 +388,72 @@
 - Test Results: All 115 tests passed. Lint and production build, including TypeScript checking, passed. Tests cover counts and IDs, approved costs/lifetime totals, separate pools, locked stages, existing content regressions, independent start/end duration counters, stacking, energy floors/carryover, immediate and scheduled defeat, final-round boundaries and expiration, extra draws with reshuffling/exhaustion/hand limits, bilingual environment context and active-effect display.
 - Status: Complete for content registration and tested engine support.
 - Limitations: City and Ocean remain unavailable because formal round counts, victory thresholds, enemy and complete gameplay configurations are absent; no production values or unlock rules were invented. A playable Ocean stage awaits these settings and explicit opening. New art is blank SVG placeholders; no generated or external artwork. No browser visual verification or practical gameplay balance assessment. Existing staged/unstaged documentation work was preserved. No commit, push, or deployment.
+
+## Task 021 — Configurable artwork formats and blank fallback
+
+- Date: 2026-11-29
+- Start Time: Unavailable
+- End Time: Unavailable
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Implement configurable artwork formats and create a replaceable blank placeholder for missing images.
+- Files Created: src/app/assets/artwork.ts; src/app/ArtworkImage.tsx; public/images/artwork-placeholder.png; tests/artwork.test.tsx.
+- Files Modified: src/app/Hand.tsx; src/app/App.tsx; tests/App.test.tsx; tests/incrementalValidation.test.ts; README.md; Stages.md; Agent_Usage_Log.md.
+- Implementation: Centralized card/enemy image paths independently of rule data, preserving existing SVG assets. Shared image component handles hand, modifier artwork and level illustrations, with BASE_URL support, one fallback on failure, no placeholder retry loop, and retry on path changes. Created a 640x360 solid-white PNG at public/images/artwork-placeholder.png and documented manual replacement. Preserved existing image sizing and bilingual accessibility text. No card design or gameplay changes.
+- Tests Executed: npm test -- --reporter=dot; npm run lint; npm run build; focused artwork/UI checks after preserving level width/height props.
+- Test Results: All 124 tests passed; lint and production build including TypeScript passed. Coverage includes existing configured asset availability, image formats, unknown IDs, fallback, placeholder failure, changed paths, and shared hand/effects configuration.
+- Status: Complete.
+- Limitations: No real-browser visual verification or deployment. Formal artwork remains user-supplied. No outstanding work within scope.
+
+## 2026-11-29 — Battle controls, restart confirmation and intent illustration
+- Start Time: Unavailable
+- End Time: Unavailable
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Implement user-approved wrapping battle controls, left-text/right-image intent layout, entry scroll reset, and a single confirmed bottom restart entry; remove the results restart button.
+- Files Modified: src/app/App.tsx; src/app/Hand.tsx; src/app/styles.css; src/app/i18n.ts; tests/App.test.tsx; tests/setup.ts; tests/battleUi.test.tsx (new); Stages.md; README.md; Agent_Usage_Log.md.
+- Implementation: Supply the existing end-turn action to the hand controls, with green fill and wrapping layout. Bold the bottom restart button and open a native dialog with explicit focus on Cancel. Cancel/Escape retains battle and selection; confirmation invokes the existing initializer. Replace the decorative diamond with current-intent artwork from the existing configuration and fallback component, switch to stacked layout on narrow screens, and show a placeholder after battle. Scroll immediately to the top after a successful initial entry, re-entry or confirmed restart, without scrolling on ordinary battle actions or localization.
+- Tests Executed: npm test -- --reporter=dot; npm run lint; npm run build; local browser checks at desktop and 375px viewport widths.
+- Test Results: All 128 tests passed; lint, TypeScript and production build passed. Added bilingual confirmation/cancellation, cancel focus, selection preservation/reset, control order, scroll reset timing/re-entry, intent image updates/error fallback and ended-state checks. Browser verified desktop and narrow layout, green button fill/wrapping, initial and restart scrollY=0, Cancel focus, Escape close and retained selection.
+- Status: Complete.
+- Notes: No dependencies, new artwork, card design changes, rule changes, commit, push or deployment. Existing unrelated artwork work and other workspace changes were preserved. Current intent images without a configured asset use the existing placeholder. Colors remain prototype parameters; no outstanding work within the approved scope.
+
+## Task 023 — Map balance enemy intents to numbered PNG files
+
+- Date: 2026-11-29
+- Start Time: Unavailable
+- End Time: Unavailable
+- Duration: Unavailable
+- AI Provider: OpenAI
+- AI Model: Unavailable
+- Input Tokens: Unavailable
+- Output Tokens: Unavailable
+- Total Tokens: Unavailable
+- Cached Tokens: Unavailable
+- Task Description: Map every intent defined in balance.ts to its matching numbered PNG while allowing missing enemy image files.
+- Files Modified: src/app/assets/artwork.ts; tests/artwork.test.tsx; README.md; Stages.md; Agent_Usage_Log.md.
+- Implementation: Added explicit EnemyAction_004-015 PNG mappings; preserved legacy entries and all supplied artwork. Removed enemy asset existence checks as requested, validated mapping values instead, and allowed replacement placeholder dimensions to be any positive size. Existing runtime fallback remains unchanged.
+- Tests Executed: npm test -- --reporter=dot; npm run lint; npm run build.
+- Test Results: All 129 tests and production build passed. Removed an unused import detected during lint; final lint rerun recorded in delivery.
+- Status: Complete; image files to be supplied progressively by the user.
+- Notes: No image completeness checks, resource creation, game rule changes, or deployment.
+- Final Validation: Lint rerun passed.
+
+
+## 2026-11-29 — Enemy intent context
+- Request: Add bilingual context arrays between displayName and description in balance.ts and display brief body text with paragraph breaks.
+- Changes: Added optional typed context to EnemyIntent, populated all 12 balance intents, moved the existing shower context out of its mechanical description, and rendered context paragraphs before effects with inherited body typography. Updated README.md and Stages.md. Preserved existing user edits and gameplay values.
+- Validation: 131 tests passed; ESLint passed. Added bilingual multi-paragraph rendering, language/state preservation, intent transition and data coverage. Production build result recorded below. No browser visual inspection or deployment.
+- Remaining: Context copy is editable prototype text; no unfinished implementation.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+- Final validation: Production build including TypeScript checks passed.

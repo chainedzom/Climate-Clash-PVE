@@ -159,3 +159,12 @@ describe("approved stage balance", () => {
     expect(ok(endTurn(played, rng)).result).toBe("defeat");
   });
 });
+
+it("provides bilingual context arrays for every balance intent", () => {
+  for (const intent of balanceIntents) {
+    for (const language of ["en", "zh-CN"] as const) {
+      expect(intent.context?.[language]?.length).toBeGreaterThan(0);
+      expect(intent.context?.[language].every((paragraph) => paragraph.trim().length > 0)).toBe(true);
+    }
+  }
+});

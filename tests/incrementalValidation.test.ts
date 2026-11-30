@@ -1,5 +1,6 @@
+import { getArtworkPath } from "../src/app/assets/artwork";
 import { expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { oceanCards } from "../src/game/cards/ocean";
 import { incrementalIntents } from "../src/game/enemies/incremental";
 import { enemyActions } from "../src/game/enemies/definitions";
@@ -25,7 +26,7 @@ it("matches proposal EP totals and documents every new card with a placeholder a
     expect(documentation).toContain(card.id);
     expect(documentation).toContain(card.name.en);
     expect(documentation).toContain(card.name["zh-CN"]);
-    expect(readFileSync(`public/cards/${card.id}.svg`, "utf8")).toContain("<svg");
+    expect(existsSync(`public/${getArtworkPath("card", card.id)}`)).toBe(true);
   }
   expect(incrementalIntents.filter((intent) => intent.displayName?.en === "Cool an Empty Toss")).toHaveLength(0);
 });

@@ -87,6 +87,9 @@ const en = {
   enemySource: "Enemy",
   log: "Battle log",
   restartLevel: "Restart level",
+  restartWarning: "This will restart the current level!",
+  intentIllustration: "Current enemy intent illustration",
+  intentIllustrationEnded: "Enemy intent illustration placeholder — battle ended",
   rules: "Game rules",
   concepts: "Game concepts & real-world meaning",
   rulesBody:
@@ -167,6 +170,9 @@ const zh: typeof en = {
   enemySource: "敌人",
   log: "战斗记录",
   restartLevel: "重新开始关卡",
+  restartWarning: "这将重新开始本关！",
+  intentIllustration: "当前敌人意图插图",
+  intentIllustrationEnded: "敌人意图插图占位 — 战斗已结束",
   rules: "游戏规则",
   concepts: "概念与现实对应说明",
   rulesBody:
