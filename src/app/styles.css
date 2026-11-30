@@ -113,3 +113,9 @@
 @media (max-width: 750px) { .arena { grid-template-columns: minmax(0, 1fr); } }
 
 .intent-context { font: inherit; white-space: pre-line; }
+
+.stats { grid-template-columns: repeat(3, 1fr); }
+.hand-energy { background: #fff; border: 1px solid #cfddd3; border-radius: 12px; padding: 8px 16px; }
+.hand-energy > small, .hand-energy > strong { display: block; }
+.hand-energy > strong { font-size: 26px; line-height: 1.2; }
+@media (max-width: 650px) { .stats { grid-template-columns: repeat(2, 1fr); } }

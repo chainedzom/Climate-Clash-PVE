@@ -65,6 +65,10 @@ export function Hand({ state, language, onPlay, endTurnControl }: {
         </> : <p>{t.selectCardHint}</p>}
       </div>
       <div className="hand-actions">
+        <div className="hand-energy">
+          <small>{t.energy}</small>
+          <strong aria-live="polite">{state.player.energy} <small>/ 999</small></strong>
+        </div>
         <button disabled={!instance || !!reason} onClick={() => {
           if (instance && onPlay(instance.instanceId)) setSelectedId(null);
         }}>{t.useCard}</button>
