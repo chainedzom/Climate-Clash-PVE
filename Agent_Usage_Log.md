@@ -493,3 +493,11 @@
 - Validation: npm test -- --reporter=dot: 133/135 passed; only the two existing missing-card-asset failures remain in artwork.test.tsx and incrementalValidation.test.ts. Added coverage for deterministic initialization, isolated content, full battle resolution, replay, restart, return navigation, visibility and bilingual titles. npm run lint and npm run build including TypeScript passed. No browser visual inspection or deployment.
 - Remaining: No unfinished implementation in scope; final balance parameters and existing missing card artwork remain for later work.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-02 — Draw and discard pile inspection
+- Request: Add two battle-page pile entry buttons in the indicated left-side space without moving other UI, and inspect cards in a closable modal.
+- Files: src/app/Hand.tsx; src/app/CardFace.tsx; src/app/PileDialog.tsx; src/app/i18n.ts; src/app/styles.css; tests/PileDialog.test.tsx; README.md; Stages.md; Agent_Usage_Log.md.
+- Implementation: Added independently positioned entry controls, shared hand card faces, native modal inspection with full card details and reference links, horizontal scrolling, bilingual empty states and close controls. Preserved instance order and duplicate cards, hand selection and battle state; restored focus on dismissal. Narrow screens place entries at the bottom of the existing fixed-height details area with internal padding. No engine, card design, dependency or deployment changes.
+- Validation: All 9 targeted pile, hand and battle UI tests passed. Full suite initially reported 132/137 passing, including two new test harness failures subsequently fixed; the remaining three failures concern existing missing artwork and a Level_01 PNG/JPG assertion mismatch. ESLint and production build including TypeScript passed after fixes. No real browser visual inspection.
+- Remaining: Browser visual acceptance, especially narrow-screen provisional placement; unrelated asset/test inconsistencies remain.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.

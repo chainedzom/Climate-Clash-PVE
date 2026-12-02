@@ -4,10 +4,11 @@ import type { GameState } from "../game/types";
 import { cards } from "../game/cards/definitions";
 import { cardUnavailable } from "../game/core/battle";
 import { messages, type Language } from "./i18n";
-import { CardClassificationLabel } from "./CardClassificationLabel";
+import { CardFace } from "./CardFace";
+import { PileDialog } from "./PileDialog";
 
-import { ArtworkImage } from "./ArtworkImage";
-import { getArtworkPath } from "./assets/artwork";
+
+
 
 export function Hand({ state, language, onPlay, endTurnControl }: {
   endTurnControl?: ReactNode;
@@ -17,6 +18,8 @@ export function Hand({ state, language, onPlay, endTurnControl }: {
 }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [scrollable, setScrollable] = useState({ left: false, right: false });
+  const pileTrigger = useRef<HTMLButtonElement>(null);
+  const [pile, setPile] = useState<"drawPile" | "discardPile" | null>(null);
   const rail = useRef<HTMLDivElement>(null);
   const t = messages[language];
   const errorText = (code: string) => t[code as keyof typeof t] ?? t.unknownError;
@@ -64,6 +67,11 @@ export function Hand({ state, language, onPlay, endTurnControl }: {
           {reason && <p className="hand-unavailable">{errorText(reason)}</p>}
         </> : <p>{t.selectCardHint}</p>}
       </div>
+      <div className="hand-controls-anchor">
+      <div className="pile-controls">
+        <button aria-haspopup="dialog" onClick={(event) => { pileTrigger.current = event.currentTarget; setPile("drawPile"); }}>{t.drawPile}</button>
+        <button aria-haspopup="dialog" onClick={(event) => { pileTrigger.current = event.currentTarget; setPile("discardPile"); }}>{t.discardPile}</button>
+      </div>
       <div className="hand-actions">
         <div className="hand-energy">
           <small>{t.energy}</small>
@@ -75,6 +83,8 @@ export function Hand({ state, language, onPlay, endTurnControl }: {
         <button disabled={!instance} onClick={() => setSelectedId(null)}>{t.cancelCard}</button>
         {endTurnControl}
       </div>
+      </div>
+      {pile && <PileDialog pile={pile} instances={state.player[pile]} language={language} onClose={() => { setPile(null); pileTrigger.current?.focus(); }} />}
       <div className="hand-row">
         <button className="hand-scroll" aria-label={t.scrollHandLeft} aria-controls="hand-rail"
           disabled={!scrollable.left} onClick={() => scroll(-1)}>‹</button>
@@ -88,12 +98,7 @@ export function Hand({ state, language, onPlay, endTurnControl }: {
                 aria-label={`${t.selectCard}: ${card.name[language]} · ${t.instance} ${cardInstance.instanceId}`}
                 onFocus={(event) => event.currentTarget.scrollIntoView?.({ block: "nearest", inline: "nearest" })}
                 onClick={() => setSelectedId(cardInstance.instanceId)}>
-                <span className="card-top"><b className="cost">{card.cost}</b><span>{isSelected ? t.selectedCard : ""}</span></span>
-                <CardClassificationLabel classification={card} language={language} />
-                <h3>{card.name[language]}</h3>
-                <ArtworkImage className="card-art" path={getArtworkPath("card", card.id)} alt="" />
-                <span className="card-description">{card.description[language]}</span>
-                <small className="card-availability">{unavailable ? errorText(unavailable) : ""}</small>
+                <CardFace instance={cardInstance} language={language} isSelected={isSelected} availability={unavailable ? errorText(unavailable) : ""} />
               </button>
             </article>;
           })}
