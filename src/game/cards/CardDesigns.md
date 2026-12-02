@@ -1,6 +1,6 @@
 # 当前卡牌设计
 
-更新日期：2026-11-29。以 `balance.ts`、`ocean.ts`、`definitions.ts` 的当前实现为准；修改代码设计后需同步本文件。
+更新日期：2026-12-01。以 `balance.ts`、`ocean.ts`、`definitions.ts` 的当前实现为准；修改代码设计后需同步本文件。
 
 ## 通用规则
 
@@ -23,9 +23,9 @@
 | `Card_011` | Green Infrastructure | 绿色基础设施 | 事件牌 | 3 | 从下一回合起，连续 4 回合在敌人行动后获得 7 EP；最多共 28 EP。 |
 | `Card_012` | Electrify Buses | 公交电动化 | 事件牌 | 3 | 从下一回合起，连续 3 回合在敌人行动后获得 8 EP；最多共 24 EP。 |
 
-## City / 城市（已注册，关卡未开放）
+## City / 城市（当前战斗牌组）
 
-来源：`balance.ts`。共 7 张，牌池独立于 Campus；当前不能通过选关界面开始 City 战斗。
+来源：`balance.ts`。共 7 张，牌池独立于 Campus；Level 2 已开放，每张起始牌各一张。暂用 Level 1 测试参数，不代表最终平衡。
 
 | 代码卡牌 ID | English name | 中文卡名 | 类型 | 能量费用 | 当前效果 |
 | --- | --- | --- | --- | --- | --- |
@@ -37,9 +37,9 @@
 | `Card_018` | Connect the City | 连接城市 | 事件牌 | 3 | 从下一回合起，连续 4 回合在敌人行动后获得 7 EP；最多共 28 EP。 |
 | `Card_019` | Streets Soak Up Rain | 让街道吸收雨水 | 事件牌 | 3 | 从下一回合起，连续 3 回合在敌人行动后获得 8 EP；最多共 24 EP。 |
 
-## Ocean / 海洋（已注册，关卡未开放）
+## Ocean / 海洋（当前战斗牌组）
 
-来源：`ocean.ts`。共 7 张，独立牌池为 `stagePools.Level_03`。缺少正式回合数、胜利阈值和完整战斗配置，保持未开放。五张新行动牌的 `resourceCategory` 暂为 `energy`，由用户后续修改。
+来源：`ocean.ts`。共 7 张，独立牌池为 `stagePools.Level_03`。Level 3 已开放，每张起始牌各一张；经用户确认暂用 Level 1 测试参数，不代表最终平衡。五张新行动牌的 `resourceCategory` 暂为 `energy`，由用户后续修改。
 
 | 代码卡牌 ID | English name | 中文卡名 | 类型 | 能量费用 | 当前效果 |
 | --- | --- | --- | --- | --- | --- |

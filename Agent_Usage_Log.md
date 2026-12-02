@@ -466,3 +466,30 @@
 - Visual verification: No browser inspection. No deployment.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
 - Final validation: All 20 relevant UI tests passed; lint, TypeScript checks and production build passed. Layout implementation complete; existing missing-card-asset failures remain outside scope.
+
+## 2026-12-01 — Vercel status and public beta readiness review
+- Request: Inspect Vercel status and identify work needed for concurrent independent public play.
+- Files: Stages.md; Agent_Usage_Log.md (append-only review records). No source, dependency or cloud configuration changes; no deployment.
+- Findings: Local Vercel link resolves to SYN100_Team2/climate-clash, connected to chainedzom/Climate-Clash main, while local origin is chainedzom/Climate-Clash-PVE. Latest production is READY at commit 6ce7882, dated October 21, 2026; local HEAD is 84c6981. MCP reads failed with 404/403; explicitly scoped CLI reads succeeded.
+- Access: Anonymous HTTP request to the production domain returned 200 with title Climate Clash; the deployment-specific URL redirected to Vercel login. No full browser gameplay validation.
+- Validation: 129/131 tests passed; two missing-card-asset failures. ESLint and TypeScript/production build passed. npm audit reported 15 vulnerabilities (11 moderate, 1 high, 3 critical), including development tooling. No automatic fixes applied.
+- Remaining: Correct release repository/project, resolve asset checks and dependency findings, verify release access and complete desktop/mobile beta acceptance, provide beta limitations and feedback route, review usage. Independent single-player sessions need no shared backend.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-01 — Optional pre-survey introduction
+- Request: Route the main-menu Start Game button through a survey invitation, open the supplied survey in a separate browsing context, and allow players to continue to level selection.
+- Files: src/app/App.tsx; src/app/i18n.ts; tests/App.test.tsx; tests/battleUi.test.tsx; tests/balanceApp.test.tsx; tests/incrementalApp.test.tsx; README.md; Stages.md; Agent_Usage_Log.md.
+- Changes: Added a bilingual survey page with invitation copy, the exact requested Chinese continuation text and a Level Selection button. Removed the trailing Chinese punctuation from the supplied formResponse URL. The anchor uses target=_blank and rel=noopener noreferrer; browser settings determine window versus tab. Participation is optional and completion is not tracked. Updated existing UI entry flows and added survey/link/language/navigation coverage. Preserved existing user changes.
+- Validation: npm test -- --reporter=dot: 130/132 passed; the two existing missing-card-artwork checks remain failing in artwork.test.tsx and incrementalValidation.test.ts. All related UI tests passed. npm run lint and npm run build (including TypeScript) passed. No browser visual inspection, survey submission or deployment.
+- Remaining: No unfinished implementation in scope; existing missing card assets remain.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-01 — Open City and Ocean; update level selector
+- Request: Open levels 2 and 3, hide the fifth selector entry, and rename level 4. User explicitly approved temporarily reusing Level 1 parameters for playable City and Ocean.
+- Files: src/game/levels/level02.ts; src/game/levels/level03.ts; src/game/levels/catalog.ts; src/game/levels/pools.ts; src/app/App.tsx; src/game/cards/CardDesigns.md; tests/levels.test.ts; tests/App.test.tsx; tests/balance.test.ts; tests/incremental.test.ts; tests/incrementalApp.test.tsx; README.md; Stages.md; Agent_Usage_Log.md.
+- Implementation: Added independent configurations for City and Ocean using their own seven-card and seven-intent pools. Temporary approved parameters: five rounds, threshold 100, initial EP 100, initial hand three plus normal first-turn draw, Enemy_001 and looping intents. Added an optional hidden flag for the fifth selector entry while preserving stable IDs and data. Level 4 is now Level under development... / 关卡待开发... and remains unavailable. Synced card pool availability documentation; no card effect or cost changes. Preserved prior user changes.
+- Validation: npm test -- --reporter=dot: 133/135 passed; only the two existing missing-card-asset failures remain in artwork.test.tsx and incrementalValidation.test.ts. Added coverage for deterministic initialization, isolated content, full battle resolution, replay, restart, return navigation, visibility and bilingual titles. npm run lint and npm run build including TypeScript passed. No browser visual inspection or deployment.
+- Remaining: No unfinished implementation in scope; final balance parameters and existing missing card artwork remain for later work.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.

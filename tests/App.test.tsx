@@ -9,9 +9,30 @@ const campaignName = "Awareness campaign for food waste";
 const campaignNameZh = "进行减少食物浪费的宣传活动";
 const citationUrl =
   "https://www.sciencedirect.com/science/article/pii/S2772912524000538?via%3Dihub";
+it("offers an optional bilingual pre-survey before level selection", () => {
+  render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+  expect(screen.getByRole("heading", { name: "Before you play" })).toBeInTheDocument();
+  expect(screen.getByText(/Your responses will help us understand/)).toBeInTheDocument();
+  const link = screen.getByRole("link", { name: /Complete the pre-survey/ });
+  expect(link).toHaveAttribute("href", "https://docs.google.com/forms/d/e/1FAIpQLSdZPQ80nPx5BlvbLNHrgYXArbIe1MxZZCGydhRH_UvxUl7S_Q/formResponse");
+  expect(link).toHaveAttribute("target", "_blank");
+  expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  expect(screen.queryByRole("button", { name: /^Level 1 Campus/ })).not.toBeInTheDocument();
+  fireEvent.change(screen.getByRole("combobox"), { target: { value: "zh-CN" } });
+  expect(screen.getByRole("heading", { name: "开始游戏前" })).toBeInTheDocument();
+  expect(screen.getByText("如您已完成填写或不想填写此文件，点击这里进入游戏")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /填写游戏前问卷/ })).toHaveAttribute("target", "_blank");
+  fireEvent.click(screen.getByRole("button", { name: "关卡选择" }));
+  expect(screen.getByRole("heading", { name: "关卡选择" })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "返回主菜单" }));
+  fireEvent.click(screen.getByRole("button", { name: "开始游戏" }));
+  expect(screen.getByRole("heading", { name: "开始游戏前" })).toBeInTheDocument();
+});
 function startLevel(chinese = false) {
   const start = chinese ? "开始游戏" : "Start Game";
   fireEvent.click(screen.getByRole("button", { name: start }));
+  fireEvent.click(screen.getByRole("button", { name: chinese ? "关卡选择" : "Level Selection" }));
   fireEvent.click(screen.getByRole("button", { name: chinese ? /关卡 1 校园/ : /Level 1 Campus/ }));
   fireEvent.click(screen.getByRole("button", { name: start }));
 }
@@ -211,23 +232,25 @@ it("falls back to English with invalid or unavailable storage", () => {
   expect(screen.getByRole("button", { name: "开始游戏" })).toBeInTheDocument();
 });
 
-it("browses all five descriptions, remembers selection, and returns to menu", () => {
+it("browses visible descriptions, remembers selection, and returns to menu", () => {
   render(<App />);
   fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+  fireEvent.click(screen.getByRole("button", { name: "Level Selection" }));
   expect(screen.queryByRole("button", { name: /End Turn/ })).not.toBeInTheDocument();
-  expect(screen.getAllByRole("button", { name: /^Level [1-5] / })).toHaveLength(5);
-  for (let id = 1; id <= 5; id++) {
+  expect(screen.getAllByRole("button", { name: /^Level [1-5] / })).toHaveLength(4);
+  expect(screen.queryByRole("button", { name: /^Level 5 / })).not.toBeInTheDocument();
+  for (let id = 1; id <= 4; id++) {
     fireEvent.click(screen.getByRole("button", { name: new RegExp(`^Level ${id} `) }));
-    expect(screen.getByRole("heading", { name: ["Campus", "City", "Ocean", "Placeholder 4", "Placeholder 5"][id - 1] })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: ["Campus", "City", "Ocean", "Level under development...", "Placeholder 5"][id - 1] })).toBeInTheDocument();
     expect(screen.getByText(new RegExp(id === 1 ? "^The bell rings" : `^Level ${id} description placeholder`))).toBeInTheDocument();
     const start = screen.getByRole("button", { name: "Start Game" });
-    if (id > 1) {
+    if (id > 3) {
       expect(start).toBeDisabled();
       fireEvent.click(start);
       expect(screen.queryByRole("button", { name: /End Turn/ })).not.toBeInTheDocument();
     } else expect(start).toBeEnabled();
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "zh-CN" } });
-    expect(screen.getByRole("heading", { name: ["校园", "城市", "海洋", "占位主题 4", "占位主题 5"][id - 1] })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: ["校园", "城市", "海洋", "关卡待开发...", "占位主题 5"][id - 1] })).toBeInTheDocument();
     expect(screen.getByText(new RegExp(id === 1 ? "^铃声响起" : `^关卡 ${id} 介绍占位文字`))).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "返回关卡选择" }));
     expect(screen.getByRole("button", { name: new RegExp(`^关卡 ${id} `) })).toHaveAttribute("aria-current", "true");
@@ -235,6 +258,24 @@ it("browses all five descriptions, remembers selection, and returns to menu", ()
   }
   fireEvent.click(screen.getByRole("button", { name: "Back to Main Menu" }));
   expect(screen.getByRole("button", { name: "Start Game" })).toBeInTheDocument();
+});
+
+it.each([2, 3])("starts, restarts and leaves newly opened level %s", (id) => {
+  render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+  fireEvent.click(screen.getByRole("button", { name: "Level Selection" }));
+  fireEvent.click(screen.getByRole("button", { name: new RegExp(`^Level ${id} `) }));
+  fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+  expect(screen.getByText("Round 1 / 5")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: id === 2 ? "Idle Away" : "Oily Runoff" })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
+  expect(screen.getByText("Round 2 / 5")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Restart level" }));
+  fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Restart" }));
+  expect(screen.getByText("Round 1 / 5")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Back to Level Selection" }));
+  fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Leave Battle" }));
+  expect(screen.getByRole("button", { name: new RegExp(`^Level ${id} `) })).toHaveAttribute("aria-current", "true");
 });
 
 it.each([false, true])("confirms leaving a battle and discards progress (Chinese: %s)", (chinese) => {
@@ -272,12 +313,13 @@ it.each([false, true])("confirms leaving a battle and discards progress (Chinese
 it("separates availability from descriptions and localizes level illustrations", () => {
   render(<App />);
   fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
-  expect(screen.getByText("Available")).toHaveClass("level-availability");
-  for (let id = 1; id <= 5; id++) {
+  fireEvent.click(screen.getByRole("button", { name: "Level Selection" }));
+  expect(screen.getAllByText("Available")).toHaveLength(3);
+  for (let id = 1; id <= 4; id++) {
     fireEvent.click(screen.getByRole("button", { name: new RegExp("^Level " + id + " ") }));
     const image = screen.getByRole("img", { name: /^Level illustration/ });
     expect(image).toHaveAttribute("src", import.meta.env.BASE_URL + "levels/Level_0" + id + ".png");
-    expect(screen.getByText(id === 1 ? "Available" : "Coming Soon · Not implemented")).toHaveClass("level-availability");
+    expect(screen.getByText(id <= 3 ? "Available" : "Coming Soon · Not implemented")).toHaveClass("level-availability");
     fireEvent.change(screen.getByRole("combobox", { name: "Language" }), { target: { value: "zh-CN" } });
     expect(screen.getByRole("img", { name: /^关卡插图/ })).toHaveAttribute("src", image.getAttribute("src"));
     fireEvent.change(screen.getByRole("combobox", { name: "语言" }), { target: { value: "en" } });

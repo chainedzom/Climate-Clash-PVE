@@ -20,7 +20,7 @@ export default function App() {
   const [state, setState] = useState<GameState | null>(null),
     [error, setError] = useState("");
   const [language, setLanguage] = useState<Language>(initialLanguage);
-  const [page, setPage] = useState<"menu" | "levels" | "description">("menu");
+  const [page, setPage] = useState<"menu" | "survey" | "levels" | "description">("menu");
   const [selectedLevelId, setSelectedLevelId] = useState(1);
   const [battleVersion, setBattleVersion] = useState(0);
   const restartCancel = useRef<HTMLButtonElement>(null);
@@ -92,7 +92,18 @@ export default function App() {
           <p className="eyebrow">{t.tagline}</p>
           <h2>{t.hero}</h2>
           <p>{t.intro}</p>
-          <button onClick={() => setPage("levels")}>{t.start}</button>
+          <button onClick={() => setPage("survey")}>{t.start}</button>
+        </section>
+      ) : !state && page === "survey" ? (
+        <section className="level-page" aria-labelledby="survey-title">
+          <h2 id="survey-title">{t.surveyTitle}</h2>
+          <p>{t.surveyIntro}</p>
+          <p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSdZPQ80nPx5BlvbLNHrgYXArbIe1MxZZCGydhRH_UvxUl7S_Q/formResponse"
+              target="_blank" rel="noopener noreferrer">{t.surveyLink}</a>
+          </p>
+          <p>{t.surveyContinue}</p>
+          <button onClick={() => setPage("levels")}>{t.levelSelection}</button>
         </section>
       ) : !state ? (
         <section className="level-page">
@@ -100,7 +111,7 @@ export default function App() {
             <>
               <h2>{t.levelSelection}</h2>
               <div className="level-grid">
-                {levels.map((level) => (
+                {levels.filter((level) => !level.hidden).map((level) => (
                   <button key={level.id} className="level-option"
                     aria-current={selectedLevelId === level.id ? "true" : undefined}
                     onClick={() => {

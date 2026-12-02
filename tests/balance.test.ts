@@ -18,7 +18,7 @@ function setup(id: string) {
   return initializeBattle({ ...level01, maxRounds: 10, startingDeck: [id, id, id, id], enemyActionSequence: [], sequenceEnd: "stop" }, rng);
 }
 describe("approved stage balance", () => {
-  it("registers 7+7 cards and 7+5 intents, isolates pools and leaves City locked", () => {
+  it("registers isolated Campus and City pools and opens City", () => {
     expect(campusCardIds).toHaveLength(7);
     expect(cityCardIds).toHaveLength(7);
     expect(campusIntentIds).toHaveLength(7);
@@ -30,7 +30,7 @@ describe("approved stage balance", () => {
     expect(campusCardIds.filter((id) => cityCardIds.includes(id))).toEqual([]);
     for (const card of balanceCards) expect(cards[card.id]).toBe(card);
     for (const intent of balanceIntents) expect(enemyActions[intent.id]).toBe(intent);
-    expect(initializeLevel(2)).toEqual({ success: false, error: "unavailableLevel" });
+    expect(initializeLevel(2, rng).success).toBe(true);
     const state = initializeBattle(level01, rng);
     expect([state.ep, state.player.energy, state.player.hand.length]).toEqual([100, 4, 4]);
     expect([level01.maxRounds, level01.EPThreshold]).toEqual([5, 100]);
