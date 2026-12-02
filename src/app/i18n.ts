@@ -102,12 +102,11 @@ const en = {
   rules: "Game rules",
   concepts: "Game concepts & real-world meaning",
   rulesBody:
-    "Start with 100 EP and three cards, then draw one extra card on round one. Gain 4 energy each turn; unused energy carries over. Action cards stay in your hand and can be used once per instance per round. Event cards enter the active effects zone. Reshuffle the discard pile when the draw pile is empty; the hand limit is 99. After the enemy acts, apply the ongoing EP change, initially 0. EP ≤ 0 causes immediate defeat. After the final round fully resolves, EP ≥ the threshold wins. All content and values are placeholders.",
+    "Start with 100 EP and three cards; do not draw on round one. Draw 2 cards per turn from round two. Gain 4 energy each turn; unused energy carries over. Action cards are discarded after resolving and may be played again if redrawn in the same round. Event cards enter the active effects zone, except Find Another Way, which gains 3 EP immediately and is removed after use. Reshuffle the discard pile when the draw pile is empty. If both piles are empty, gain one Find Another Way card for each missing draw; the hand limit is 99. After the enemy acts, apply the ongoing EP change, initially 0. EP ≤ 0 causes immediate defeat. After the final round fully resolves, EP ≥ the threshold wins. All content and values are placeholders.",
   time: "Each round provisionally represents a quarter (four months); this wording awaits confirmation. Each turn still grants four energy.",
   footer:
     "Level 01 · Numbered prototype · More levels and educational references coming later",
   gameEnded: "Game has ended",
-  alreadyUsed: "Already used this round",
   insufficientEnergy: "Not enough energy",
   cardNotInHand: "Card is not in your hand",
   invalidModifier: "Global modifier is invalid or below its minimum",
@@ -194,11 +193,10 @@ const zh: typeof en = {
   rules: "游戏规则",
   concepts: "概念与现实对应说明",
   rulesBody:
-    "初始 EP 100、起始三张手牌，第一轮额外抽一张。每轮能量 +4，未使用能量保留。行动牌每实例每轮一次，使用后保留；事件牌进入效果区。抽牌堆耗尽后重洗弃牌堆，手牌上限 99。敌人行动后结算持续 EP 变化，初值为 0。EP ≤ 0 立即失败；最后一轮完整结算后 EP ≥ 阈值获胜。当前所有内容和数值均为占位。",
+    "初始 EP 100、起始三张手牌，第一轮不额外抽牌，第二轮起每轮抽 2 张。每轮能量 +4，未使用能量保留。行动牌结算后弃置，若同轮重新抽到可再次使用；事件牌进入效果区，但另辟蹊径立即增加 3 EP 后移出本场战斗。抽牌堆耗尽后重洗弃牌堆；两堆均空时，每缺少一次抽牌获得一张另辟蹊径，手牌上限 99。敌人行动后结算持续 EP 变化，初值为 0。EP ≤ 0 立即失败；最后一轮完整结算后 EP ≥ 阈值获胜。当前所有内容和数值均为占位。",
   time: "每轮暂代表一个季度（四个月），表述待确认；每轮仍补充四点能量。",
   footer: "Level 01 · 编号原型 · 后续关卡与真实教育资料待开发",
   gameEnded: "游戏已经结束",
-  alreadyUsed: "本回合已使用",
   insufficientEnergy: "能量不足",
   cardNotInHand: "卡牌不在手牌中",
   invalidModifier: "全局属性低于下限或数值无效",

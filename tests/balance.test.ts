@@ -32,9 +32,9 @@ describe("approved stage balance", () => {
     for (const intent of balanceIntents) expect(enemyActions[intent.id]).toBe(intent);
     expect(initializeLevel(2, rng).success).toBe(true);
     const state = initializeBattle(level01, rng);
-    expect([state.ep, state.player.energy, state.player.hand.length]).toEqual([100, 4, 4]);
+    expect([state.ep, state.player.energy, state.player.hand.length]).toEqual([100, 4, 3]);
     expect([level01.maxRounds, level01.EPThreshold]).toEqual([5, 100]);
-    expect(cards.Card_001.references).toHaveLength(1);
+    expect(cards.Card_001.references).toHaveLength(0);
   });
   it.each(balanceCards)("applies cost, timing, lifetime and expiration for $id", (card) => {
     const state = setup(card.id);

@@ -57,12 +57,12 @@ export type CardDefinition = CardClassification & {
   environmentalDescription?: LocalizedText;
   cost: number;
   effects: CardEffect[];
+  removeAfterUse?: boolean;
   references: EducationalReference[];
 };
 export interface CardInstance {
   instanceId: string;
   definitionId: string;
-  usedRound: number | null;
 }
 export interface EnemyIntent {
   context?: { en: string[]; "zh-CN": string[] };
@@ -103,6 +103,7 @@ export interface EnemyState {
 }
 export type GameResult = "playing" | "victory" | "defeat";
 export interface GameState {
+  nextCardInstanceId: number;
   level: LevelConfig;
   round: number;
   ep: number;

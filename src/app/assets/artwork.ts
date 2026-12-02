@@ -2,7 +2,7 @@
 export const placeholderArtwork = "images/artwork-placeholder.png";
 
 export const cardArtwork: Record<string, string> = {
-  Card_001: "cards/Card_001.svg",
+  Card_001: placeholderArtwork,
   Card_002: "cards/Card_002.svg",
   Card_003: "cards/Card_003.svg",
   Card_004: "cards/Card_004.svg",

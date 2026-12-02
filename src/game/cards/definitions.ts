@@ -8,23 +8,16 @@ export const cards: Record<string, CardDefinition> = {
     id: "Card_001",
     cardType: "event",
     resourceCategory: null,
-    name: {
-      en: "Awareness campaign for food waste",
-      "zh-CN": "进行减少食物浪费的宣传活动",
+    name: { en: "Find Another Way", "zh-CN": "另辟蹊径" },
+    description: { en: "Immediately gain 3 EP.", "zh-CN": "立即增加 3 EP。" },
+    environmentalDescription: {
+      en: "You have learned so many environmental measures. Now you can find another way.",
+      "zh-CN": "你了解了如此多的环境措施，现在你可以另辟蹊径了",
     },
-    description: {
-      en: "Enter the active effects zone. Gain 10 EP at the end of each turn.",
-      "zh-CN": "进入效果区。每回合结束时 EP +10。",
-    },
-    cost: 1,
-    effects: [{ type: "modifiers", changes: { EPChangePerTurn: 10 } }],
-    references: [
-      {
-        title: "ScienceDirect · S2772912524000538",
-        url: "https://www.sciencedirect.com/science/article/pii/S2772912524000538?via%3Dihub",
-        sourceName: "ScienceDirect",
-      },
-    ],
+    cost: 0,
+    effects: [{ type: "ep", amount: 3 }],
+    removeAfterUse: true,
+    references: [],
   },
   // Classifications for Card_002–005 are temporary until their themes are defined.
   Card_002: {
@@ -36,8 +29,8 @@ export const cards: Record<string, CardDefinition> = {
       "zh-CN": "Card_002" 
     },
     description: {
-      en: "Gain 1 additional energy per turn. Stays in your hand; usable once per round.",
-      "zh-CN": "每回合能量补充 +1。使用后留在手牌，每回合可用一次。",
+      en: "Gain 1 additional energy per turn. Discard after use.",
+      "zh-CN": "每回合能量补充 +1。使用后弃置。",
     },
     cost: 2,
     effects: [{ type: "modifiers", changes: { energyGainedPerTurn: 1 } }],
