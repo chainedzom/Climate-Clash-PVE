@@ -37,7 +37,7 @@ describe("incremental City and Ocean content", () => {
     expect(stagePools.Level_02.intentIds.slice(-2)).toEqual(["EnemyAction_016", "EnemyAction_017"]);
     expect(stagePools.Level_03).toEqual({ cardIds: oceanCardIds, intentIds: oceanIntentIds });
     expect(oceanCardIds.filter((id) => stagePools.Level_02.cardIds.includes(id))).toEqual([]);
-    for (const id of [2, 3]) expect(initializeLevel(id)).toEqual({ success: false, error: "unavailableLevel" });
+    for (const id of [2, 3]) expect(initializeLevel(id, rng).success).toBe(true);
     expect(enemyActions.EnemyAction_015.displayName?.en).toBe("Cool an Empty House");
     expect(oceanCards[4].name.en).toBe("Sun Short");
   });

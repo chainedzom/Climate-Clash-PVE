@@ -5,6 +5,7 @@ import { enemyArtwork, placeholderArtwork, publicAssetUrl } from "../src/app/ass
 
 function startBattle() {
   fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+  fireEvent.click(screen.getByRole("button", { name: "Level Selection" }));
   fireEvent.click(screen.getByRole("button", { name: /^Level 1 Campus/ }));
   fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
 }

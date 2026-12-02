@@ -1,5 +1,7 @@
 import type { LevelConfig, LocalizedText } from "../types";
 import { level01 } from "./level01";
+import { level02 } from "./level02";
+import { level03 } from "./level03";
 
 export interface LevelEntry {
   id: number;
@@ -7,13 +9,14 @@ export interface LevelEntry {
   description: LocalizedText;
   illustration: string;
   implemented: boolean;
+  hidden?: boolean;
   gameplay?: LevelConfig;
 }
 
 export const levels: readonly LevelEntry[] = [
   {
     id: 1,
-    illustration: "levels/Level_01.png",
+    illustration: "levels/Level_01.jpg",
     title: { en: "Campus", "zh-CN": "校园" },
     description: {
       en: `The bell rings, and a new day begins on campus. However, behind this seemingly peaceful daily routine,
@@ -34,13 +37,14 @@ export const levels: readonly LevelEntry[] = [
   },
   {
     id: 2,
-    illustration: "levels/Level_02.png",
+    illustration: "levels/Level_02.jpg",
     title: { en: "City", "zh-CN": "城市" },
     description: {
       en: "Level 2 description placeholder. Theme details and educational context will be added here.",
       "zh-CN": "关卡 2 介绍占位文字。主题详情与教育背景将在此补充。",
     },
-    implemented: false,
+    implemented: true,
+    gameplay: level02,
   },
   {
     id: 3,
@@ -50,12 +54,13 @@ export const levels: readonly LevelEntry[] = [
       en: "Level 3 description placeholder. Theme details and educational context will be added here.",
       "zh-CN": "关卡 3 介绍占位文字。主题详情与教育背景将在此补充。",
     },
-    implemented: false,
+    implemented: true,
+    gameplay: level03,
   },
   {
     id: 4,
     illustration: "levels/Level_04.png",
-    title: { en: "Placeholder 4", "zh-CN": "占位主题 4" },
+    title: { en: "Level under development...", "zh-CN": "关卡待开发..." },
     description: {
       en: "Level 4 description placeholder. Theme details and educational context will be added here.",
       "zh-CN": "关卡 4 介绍占位文字。主题详情与教育背景将在此补充。",
@@ -64,6 +69,7 @@ export const levels: readonly LevelEntry[] = [
   },
   {
     id: 5,
+    hidden: true,
     illustration: "levels/Level_05.png",
     title: { en: "Placeholder 5", "zh-CN": "占位主题 5" },
     description: {

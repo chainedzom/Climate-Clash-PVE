@@ -8,7 +8,7 @@ afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 it("displays both scheduled components, environment context and bilingual durations without resetting", () => {
   const original = structuredClone(level01);
   try {
-    // Exercise content through the existing UI without opening unavailable stages.
+    // Exercise the Ocean components with a controlled Campus test configuration.
     Object.assign(level01, { ...original,
       startingDeck: ["Card_026", ...Array.from({ length: 15 }, () => "Card_020")],
       enemyActionSequence: ["EnemyAction_016"], sequenceEnd: "stop",
@@ -17,6 +17,7 @@ it("displays both scheduled components, environment context and bilingual durati
     vi.spyOn(Math, "random").mockReturnValue(0.999);
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+    fireEvent.click(screen.getByRole("button", { name: "Level Selection" }));
     fireEvent.click(screen.getByRole("button", { name: /^Level 1 Campus/ }));
     fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
     expect(screen.getByRole("heading", { name: "Cut Transit Service" })).toBeInTheDocument();

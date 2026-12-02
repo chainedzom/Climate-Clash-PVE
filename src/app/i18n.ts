@@ -29,6 +29,10 @@ const en = {
   intro:
     "Play cards, plan your time, and see how your actions affect future rounds. This numbered prototype uses placeholder content and unbalanced values.",
   start: "Start Game",
+  surveyTitle: "Before you play",
+  surveyIntro: "Please take a few minutes to complete our pre-survey before playing Climate Clash. Your responses will help us understand how this game affects people's understanding of and views on environmental issues. Thank you for your time!",
+  surveyLink: "Complete the pre-survey (opens in a new window or tab)",
+  surveyContinue: "If you have already completed the survey or prefer not to fill it out, click below to enter the game.",
   levelSelection: "Level Selection",
   level: "Level",
   levelIllustration: "Level illustration",
@@ -112,6 +116,10 @@ const zh: typeof en = {
   intro:
     "使用卡牌、安排时间，观察行动如何影响后续回合。当前为编号占位关卡，数值尚未平衡。",
   start: "开始游戏",
+  surveyTitle: "开始游戏前",
+  surveyIntro: "在开始 Climate Clash 之前，拜托您花几分钟时间填写这份游戏前问卷（pre-survey）。您的回答将帮助我们了解本游戏如何影响人们对环境问题的了解程度与看法。感谢您的时间与支持！",
+  surveyLink: "填写游戏前问卷（在新窗口或标签页打开）",
+  surveyContinue: "如您已完成填写或不想填写此文件，点击这里进入游戏",
   levelSelection: "关卡选择",
   level: "关卡",
   levelIllustration: "关卡插图",

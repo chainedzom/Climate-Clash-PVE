@@ -7,6 +7,7 @@ it("plays the real Campus pool and translates duration, enemy names and history 
   vi.spyOn(Math, "random").mockReturnValue(0.999);
   render(<App />);
   fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+  fireEvent.click(screen.getByRole("button", { name: "Level Selection" }));
   fireEvent.click(screen.getByRole("button", { name: /^Level 1 Campus/ }));
   fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
   expect(screen.getByRole("heading", { name: "30 Minute Shower" })).toBeInTheDocument();
