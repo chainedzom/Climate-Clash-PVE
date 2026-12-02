@@ -509,3 +509,28 @@
 - Validation: 146/149 tests passed; all 12 new rule/UI cases passed. Remaining three failures are the pre-existing missing-card-artwork checks and the Level_01 PNG/JPG assertion mismatch. Coverage includes deterministic recycling, exhaustion during a multi-card draw, same-turn replay, no self-draw while resolving, unique IDs after removal, all draw sources, zero draws, hand limits, rollback, zero-cost consumption, final settlement and discard-inspector integration. ESLint and TypeScript/production build passed. No real-browser visual inspection.
 - Remaining: No unfinished implementation in scope. Existing unrelated asset/assertion failures and later balance/artwork review remain.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-02 — Swipe-to-play architecture review
+- Request: Assess support for long-press dragging and immediate play after an upward distance threshold, with return on failure.
+- Files: Stages.md; Agent_Usage_Log.md. Review only; no runtime, dependency, card design or deployment changes.
+- Findings: Hand can own gesture state and reuse onPlay; App already returns the playCard success flag. cardUnavailable checks only result and cost, so the complete engine result must determine success. Failed actions preserve input state. A floating CardFace preview can avoid scroll-container clipping.
+- Remaining implementation: Gesture arbitration with horizontal and page scrolling, pointer cancellation and cleanup, click suppression, one submission per gesture, bilingual guidance, provisional timing/distance/return animation, gesture tests and real touch-device acceptance. Preserve click and keyboard controls.
+- Validation: All 41 targeted Hand, battle and drawCycle tests passed; ESLint and TypeScript/production build passed. No browser gesture validation; feature remains unimplemented as requested for this review.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-02 — Long-press swipe-to-play implementation
+- Request: Implement long-press dragging, immediate play at an upward distance threshold, and return on rejection or cancellation.
+- Files: src/app/useCardDrag.ts; src/app/Hand.tsx; src/app/styles.css; src/app/i18n.ts; tests/cardDrag.test.tsx; README.md; Stages.md; Agent_Usage_Log.md.
+- Implementation: Added a pointer gesture hook and a body-mounted shared CardFace preview. Provisional parameters: 350ms hold, 100 CSS px upward threshold, 10 CSS px pre-hold movement tolerance, 180ms return animation. Complete playCard results determine success; each gesture submits at most once. Rejected actions retain engine state. Preserved click/keyboard controls, localized instructions and selection across language changes. Added reduced-motion support, click/native-drag/context-menu suppression, pointer identity/capture handling, cancellation and unmount cleanup. Touch movement before holding manually scrolls the hand or page without inertia; outside card faces, native gestures remain available. No new dependencies, game rules or card designs.
+- Validation: All 11 new gesture cases and all 20 targeted UI cases passed. Full suite: 157/160 passed; the three pre-existing failures remain missing card assets in artwork.test.tsx and incrementalValidation.test.ts, plus the Level_01 PNG/JPG assertion in App.test.tsx. ESLint, TypeScript and production build passed. Browser checks confirmed desktop rendering, long-press release returning the card, and short drag not playing it; full threshold behavior is covered by automated interaction tests.
+- Remaining: Real phone touch feel and final interaction parameters require acceptance. No deployment or commit performed; unrelated asset/assertion failures remain outside scope.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-02 — Evaluate swipe-to-play only on pointer release
+- Request: Evaluate upward distance only on pointer release and return cards when the release distance is insufficient.
+- Files: src/app/useCardDrag.ts; src/app/i18n.ts; tests/cardDrag.test.tsx; README.md; Stages.md; Agent_Usage_Log.md.
+- Changes: Removed play attempts from pointermove. Only the matching pointerup can invoke onPlay, using release coordinates relative to pointerdown. Crossing the threshold then returning below it no longer plays. Cancellation, capture loss, Escape, blur and resize return without playing regardless of distance. Updated bilingual instructions and current documentation. Preserved the user-edited 80ms hold, 100px distance and 180ms return duration. No engine or card-design changes.
+- Validation: All 24 relevant UI tests passed, including 15 gesture tests. Coverage includes release boundary, unrelated pointers, duplicate release, release-coordinate accuracy, crossing then retreating, cancellation beyond the threshold and engine rejection without mutation. ESLint and TypeScript/production build passed. No new real-browser or phone gesture validation; no deployment. Full suite was not rerun; previously recorded unrelated artwork/assertion failures remain outside scope.
+- Remaining: No unfinished implementation in scope; real phone acceptance remains pending.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.

@@ -6,6 +6,8 @@ import { cardUnavailable } from "../game/core/battle";
 import { messages, type Language } from "./i18n";
 import { CardFace } from "./CardFace";
 import { PileDialog } from "./PileDialog";
+import { createPortal } from "react-dom";
+import { cardDragSettings, useCardDrag } from "./useCardDrag";
 
 
 
@@ -17,6 +19,7 @@ export function Hand({ state, language, onPlay, endTurnControl }: {
   onPlay: (id: string) => boolean;
 }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const drag = useCardDrag(onPlay, setSelectedId);
   const [scrollable, setScrollable] = useState({ left: false, right: false });
   const pileTrigger = useRef<HTMLButtonElement>(null);
   const [pile, setPile] = useState<"drawPile" | "discardPile" | null>(null);
@@ -77,7 +80,7 @@ export function Hand({ state, language, onPlay, endTurnControl }: {
           <small>{t.energy}</small>
           <strong aria-live="polite">{state.player.energy} <small>/ 999</small></strong>
         </div>
-        <button disabled={!instance || !!reason} onClick={() => {
+        <button disabled={!instance || !!reason || !!drag.preview} onClick={() => {
           if (instance && onPlay(instance.instanceId)) setSelectedId(null);
         }}>{t.useCard}</button>
         <button disabled={!instance} onClick={() => setSelectedId(null)}>{t.cancelCard}</button>
@@ -85,6 +88,16 @@ export function Hand({ state, language, onPlay, endTurnControl }: {
       </div>
       </div>
       {pile && <PileDialog pile={pile} instances={state.player[pile]} language={language} onClose={() => { setPile(null); pileTrigger.current?.focus(); }} />}
+      <p className="hand-drag-hint" id="hand-drag-hint">{t.dragCardHint}</p>
+      {drag.preview && createPortal(
+        <div className="hand-rail hand-drag-layer" aria-hidden="true">
+          <div className="card-select hand-drag-preview" data-returning={drag.preview.returning}
+            style={{ left: drag.preview.left, top: drag.preview.top,
+              transform: `translate(${drag.preview.x}px, ${drag.preview.y}px)`,
+              animationDuration: `${cardDragSettings.returnDuration}ms` }}>
+            <CardFace instance={drag.preview.instance} language={language} isSelected={true} />
+          </div>
+        </div>, document.body)}
       <div className="hand-row">
         <button className="hand-scroll" aria-label={t.scrollHandLeft} aria-controls="hand-rail"
           disabled={!scrollable.left} onClick={() => scroll(-1)}>‹</button>
@@ -95,9 +108,17 @@ export function Hand({ state, language, onPlay, endTurnControl }: {
             const isSelected = selectedId === cardInstance.instanceId;
             return <article className="card" key={cardInstance.instanceId}>
               <button className="card-select" aria-pressed={isSelected}
+                aria-describedby="hand-drag-hint"
+                data-dragging={drag.preview?.instance.instanceId === cardInstance.instanceId}
+                onPointerDown={(event) => drag.start(event, cardInstance)}
+                onDragStart={(event) => event.preventDefault()}
+                onContextMenu={(event) => event.preventDefault()}
                 aria-label={`${t.selectCard}: ${card.name[language]} · ${t.instance} ${cardInstance.instanceId}`}
                 onFocus={(event) => event.currentTarget.scrollIntoView?.({ block: "nearest", inline: "nearest" })}
-                onClick={() => setSelectedId(cardInstance.instanceId)}>
+                onClick={(event) => {
+                  if (event.detail !== 0 && drag.suppressClick.current) { event.preventDefault(); return; }
+                  setSelectedId(cardInstance.instanceId);
+                }}>
                 <CardFace instance={cardInstance} language={language} isSelected={isSelected} availability={unavailable ? errorText(unavailable) : ""} />
               </button>
             </article>;
