@@ -22,7 +22,7 @@ export const resourceCategories: Record<ResourceCategory, LocalizedText> = {
   ocean: { en: "OCEAN", "zh-CN": "海洋" },
 };
 const en = {
-  //subtitle: "UCSD · Environmental education card prototype",
+  subtitle: "UCSD · Environmental education card game",
   version: "v0.2.1",
   tagline: "ACT · PLAN · MAKE A LASTING IMPACT",
   hero: "Make choices for the environment, one round at a time.",
@@ -117,7 +117,7 @@ const en = {
   unknownError: "This action could not be completed",
 };
 const zh: typeof en = {
-  //subtitle: "UCSD · 环境教育卡牌原型",
+  subtitle: "UCSD · 环境教育卡牌游戏",
   version: "v0.2.1",
   tagline: "行动 · 规划 · 持续影响",
   hero: "在有限的回合里，为环境做出选择。",
