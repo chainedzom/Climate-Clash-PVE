@@ -33,11 +33,11 @@ const instance = (id: string, index = 0): CardInstance => ({
   instanceId: `test-${index}`,
 });
 describe("initialization and drawing", () => {
-  it("starts with three cards and no first-round draw, 100 EP and four energy", () => {
+  it("starts with three cards and no first-round draw, 100 EP and three energy", () => {
     const s = initial();
     expect(s.round).toBe(1);
     expect(s.ep).toBe(100);
-    expect(s.player.energy).toBe(4);
+    expect(s.player.energy).toBe(3);
     expect(s.player.hand).toHaveLength(3);
     expect(s.player.drawPile).toHaveLength(5);
     expect(s.modifiers).toEqual(defaultModifiers);
@@ -80,20 +80,20 @@ describe("cards and resources", () => {
     expect(played.player.hand.some((card) => card.instanceId === id)).toBe(false);
     expect(played.player.discardPile.map((card) => card.instanceId)).toEqual([id]);
     expect(played.player.activeEffects).toEqual([]);
-    expect(played.modifiers.energyGainedPerTurn).toBe(5);
+    expect(played.modifiers.energyGainedPerTurn).toBe(4);
     expect(playCard(played, id, rng)).toEqual({ success: false, error: "cardNotInHand" });
     played.player.drawPile = [];
     const replayed = ok(playCard(ok(endTurn(played, rng)), id, rng));
-    expect(replayed.modifiers.energyGainedPerTurn).toBe(6);
+    expect(replayed.modifiers.energyGainedPerTurn).toBe(5);
     expect(replayed.modifierSources).toEqual([{ kind: "card", id: "Card_002" }]);
-    expect(s.player.energy).toBe(4);
-    expect(s.modifiers.energyGainedPerTurn).toBe(4);
+    expect(s.player.energy).toBe(3);
+    expect(s.modifiers.energyGainedPerTurn).toBe(3);
   });
   it("discards delayed action cards without cancelling their scheduled effects", () => {
     const s = initial(), id = s.player.hand[2].instanceId;
     const n = ok(playCard(s, id, rng));
     expect(n.ep).toBe(100);
-    expect(n.player.energy).toBe(3);
+    expect(n.player.energy).toBe(2);
     expect(n.player.hand).toHaveLength(2);
     expect(n.player.discardPile[0].instanceId).toBe(id);
     const before = structuredClone(n);
@@ -106,7 +106,7 @@ describe("cards and resources", () => {
     const s = initial();
     const played = ok(playCard(s, s.player.hand[0].instanceId, rng));
     expect(played.ep).toBe(103);
-    expect(played.player.energy).toBe(4);
+    expect(played.player.energy).toBe(3);
     expect(played.player.hand).toHaveLength(2);
     expect(played.player.activeEffects).toEqual([]);
     expect(played.player.discardPile).toEqual([]);
@@ -130,7 +130,7 @@ describe("cards and resources", () => {
     expect(s.player.activeEffects).toHaveLength(1);
     expect(s.modifiers.EPChangePerTurn).toBe(5);
     s = ok(endTurn(s, rng));
-    expect(s.player.energy).toBe(5);
+    expect(s.player.energy).toBe(3);
     expect(playCard(s, id).success).toBe(false);
   });
   it("rejects insufficient energy and nonexistent cards without mutation", () => {
@@ -143,7 +143,7 @@ describe("cards and resources", () => {
   });
   it("accumulates energy and caps both turn and card gains at 999", () => {
     let s = initial();
-    expect(ok(endTurn(s, rng)).player.energy).toBe(8);
+    expect(ok(endTurn(s, rng)).player.energy).toBe(6);
     s.player.energy = 998;
     s = ok(endTurn(s, rng));
     expect(s.player.energy).toBe(999);
@@ -194,10 +194,11 @@ describe("cards and resources", () => {
 describe("global modifiers", () => {
   it("records a card definition once even when another copy changes a modifier", () => {
     let s = initial();
+    s.player.energy = 4; // Fund both copies independently of the base turn grant.
     s.player.hand = [instance("Card_002", 1), instance("Card_002", 2)];
     s = ok(playCard(s, "test-1"));
     s = ok(playCard(s, "test-2"));
-    expect(s.modifiers.energyGainedPerTurn).toBe(6);
+    expect(s.modifiers.energyGainedPerTurn).toBe(5);
     expect(s.modifierSources).toEqual([{ kind: "card", id: "Card_002" }]);
   });
 

@@ -550,3 +550,11 @@
 - Validation: All 6 targeted tests passed, including bilingual survey placement, exact URL, new-context link attributes, Level 4 start restriction, absence on other introductions, and next-level navigation regression. ESLint and TypeScript/production build passed. No real-browser checks or full-suite rerun.
 - Remaining: No unfinished implementation in scope. Browser visual acceptance was not performed.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-02 — Reduce base energy per turn to three
+- Request: Grant three energy automatically each turn and synchronize documentation.
+- Files: src/game/effects/GlobalEffectManager.ts; src/app/i18n.ts; tests/battle.test.ts; tests/balance.test.ts; tests/drawCycle.test.ts; tests/incremental.test.ts; tests/levels.test.ts; AGENTS.md; README.md; DataPath.md; Stages.md; Agent_Usage_Log.md.
+- Changes: Set the shared base turn energy to 3 for all playable levels, including round one. Preserve carryover, the 999 cap, card costs/effects, enemy penalties and settlement timing. Updated English/Chinese rule and quarter text, current documentation, and dependent test expectations. The duplicate-modifier test now explicitly funds both cards to isolate its source-deduplication concern. Historical logs remain unchanged; the new documentation supersedes old four-energy references.
+- Validation: All 110 targeted rule tests passed, covering initialization, cumulative grants, cap, modifiers, scheduled penalties and final settlement. ESLint and TypeScript/production build passed. Initial full suite: 162/170 passed; all four energy-related failures were corrected and passed the targeted rerun. Four pre-existing failures remain: two missing-artwork checks, Level_01 PNG/JPG assertion, and the obsolete Level 4 placeholder-text assertion from the preceding content change. No browser checks or deployment.
+- Remaining: No unfinished implementation in scope; existing asset/UI assertion failures remain.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.

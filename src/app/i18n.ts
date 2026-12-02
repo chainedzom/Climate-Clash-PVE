@@ -22,12 +22,12 @@ export const resourceCategories: Record<ResourceCategory, LocalizedText> = {
   ocean: { en: "OCEAN", "zh-CN": "海洋" },
 };
 const en = {
-  subtitle: "UCSD · Environmental education card prototype",
-  version: "v0.1 · Placeholder content",
+  //subtitle: "UCSD · Environmental education card prototype",
+  version: "v0.2.1",
   tagline: "ACT · PLAN · MAKE A LASTING IMPACT",
   hero: "Make choices for the environment, one round at a time.",
   intro:
-    "Play cards, plan your time, and see how your actions affect future rounds. This numbered prototype uses placeholder content and unbalanced values.",
+    "Use cards, manage your time, take action, and save the environment as it continues to deteriorate.",
   start: "Start Game",
   surveyTitle: "Before you play",
   postSurveyLink: "Complete the post-survey (opens in a new window or tab)",
@@ -106,8 +106,8 @@ const en = {
   rules: "Game rules",
   concepts: "Game concepts & real-world meaning",
   rulesBody:
-    "Start with 100 EP and three cards; do not draw on round one. Draw 2 cards per turn from round two. Gain 4 energy each turn; unused energy carries over. Action cards are discarded after resolving and may be played again if redrawn in the same round. Event cards enter the active effects zone, except Find Another Way, which gains 3 EP immediately and is removed after use. Reshuffle the discard pile when the draw pile is empty. If both piles are empty, gain one Find Another Way card for each missing draw; the hand limit is 99. After the enemy acts, apply the ongoing EP change, initially 0. EP ≤ 0 causes immediate defeat. After the final round fully resolves, EP ≥ the threshold wins. All content and values are placeholders.",
-  time: "Each round provisionally represents a quarter (four months); this wording awaits confirmation. Each turn still grants four energy.",
+    "Start with 100 EP and three cards; do not draw on round one. Draw 2 cards per turn from round two. Gain 3 energy each turn; unused energy carries over. Action cards are discarded after resolving and may be played again if redrawn in the same round. Event cards enter the active effects zone, except Find Another Way, which gains 3 EP immediately and is removed after use. Reshuffle the discard pile when the draw pile is empty. If both piles are empty, gain one Find Another Way card for each missing draw; the hand limit is 99. After the enemy acts, apply the ongoing EP change, initially 0. EP ≤ 0 causes immediate defeat. After the final round fully resolves, EP ≥ the threshold wins. All content and values are placeholders.",
+  time: "Each round provisionally represents a quarter (three months)",
   footer:
     "Level 01 · Numbered prototype · More levels and educational references coming later",
   gameEnded: "Game has ended",
@@ -117,12 +117,12 @@ const en = {
   unknownError: "This action could not be completed",
 };
 const zh: typeof en = {
-  subtitle: "UCSD · 环境教育卡牌原型",
-  version: "v0.1 · 占位内容",
+  //subtitle: "UCSD · 环境教育卡牌原型",
+  version: "v0.2.1",
   tagline: "行动 · 规划 · 持续影响",
   hero: "在有限的回合里，为环境做出选择。",
   intro:
-    "使用卡牌、安排时间，观察行动如何影响后续回合。当前为编号占位关卡，数值尚未平衡。",
+    "使用卡牌，安排时间，采取行动，拯救日渐恶化的环境。",
   start: "开始游戏",
   surveyTitle: "开始游戏前",
   postSurveyLink: "填写游玩后问卷（post-survey，在新窗口或标签页打开）",
@@ -201,8 +201,8 @@ const zh: typeof en = {
   rules: "游戏规则",
   concepts: "概念与现实对应说明",
   rulesBody:
-    "初始 EP 100、起始三张手牌，第一轮不额外抽牌，第二轮起每轮抽 2 张。每轮能量 +4，未使用能量保留。行动牌结算后弃置，若同轮重新抽到可再次使用；事件牌进入效果区，但另辟蹊径立即增加 3 EP 后移出本场战斗。抽牌堆耗尽后重洗弃牌堆；两堆均空时，每缺少一次抽牌获得一张另辟蹊径，手牌上限 99。敌人行动后结算持续 EP 变化，初值为 0。EP ≤ 0 立即失败；最后一轮完整结算后 EP ≥ 阈值获胜。当前所有内容和数值均为占位。",
-  time: "每轮暂代表一个季度（四个月），表述待确认；每轮仍补充四点能量。",
+    "初始 EP 100、起始三张手牌，第一轮不额外抽牌，第二轮起每轮抽 2 张。每轮能量 +3，未使用能量保留。行动牌结算后弃置，若同轮重新抽到可再次使用；事件牌进入效果区，但另辟蹊径立即增加 3 EP 后移出本场战斗。抽牌堆耗尽后重洗弃牌堆；两堆均空时，每缺少一次抽牌获得一张另辟蹊径，手牌上限 99。敌人行动后结算持续 EP 变化，初值为 0。EP ≤ 0 立即失败；最后一轮完整结算后 EP ≥ 阈值获胜。当前所有内容和数值均为占位。",
+  time: "每回合代表一个季度（三个月）",
   footer: "Level 01 · 编号原型 · 后续关卡与真实教育资料待开发",
   gameEnded: "游戏已经结束",
   insufficientEnergy: "能量不足",

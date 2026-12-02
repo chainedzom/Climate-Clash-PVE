@@ -26,7 +26,7 @@
 | 初始手牌数 | 3 | `src/game/levels/level01.ts` 的 `initialHandSize`；初始化时从洗牌后的牌堆取出 |
 | 第一回合额外正常抽牌 | 0 张 | `src/game/core/battle.ts` 的 `beginRound` 仅在 round > 1 时执行正常抽牌；首回合仍补充能量 |
 | 后续每回合抽牌数 | 2 张 | 同上；`src/game/core/battle.ts` 的 `beginRound` 执行，卡牌可通过全局修正改变 |
-| 每回合能量 | 4 点 | `src/game/effects/GlobalEffectManager.ts` 的 `defaultModifiers.energyGainedPerTurn`；`beginRound` 增加并限制上限 |
+| 每回合能量 | 3 点 | `src/game/effects/GlobalEffectManager.ts` 的 `defaultModifiers.energyGainedPerTurn`；`beginRound` 增加并限制上限 |
 | 初始每回合 EP 变化 | 0 | `src/game/effects/GlobalEffectManager.ts` 的 `defaultModifiers.EPChangePerTurn`；`endTurn` 在敌人行动后结算 |
 | 能量上限 | 999 | `src/game/core/battle.ts` 的 `beginRound` 和效果执行逻辑 |
 | 手牌上限 | 99 | `src/game/core/battle.ts` 的 `draw` |
