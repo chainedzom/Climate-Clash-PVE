@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import type { ActionResult, GameState } from "../game/types";
 import {
   playCard,
@@ -320,6 +321,7 @@ export default function App() {
         </details>
       </aside>
       <footer>{t.footer}</footer>
+      <Analytics />
     </main>
   );
 }
