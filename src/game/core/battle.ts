@@ -32,8 +32,11 @@ function draw(state: GameState, amount: number, random: RandomSource) {
       state.player.discardPile = [];
     }
     const card = state.player.drawPile.shift();
-    if (!card) break;
-    state.player.hand.push(card);
+    if (card) state.player.hand.push(card);
+    else state.player.hand.push({
+      instanceId: `card-${state.nextCardInstanceId++}`,
+      definitionId: "Card_001",
+    });
   }
 }
 function beginRound(state: GameState, random: RandomSource) {
@@ -48,7 +51,7 @@ function beginRound(state: GameState, random: RandomSource) {
     state.player.energy + state.modifiers.energyGainedPerTurn,
   );
   GlobalEffectManager.resolveTurnStart(state, (amount) => draw(state, amount, random));
-  draw(state, state.modifiers.cardsDrawnPerTurn, random);
+  if (state.round > 1) draw(state, state.modifiers.cardsDrawnPerTurn, random);
 }
 export function initializeBattle(
   level: LevelConfig,
@@ -65,12 +68,12 @@ export function initializeBattle(
       (definitionId, i): CardInstance => ({
         instanceId: `card-${i}`,
         definitionId,
-        usedRound: null,
       }),
     ),
     random,
   );
   const state: GameState = {
+    nextCardInstanceId: level.startingDeck.length,
     level: structuredClone(level),
     round: 1,
     ep: Math.max(0, level.initialEP),
@@ -97,7 +100,6 @@ export function cardUnavailable(
   instance: CardInstance,
 ): string | null {
   if (state.result !== "playing") return "gameEnded";
-  if (instance.usedRound === state.round) return "alreadyUsed";
   if (state.player.energy < cards[instance.definitionId].cost)
     return "insufficientEnergy";
   return null;
@@ -151,11 +153,9 @@ export function playCard(
   const played = state.player.hand.find(
     (card) => card.instanceId === instanceId,
   )!;
-  played.usedRound = state.round;
-  if (definition.cardType === "event") {
-    state.player.hand = state.player.hand.filter(
-      (card) => card.instanceId !== instanceId,
-    );
+  // A resolving action cannot draw itself before entering the discard pile.
+  state.player.hand = state.player.hand.filter((card) => card.instanceId !== instanceId);
+  if (definition.cardType === "event" && !definition.removeAfterUse) {
     state.player.activeEffects.push(played);
   }
   for (const effect of definition.effects) {
@@ -166,6 +166,7 @@ export function playCard(
     if (issue) return { success: false, error: issue };
     if (state.result !== "playing") break;
   }
+  if (definition.cardType === "action") state.player.discardPile.push(played);
   state.log.push({ type: "card", round: state.round, cardId: definition.id });
   return { success: true, state };
 }

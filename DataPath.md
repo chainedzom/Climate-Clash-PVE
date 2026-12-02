@@ -24,8 +24,8 @@
 | --- | --- | --- |
 | 初始 EP | 100 | `src/game/levels/level01.ts` 的 `initialEP`；`src/game/core/battle.ts` 的 `initializeBattle` 载入 |
 | 初始手牌数 | 3 | `src/game/levels/level01.ts` 的 `initialHandSize`；初始化时从洗牌后的牌堆取出 |
-| 第一回合额外正常抽牌 | 1 张 | `src/game/effects/GlobalEffectManager.ts` 的 `defaultModifiers.cardsDrawnPerTurn`；`initializeBattle` 调用回合开始逻辑 |
-| 后续每回合抽牌数 | 1 张 | 同上；`src/game/core/battle.ts` 的 `beginRound` 执行，卡牌可通过全局修正改变 |
+| 第一回合额外正常抽牌 | 0 张 | `src/game/core/battle.ts` 的 `beginRound` 仅在 round > 1 时执行正常抽牌；首回合仍补充能量 |
+| 后续每回合抽牌数 | 2 张 | 同上；`src/game/core/battle.ts` 的 `beginRound` 执行，卡牌可通过全局修正改变 |
 | 每回合能量 | 4 点 | `src/game/effects/GlobalEffectManager.ts` 的 `defaultModifiers.energyGainedPerTurn`；`beginRound` 增加并限制上限 |
 | 初始每回合 EP 变化 | 0 | `src/game/effects/GlobalEffectManager.ts` 的 `defaultModifiers.EPChangePerTurn`；`endTurn` 在敌人行动后结算 |
 | 能量上限 | 999 | `src/game/core/battle.ts` 的 `beginRound` 和效果执行逻辑 |
@@ -38,6 +38,8 @@
 ## 牌堆与随机数据
 
 - 起始牌堆的卡牌编号和数量位于 `src/game/levels/level01.ts` 的 `startingDeck`。
+- Card_001 为双堆耗尽时按缺少抽牌数生成的「另辟蹊径」，定义于 `src/game/cards/definitions.ts`；不加入起始牌组，使用后立即增加3 EP并移出战斗。实例编号由 `GameState.nextCardInstanceId` 单调分配。
+- 行动牌在全部效果结算后移入弃牌堆，同回合重新抽到可再次使用。
 - 卡牌实例、初始抽取、抽牌、弃牌堆重洗位于 `src/game/core/battle.ts`。
 - Fisher–Yates 洗牌函数为 `shuffle`，随机源可由调用方注入；类型定义位于 `src/game/types/index.ts` 的 `RandomSource`。
 

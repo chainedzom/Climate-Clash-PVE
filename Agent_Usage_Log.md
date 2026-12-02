@@ -493,3 +493,44 @@
 - Validation: npm test -- --reporter=dot: 133/135 passed; only the two existing missing-card-asset failures remain in artwork.test.tsx and incrementalValidation.test.ts. Added coverage for deterministic initialization, isolated content, full battle resolution, replay, restart, return navigation, visibility and bilingual titles. npm run lint and npm run build including TypeScript passed. No browser visual inspection or deployment.
 - Remaining: No unfinished implementation in scope; final balance parameters and existing missing card artwork remain for later work.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-02 — Draw and discard pile inspection
+- Request: Add two battle-page pile entry buttons in the indicated left-side space without moving other UI, and inspect cards in a closable modal.
+- Files: src/app/Hand.tsx; src/app/CardFace.tsx; src/app/PileDialog.tsx; src/app/i18n.ts; src/app/styles.css; tests/PileDialog.test.tsx; README.md; Stages.md; Agent_Usage_Log.md.
+- Implementation: Added independently positioned entry controls, shared hand card faces, native modal inspection with full card details and reference links, horizontal scrolling, bilingual empty states and close controls. Preserved instance order and duplicate cards, hand selection and battle state; restored focus on dismissal. Narrow screens place entries at the bottom of the existing fixed-height details area with internal padding. No engine, card design, dependency or deployment changes.
+- Validation: All 9 targeted pile, hand and battle UI tests passed. Full suite initially reported 132/137 passing, including two new test harness failures subsequently fixed; the remaining three failures concern existing missing artwork and a Level_01 PNG/JPG assertion mismatch. ESLint and production build including TypeScript passed after fixes. No real browser visual inspection.
+- Remaining: Browser visual acceptance, especially narrow-screen provisional placement; unrelated asset/test inconsistencies remain.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-02 — Draw/discard cycle and replacement Card_001
+- Request: Start with three cards and no first-turn normal draw; draw two per subsequent turn; discard actions after resolution and permit same-turn replay when redrawn; reshuffle all discards on exhaustion and replace missing draws with generated cards. Replace the old Card_001 with the approved fallback event.
+- Files: src/game/core/battle.ts; src/game/types/index.ts; src/game/effects/GlobalEffectManager.ts; src/game/cards/definitions.ts; src/game/cards/CardDesigns.md; src/app/i18n.ts; src/app/assets/artwork.ts; tests/drawCycle.test.ts; tests/battle.test.ts; tests/balance.test.ts; tests/incremental.test.ts; tests/levels.test.ts; tests/App.test.tsx; AGENTS.md; DataPath.md; README.md; Stages.md; Agent_Usage_Log.md.
+- Implementation: Unified normal, immediate and scheduled draws with partial-exhaustion fallback and the 99-card cap; monotonic state-owned instance IDs; removed obsolete usedRound restriction. Resolving actions leave hand before effects and enter discard only afterward. Failure results preserve the input state, including ID allocation. Card_001 is now Find Another Way / 另辟蹊径, event, cost zero, immediate +3 EP, removed after use, outside starting pools. Preserved the supplied Chinese background and added English. Removed the obsolete campaign effect/reference and mapped the replacement to the existing placeholder. Updated current rule/design documentation without overwriting historical logs. No layout, dependency, energy, enemy or deployment changes.
+- Validation: 146/149 tests passed; all 12 new rule/UI cases passed. Remaining three failures are the pre-existing missing-card-artwork checks and the Level_01 PNG/JPG assertion mismatch. Coverage includes deterministic recycling, exhaustion during a multi-card draw, same-turn replay, no self-draw while resolving, unique IDs after removal, all draw sources, zero draws, hand limits, rollback, zero-cost consumption, final settlement and discard-inspector integration. ESLint and TypeScript/production build passed. No real-browser visual inspection.
+- Remaining: No unfinished implementation in scope. Existing unrelated asset/assertion failures and later balance/artwork review remain.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-02 — Swipe-to-play architecture review
+- Request: Assess support for long-press dragging and immediate play after an upward distance threshold, with return on failure.
+- Files: Stages.md; Agent_Usage_Log.md. Review only; no runtime, dependency, card design or deployment changes.
+- Findings: Hand can own gesture state and reuse onPlay; App already returns the playCard success flag. cardUnavailable checks only result and cost, so the complete engine result must determine success. Failed actions preserve input state. A floating CardFace preview can avoid scroll-container clipping.
+- Remaining implementation: Gesture arbitration with horizontal and page scrolling, pointer cancellation and cleanup, click suppression, one submission per gesture, bilingual guidance, provisional timing/distance/return animation, gesture tests and real touch-device acceptance. Preserve click and keyboard controls.
+- Validation: All 41 targeted Hand, battle and drawCycle tests passed; ESLint and TypeScript/production build passed. No browser gesture validation; feature remains unimplemented as requested for this review.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-02 — Long-press swipe-to-play implementation
+- Request: Implement long-press dragging, immediate play at an upward distance threshold, and return on rejection or cancellation.
+- Files: src/app/useCardDrag.ts; src/app/Hand.tsx; src/app/styles.css; src/app/i18n.ts; tests/cardDrag.test.tsx; README.md; Stages.md; Agent_Usage_Log.md.
+- Implementation: Added a pointer gesture hook and a body-mounted shared CardFace preview. Provisional parameters: 350ms hold, 100 CSS px upward threshold, 10 CSS px pre-hold movement tolerance, 180ms return animation. Complete playCard results determine success; each gesture submits at most once. Rejected actions retain engine state. Preserved click/keyboard controls, localized instructions and selection across language changes. Added reduced-motion support, click/native-drag/context-menu suppression, pointer identity/capture handling, cancellation and unmount cleanup. Touch movement before holding manually scrolls the hand or page without inertia; outside card faces, native gestures remain available. No new dependencies, game rules or card designs.
+- Validation: All 11 new gesture cases and all 20 targeted UI cases passed. Full suite: 157/160 passed; the three pre-existing failures remain missing card assets in artwork.test.tsx and incrementalValidation.test.ts, plus the Level_01 PNG/JPG assertion in App.test.tsx. ESLint, TypeScript and production build passed. Browser checks confirmed desktop rendering, long-press release returning the card, and short drag not playing it; full threshold behavior is covered by automated interaction tests.
+- Remaining: Real phone touch feel and final interaction parameters require acceptance. No deployment or commit performed; unrelated asset/assertion failures remain outside scope.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-02 — Evaluate swipe-to-play only on pointer release
+- Request: Evaluate upward distance only on pointer release and return cards when the release distance is insufficient.
+- Files: src/app/useCardDrag.ts; src/app/i18n.ts; tests/cardDrag.test.tsx; README.md; Stages.md; Agent_Usage_Log.md.
+- Changes: Removed play attempts from pointermove. Only the matching pointerup can invoke onPlay, using release coordinates relative to pointerdown. Crossing the threshold then returning below it no longer plays. Cancellation, capture loss, Escape, blur and resize return without playing regardless of distance. Updated bilingual instructions and current documentation. Preserved the user-edited 80ms hold, 100px distance and 180ms return duration. No engine or card-design changes.
+- Validation: All 24 relevant UI tests passed, including 15 gesture tests. Coverage includes release boundary, unrelated pointers, duplicate release, release-coordinate accuracy, crossing then retreating, cancellation beyond the threshold and engine rejection without mutation. ESLint and TypeScript/production build passed. No new real-browser or phone gesture validation; no deployment. Full suite was not rerun; previously recorded unrelated artwork/assertion failures remain outside scope.
+- Remaining: No unfinished implementation in scope; real phone acceptance remains pending.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.

@@ -31,16 +31,15 @@ function ok<T>(result: ActionResult<T>): T {
 const instance = (id: string, index = 0): CardInstance => ({
   definitionId: id,
   instanceId: `test-${index}`,
-  usedRound: null,
 });
 describe("initialization and drawing", () => {
-  it("starts with three cards plus the first draw, 100 EP and four energy", () => {
+  it("starts with three cards and no first-round draw, 100 EP and four energy", () => {
     const s = initial();
     expect(s.round).toBe(1);
     expect(s.ep).toBe(100);
     expect(s.player.energy).toBe(4);
-    expect(s.player.hand).toHaveLength(4);
-    expect(s.player.drawPile).toHaveLength(4);
+    expect(s.player.hand).toHaveLength(3);
+    expect(s.player.drawPile).toHaveLength(5);
     expect(s.modifiers).toEqual(defaultModifiers);
     expect(s.modifiers.EPChangePerTurn).toBe(0);
   });
@@ -50,7 +49,7 @@ describe("initialization and drawing", () => {
     expect(input).toEqual([1, 2, 3, 4]);
     expect(shuffle(input, rng)).toEqual(input);
   });
-  it("retains cards when the hand is full and stops when piles are empty", () => {
+  it("retains cards when the hand is full and generates fallback cards when piles are empty", () => {
     const s = initial();
     s.player.hand = Array.from({ length: 99 }, (_, i) =>
       instance("Card_001", i),
@@ -62,7 +61,7 @@ describe("initialization and drawing", () => {
     s.player.hand = [];
     s.player.drawPile = [];
     s.player.discardPile = [];
-    expect(ok(endTurn(s, rng)).player.hand).toHaveLength(0);
+    expect(ok(endTurn(s, rng)).player.hand.map((card) => card.definitionId)).toEqual(["Card_001", "Card_001"]);
   });
   it("reshuffles discard only when draw pile is empty", () => {
     const s = initial();
@@ -74,60 +73,53 @@ describe("initialization and drawing", () => {
   });
 });
 describe("cards and resources", () => {
-  it("retains modifier action cards and allows reapplying them next round", () => {
+  it("discards modifier action cards and preserves their persistent effects", () => {
     const s = initial();
     const id = s.player.hand[1].instanceId;
     const played = ok(playCard(s, id, rng));
-    expect(played.player.hand.find((card) => card.instanceId === id)?.usedRound).toBe(1);
+    expect(played.player.hand.some((card) => card.instanceId === id)).toBe(false);
+    expect(played.player.discardPile.map((card) => card.instanceId)).toEqual([id]);
     expect(played.player.activeEffects).toEqual([]);
     expect(played.modifiers.energyGainedPerTurn).toBe(5);
-    expect(playCard(played, id, rng)).toEqual({ success: false, error: "alreadyUsed" });
+    expect(playCard(played, id, rng)).toEqual({ success: false, error: "cardNotInHand" });
+    played.player.drawPile = [];
     const replayed = ok(playCard(ok(endTurn(played, rng)), id, rng));
     expect(replayed.modifiers.energyGainedPerTurn).toBe(6);
-    expect(replayed.player.energy).toBe(5);
     expect(replayed.modifierSources).toEqual([{ kind: "card", id: "Card_002" }]);
     expect(s.player.energy).toBe(4);
     expect(s.modifiers.energyGainedPerTurn).toBe(4);
   });
-  it("retains action cards, rejects reuse atomically and restores use next round", () => {
-    const s = initial(),
-      id = s.player.hand[2].instanceId;
+  it("discards delayed action cards without cancelling their scheduled effects", () => {
+    const s = initial(), id = s.player.hand[2].instanceId;
     const n = ok(playCard(s, id, rng));
     expect(n.ep).toBe(100);
     expect(n.player.energy).toBe(3);
-    expect(n.player.hand).toHaveLength(4);
+    expect(n.player.hand).toHaveLength(2);
+    expect(n.player.discardPile[0].instanceId).toBe(id);
     const before = structuredClone(n);
     expect(playCard(n, id, rng).success).toBe(false);
     expect(n).toEqual(before);
-    expect(playCard(ok(endTurn(n, rng)), id, rng).success).toBe(true);
+    expect(ok(endTurn(n, rng)).ep).toBe(100);
     expect(s.ep).toBe(100);
   });
-  it("applies the food waste campaign after the enemy acts on this and later turns", () => {
+  it("replaces the campaign with an immediate zero-cost event removed after use", () => {
     const s = initial();
-    const campaign = s.player.hand[0];
-    const played = ok(playCard(s, campaign.instanceId, rng));
-    expect(played.ep).toBe(100);
-    expect(played.player.energy).toBe(3);
-    expect(played.player.hand).not.toContainEqual(campaign);
-    expect(played.player.activeEffects.map((card) => card.instanceId)).toEqual([
-      campaign.instanceId,
-    ]);
-    expect(played.modifiers.EPChangePerTurn).toBe(10);
-    expect(played.modifierSources).toEqual([{ kind: "card", id: "Card_001" }]);
-    const next = ok(endTurn(played, rng));
-    expect(next.ep).toBe(90);
-    expect(next.log.slice(-2).map((entry) => entry.type)).toEqual([
-      "enemy",
-      "ongoing",
-    ]);
-    expect(ok(endTurn(next, rng)).ep).toBe(70);
+    const played = ok(playCard(s, s.player.hand[0].instanceId, rng));
+    expect(played.ep).toBe(103);
+    expect(played.player.energy).toBe(4);
+    expect(played.player.hand).toHaveLength(2);
+    expect(played.player.activeEffects).toEqual([]);
+    expect(played.player.discardPile).toEqual([]);
+    expect(played.modifiers.EPChangePerTurn).toBe(0);
+    expect(played.modifierSources).toEqual([]);
+    expect(ok(endTurn(played, rng)).ep).toBe(83);
   });
   it("allows same-name instances independently", () => {
     let s = initial();
     s.player.hand = [instance("Card_001", 1), instance("Card_001", 2)];
     s = ok(playCard(s, "test-1"));
     s = ok(playCard(s, "test-2"));
-    expect(s.modifiers.EPChangePerTurn).toBe(20);
+    expect(s.ep).toBe(106);
   });
   it("moves event cards into the effects zone once", () => {
     let s = initial();
@@ -145,7 +137,7 @@ describe("cards and resources", () => {
     const s = initial();
     s.player.energy = 0;
     const before = structuredClone(s);
-    expect(playCard(s, s.player.hand[0].instanceId).success).toBe(false);
+    expect(playCard(s, s.player.hand[1].instanceId).success).toBe(false);
     expect(playCard(s, "missing").success).toBe(false);
     expect(s).toEqual(before);
   });
@@ -161,12 +153,13 @@ describe("cards and resources", () => {
   });
   it("draws through resource effects and modifies persistent EP/draw counts", () => {
     let s = initial();
-    const count = s.player.hand.length;
-    s = ok(playCard(s, s.player.hand[3].instanceId, rng));
-    expect(s.player.hand).toHaveLength(count + 1);
+    s.player.hand = [instance("Card_004")];
+    s = ok(playCard(s, "test-0", rng));
+    expect(s.player.hand).toHaveLength(1);
+    expect(s.player.discardPile[0].definitionId).toBe("Card_004");
     s.player.hand = [instance("Card_005")];
     s = ok(playCard(s, "test-0"));
-    expect(s.modifiers.cardsDrawnPerTurn).toBe(2);
+    expect(s.modifiers.cardsDrawnPerTurn).toBe(3);
     expect(s.modifiers.EPChangePerTurn).toBe(5);
   });
   it("executes delayed effects at next turn start once", () => {
@@ -185,7 +178,7 @@ describe("cards and resources", () => {
       ...original,
       effects: [
         { type: "ep", amount: 12 },
-        { type: "modifiers", changes: { cardsDrawnPerTurn: -2 } },
+        { type: "modifiers", changes: { cardsDrawnPerTurn: -3 } },
       ],
     };
     try {
@@ -213,7 +206,7 @@ describe("global modifiers", () => {
     s.modifiers.energyGainedPerTurn = 999;
     const next = ok(playCard(s, s.player.hand[1].instanceId));
     expect(next.player.activeEffects).toHaveLength(0);
-    expect(next.player.hand).toHaveLength(4);
+    expect(next.player.hand).toHaveLength(2);
     expect(next.modifierSources).toEqual([]);
   });
 
@@ -234,7 +227,7 @@ describe("global modifiers", () => {
       expect(second.ep).toBe(75);
       expect(second.modifierSources).toEqual([{ kind: "enemy", id: original.id }]);
 
-      enemyActions.EnemyAction_001.modifierChanges = { cardsDrawnPerTurn: -2 };
+      enemyActions.EnemyAction_001.modifierChanges = { cardsDrawnPerTurn: -3 };
       const before = structuredClone(second);
       expect(endTurn(second, rng)).toEqual({ success: false, error: "invalidModifier" });
       expect(second).toEqual(before);
@@ -269,7 +262,7 @@ describe("global modifiers", () => {
     expect(
       GlobalEffectManager.modify(before, {
         energyGainedPerTurn: 2,
-        cardsDrawnPerTurn: -2,
+        cardsDrawnPerTurn: -3,
       }).success,
     ).toBe(false);
     expect(

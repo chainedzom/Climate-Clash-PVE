@@ -7,7 +7,7 @@ import type {
   ScheduledResource,
 } from "../types";
 export const defaultModifiers: GlobalModifiers = {
-  cardsDrawnPerTurn: 1,
+  cardsDrawnPerTurn: 2,
   energyGainedPerTurn: 4,
   EPChangePerTurn: 0,
 };

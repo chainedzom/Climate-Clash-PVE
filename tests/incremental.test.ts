@@ -47,7 +47,7 @@ describe("incremental City and Ocean content", () => {
     const next = play(state);
     expect(next.ep).toBe(100 + ep);
     expect(next.player.energy).toBe(0);
-    expect(next.player.hand).toHaveLength(4);
+    expect(next.player.hand).toHaveLength(2);
     expect(next.ongoingEffects).toEqual([]);
     expect(playCard(next, state.player.hand[0].instanceId).success).toBe(false);
     expect(card.resourceCategory).toBe("energy");
@@ -79,7 +79,7 @@ describe("incremental City and Ocean content", () => {
   it.each([["Card_025", 4, 28], ["Card_026", 3, 21]] as const)("completes %s without early component expiration", (id, duration, lifetime) => {
     let state = play(setup(id));
     expect(state.ep).toBe(100);
-    expect(state.player.hand).toHaveLength(3);
+    expect(state.player.hand).toHaveLength(2);
     state = end(state); // next turn start only, no earned EP yet
     expect(state.ep).toBe(100);
     expect(state.player.hand.length).toBe(id === "Card_026" ? 5 : 4);
@@ -92,7 +92,7 @@ describe("incremental City and Ocean content", () => {
       expect(state.ep).toBe(100 + 7 * i);
     }
     expect(state.ep).toBe(100 + lifetime);
-    expect(state.player.hand.length).toBe(3 + duration + 1 + (id === "Card_026" ? 3 : 0));
+    expect(state.player.hand.length).toBe(2 + 2 * (duration + 1) + (id === "Card_026" ? 3 : 0));
     expect(state.player.activeEffects).toEqual([]);
     expect(state.ongoingEffects).toEqual([]);
   });
@@ -154,7 +154,7 @@ describe("incremental City and Ocean content", () => {
     const state = setup("Card_026", "EnemyAction_023", 1);
     state.level.EPThreshold = 86;
     const next = end(play(state));
-    expect([next.ep, next.player.hand.length, next.player.energy, next.result]).toEqual([86, 3, 1, "victory"]);
+    expect([next.ep, next.player.hand.length, next.player.energy, next.result]).toEqual([86, 2, 1, "victory"]);
     expect(next.ongoingEffects.every((effect) => effect.remaining === (effect.resource === "draw" || effect.source.kind === "card" ? 3 : 2))).toBe(true);
   });
   it("checks immediate and scheduled defeat before subsequent recovery", () => {
@@ -181,9 +181,10 @@ describe("incremental City and Ocean content", () => {
     expect(state.player.hand).toHaveLength(5);
     expect(state.player.discardPile).toEqual([]);
     state = end(state);
-    expect(state.player.hand).toHaveLength(5);
+    expect(state.player.hand).toHaveLength(8);
+    expect(state.player.hand.filter((card) => card.definitionId === "Card_001")).toHaveLength(4);
     const full = play(setup());
-    full.player.hand = Array.from({ length: 99 }, (_, i) => ({ instanceId: `full-${i}`, definitionId: "Card_020", usedRound: null }));
+    full.player.hand = Array.from({ length: 99 }, (_, i) => ({ instanceId: `full-${i}`, definitionId: "Card_020" }));
     const pile = structuredClone(full.player.drawPile);
     const next = end(full);
     expect(next.player.drawPile).toEqual(pile);

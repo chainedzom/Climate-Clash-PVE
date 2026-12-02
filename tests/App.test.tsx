@@ -5,10 +5,8 @@ import App from "../src/app/App";
 import { enemyActions } from "../src/game/enemies/EnemyIntentManager";
 import { level01 } from "../src/game/levels/level01";
 const currentLevel = structuredClone(level01);
-const campaignName = "Awareness campaign for food waste";
-const campaignNameZh = "进行减少食物浪费的宣传活动";
-const citationUrl =
-  "https://www.sciencedirect.com/science/article/pii/S2772912524000538?via%3Dihub";
+const campaignName = "Find Another Way";
+const campaignNameZh = "另辟蹊径";
 it("offers an optional bilingual pre-survey before level selection", () => {
   render(<App />);
   fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
@@ -148,18 +146,14 @@ it("switches all battle text and past logs without losing battle progress", () =
   );
   fireEvent.click(campaign.getByRole("button"));
   const detail = within(screen.getByRole("region", { name: "Card details" }));
-  expect(
-    detail.getByRole("link", { name: /Research reference/ }),
-  ).toHaveAttribute("href", citationUrl);
+  expect(detail.getByText("You have learned so many environmental measures. Now you can find another way.")).toBeInTheDocument();
+  expect(detail.queryByRole("link")).not.toBeInTheDocument();
   fireEvent.change(screen.getByRole("combobox", { name: "Language" }), {
     target: { value: "zh-CN" },
   });
   expect(campaign.getByRole("heading", { name: campaignNameZh })).toBeInTheDocument();
-  expect(detail.getByText("进入效果区。每回合结束时 EP +10。")).toBeInTheDocument();
-  expect(detail.getByRole("link", { name: /研究文献/ })).toHaveAttribute(
-    "href",
-    citationUrl,
-  );
+  expect(detail.getByText("立即增加 3 EP。")).toBeInTheDocument();
+  expect(detail.getByText("你了解了如此多的环境措施，现在你可以另辟蹊径了")).toBeInTheDocument();
   fireEvent.change(screen.getByRole("combobox", { name: "语言" }), {
     target: { value: "en" },
   });
@@ -172,13 +166,12 @@ it("switches all battle text and past logs without losing battle progress", () =
   });
   expect(document.documentElement.lang).toBe("zh-CN");
   expect(screen.getByText("回合 2 / 5")).toBeInTheDocument();
-  expect(screen.getByText("90")).toBeInTheDocument();
-  expect(screen.getByRole("list", { name: /卡图/ })).toHaveTextContent(campaignNameZh);
-  expect(within(screen.getByRole("list", { name: /卡图/ })).getByText("事件牌")).toBeInTheDocument();
+  expect(screen.getByText("83")).toBeInTheDocument();
+  expect(screen.getByRole("list", { name: /卡图/ })).toBeEmptyDOMElement();
   expect(screen.getByText("占位行为：EP −30")).toBeInTheDocument();
   fireEvent.click(screen.getByText("战斗记录"));
   expect(screen.getByText(`第 1 轮：使用 ${campaignNameZh}`)).toBeInTheDocument();
-  expect(screen.getByText("持续效果：EP +10")).toBeInTheDocument();
+  expect(screen.getByText("持续效果：EP +0")).toBeInTheDocument();
   fireEvent.change(screen.getByRole("combobox", { name: "语言" }), {
     target: { value: "en" },
   });
@@ -202,9 +195,8 @@ it("supports a complete Chinese battle and localized disabled reasons", () => {
   );
   fireEvent.click(card.getByRole("button"));
   fireEvent.click(screen.getByRole("button", { name: "使用" }));
-  fireEvent.click(card.getByRole("button"));
+  expect(screen.queryByRole("heading", { name: "Card_003" })).not.toBeInTheDocument();
   expect(screen.getByRole("button", { name: "使用" })).toBeDisabled();
-  expect(screen.getByRole("region", { name: "卡牌详情" })).toHaveTextContent("本回合已使用");
   for (let i = 0; i < 5; i++)
     fireEvent.click(screen.getByRole("button", { name: /结束回合/ }));
   expect(screen.getByRole("heading", { name: "失败" })).toBeInTheDocument();
@@ -366,4 +358,32 @@ it("renders intent context as separate bilingual body paragraphs without resetti
   } finally {
     intent.context = original;
   }
+});
+it("generates fallback cards through normal draws and shows played actions in the discard inspector", () => {
+  level01.startingDeck = ["Card_010", "Card_010", "Card_010"];
+  level01.enemyActionSequence = [];
+  Object.defineProperty(HTMLDialogElement.prototype, "close", { configurable: true, value: function(this: HTMLDialogElement) {
+    this.removeAttribute("open"); this.dispatchEvent(new Event("close"));
+  } });
+  render(<App />);
+  startLevel();
+  expect(screen.getAllByRole("article")).toHaveLength(3);
+  fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
+  expect(screen.getAllByRole("heading", { name: "Find Another Way" })).toHaveLength(2);
+  fireEvent.click(screen.getAllByRole("button", { name: /^Select card: Find Another Way/ })[0]);
+  fireEvent.click(screen.getByRole("button", { name: "Use" }));
+  expect(screen.getByText("103")).toBeInTheDocument();
+  expect(screen.getAllByRole("heading", { name: "Find Another Way" })).toHaveLength(1);
+  fireEvent.click(screen.getAllByRole("button", { name: /^Select card: Walk to Class/ })[0]);
+  fireEvent.click(screen.getByRole("button", { name: "Use" }));
+  expect(screen.getByText("107")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Discard pile" }));
+  const dialog = screen.getByRole("dialog", { name: "Discard pile (1)" });
+  expect(within(dialog).getByRole("heading", { name: "Walk to Class" })).toBeInTheDocument();
+  expect(within(dialog).queryByRole("heading", { name: "Find Another Way" })).not.toBeInTheDocument();
+  fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
+  fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
+  expect(screen.getAllByRole("heading", { name: "Walk to Class" })).toHaveLength(3);
+  fireEvent.click(screen.getByRole("button", { name: "Discard pile" }));
+  expect(screen.getByRole("dialog", { name: "Discard pile (0)" })).toHaveTextContent("This pile is empty.");
 });
