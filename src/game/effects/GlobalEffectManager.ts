@@ -8,7 +8,7 @@ import type {
 } from "../types";
 export const defaultModifiers: GlobalModifiers = {
   cardsDrawnPerTurn: 2,
-  energyGainedPerTurn: 4,
+  energyGainedPerTurn: 3,
   EPChangePerTurn: 0,
 };
 

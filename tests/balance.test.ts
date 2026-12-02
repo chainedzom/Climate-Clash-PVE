@@ -32,7 +32,7 @@ describe("approved stage balance", () => {
     for (const intent of balanceIntents) expect(enemyActions[intent.id]).toBe(intent);
     expect(initializeLevel(2, rng).success).toBe(true);
     const state = initializeBattle(level01, rng);
-    expect([state.ep, state.player.energy, state.player.hand.length]).toEqual([100, 4, 3]);
+    expect([state.ep, state.player.energy, state.player.hand.length]).toEqual([100, 3, 3]);
     expect([level01.maxRounds, level01.EPThreshold]).toEqual([5, 100]);
     expect(cards.Card_001.references).toHaveLength(0);
   });
@@ -75,7 +75,7 @@ describe("approved stage balance", () => {
     state.player.energy = 0;
     state = ok(endTurn(state, rng));
     expect(state.ep).toBe(100 - intent.epLoss);
-    expect(state.player.energy).toBe(4);
+    expect(state.player.energy).toBe(3);
     const effect = intent.ongoingEffects?.[0];
     if (effect) {
       expect(state.ongoingEffects[0].remaining).toBe(effect.duration);
@@ -110,7 +110,7 @@ describe("approved stage balance", () => {
     const state = setup("Card_010");
     state.level.enemyActionSequence = ["EnemyAction_015"];
     state.player.energy = 5;
-    expect(ok(endTurn(state, rng)).player.energy).toBe(8);
+    expect(ok(endTurn(state, rng)).player.energy).toBe(7);
   });
   it("stacks independently and removes each expired event instance", () => {
     let state = setup("Card_006");
