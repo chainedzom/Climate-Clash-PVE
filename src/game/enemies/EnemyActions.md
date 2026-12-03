@@ -83,3 +83,11 @@ EnemyAction_011–015 的 context 已应用用户提供的车辆空转、丢弃�
 
 ## 海洋意图环境正文（2026-12-03）
 EnemyAction_018–022沿用已有environmentalDescription展示位置，替换为用户提供的5段英文正文，并补齐简体中文译文。数值description、重击配置及执行规则不变。报告年份、事件描述及25%数字按用户原文录入，本次未独立核验或新增来源链接。
+
+
+## 提案剩余详细正文（2026-12-03）
+EnemyAction_004、009、010的context及016、017、023、024的environmentalDescription已补写英中双语详细正文，沿用用户近期两句式环境说明风格。009按提案改为份量、口味及重复菜单导致的食堂食物浪费；其余分别说明热水消耗、停车建设与驾车需求、公交削减、地面硬化、暴雨径流及沿海塑料积聚。无新增统计数字、具体案例或来源链接；数值description和执行不变。
+
+
+## 当前字段迁移说明（2026-12-03）
+全部旧environmentalDescription正文已按用户要求移除，包括016–024；未转存至context。原references空数组改名为environmentalDescription，沿用EducationalReference[]类型；context正文保留，界面不再拼接已删除的旧环境正文。此前各节的旧字段说明由本节取代，意图数值及执行不变。

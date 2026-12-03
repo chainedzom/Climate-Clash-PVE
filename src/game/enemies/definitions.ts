@@ -17,7 +17,7 @@ export const enemyActions: Record<string, EnemyIntent> = Object.fromEntries(
           "zh-CN": `占位行为：EP −${epLoss}`,
         },
         epLoss,
-        references: [],
+        environmentalDescription: [],
       },
     ];
   })],

@@ -11,19 +11,15 @@ export const balanceIntents: EnemyIntent[] = [
       "zh-CN": "淋浴三十分钟"
     },
     "context": {
-      "en": [
-        "A long shower uses more water than needed."
-      ],
-      "zh-CN": [
-        "过长的淋浴时间会带来不必要的水资源浪费！"
-      ]
+      "en": ["Long showers use more water and require energy to heat it. Shortening shower time and turning off the water when it is not needed can reduce both water use and the environmental impact of heating it."],
+      "zh-CN": ["长时间淋浴会消耗更多水，也需要能源来加热。缩短淋浴时间，并在不需要用水时关闭水流，可以减少用水量及加热用水带来的环境影响。"]
     },
     "description": {
       "en": "From the next turn until the battle ends, lose 6 EP after the enemy acts.",
       "zh-CN": "从下一回合起至战斗结束，每回合在敌人行动后损失 6 EP。"
     },
     "epLoss": 0,
-    "references": [],
+    "environmentalDescription": [],
     "ongoingEffects": [
       {
         "amount": -6,
@@ -48,7 +44,7 @@ export const balanceIntents: EnemyIntent[] = [
       "zh-CN": "从下一回合起至战斗结束，每回合在敌人行动后损失 7 EP。"
     },
     "epLoss": 0,
-    "references": [],
+    "environmentalDescription": [],
     "ongoingEffects": [
       {
         "amount": -7,
@@ -73,7 +69,7 @@ export const balanceIntents: EnemyIntent[] = [
       "zh-CN": "立即损失 12 EP。从下一回合起至战斗结束，每回合在敌人行动后损失 3 EP。"
     },
     "epLoss": 12,
-    "references": [],
+    "environmentalDescription": [],
     "ongoingEffects": [
       {
         "amount": -3,
@@ -98,7 +94,7 @@ export const balanceIntents: EnemyIntent[] = [
       "zh-CN": "立即损失 15 EP。从下一回合起至战斗结束，每回合在敌人行动后损失 3 EP。"
     },
     "epLoss": 15,
-    "references": [],
+    "environmentalDescription": [],
     "ongoingEffects": [
       {
         "amount": -3,
@@ -123,7 +119,7 @@ export const balanceIntents: EnemyIntent[] = [
       "zh-CN": "立即损失 25 EP。"
     },
     "epLoss": 25,
-    "references": []
+    "environmentalDescription": []
   },
   {
     "id": "EnemyAction_009",
@@ -134,19 +130,15 @@ export const balanceIntents: EnemyIntent[] = [
       "zh-CN": "破坏食堂"
     },
     "context": {
-      "en": [
-        "Dining hall facilities are damaged."
-      ],
-      "zh-CN": [
-        "食堂设施遭到破坏。"
-      ]
+      "en": ["Oversized portions, unappealing meals, and repetitive menus can leave more dining-hall food uneaten. Matching portions to appetite and improving meals through student feedback can help prevent waste and conserve the resources used to produce food."],
+      "zh-CN": ["份量过大、餐食不合口味和菜单重复，都可能让更多食堂餐食无人吃完。按食量提供份量，并通过学生反馈改善餐食，有助于避免浪费，节约生产食物所需的资源。"]
     },
     "description": {
       "en": "Immediately lose 55 EP.",
       "zh-CN": "立即损失 55 EP。"
     },
     "epLoss": 55,
-    "references": []
+    "environmentalDescription": []
   },
   {
     "id": "EnemyAction_010",
@@ -157,19 +149,15 @@ export const balanceIntents: EnemyIntent[] = [
       "zh-CN": "修建停车场"
     },
     "context": {
-      "en": [
-        "More space is set aside for parking."
-      ],
-      "zh-CN": [
-        "更多空间被用于修建停车场。"
-      ]
+      "en": ["Building parking areas uses construction materials and energy, while additional parking can encourage more trips by car. Improving walking routes and public transport can help meet travel needs with less demand for parking and fewer transport emissions."],
+      "zh-CN": ["修建停车场需要消耗建筑材料和能源，新增停车位还可能鼓励更多驾车出行。改善步行路线和公共交通，有助于在满足出行需求的同时，减少停车需求和交通排放。"]
     },
     "description": {
       "en": "Immediately lose 60 EP.",
       "zh-CN": "立即损失 60 EP。"
     },
     "epLoss": 60,
-    "references": []
+    "environmentalDescription": []
   },
   {
     "id": "EnemyAction_011",
@@ -188,7 +176,7 @@ export const balanceIntents: EnemyIntent[] = [
       "zh-CN": "立即损失 8 EP。"
     },
     "epLoss": 8,
-    "references": []
+    "environmentalDescription": []
   },
   {
     "id": "EnemyAction_012",
@@ -207,7 +195,7 @@ export const balanceIntents: EnemyIntent[] = [
       "zh-CN": "立即损失 10 EP。"
     },
     "epLoss": 10,
-    "references": []
+    "environmentalDescription": []
   },
   {
     "id": "EnemyAction_013",
@@ -226,7 +214,7 @@ export const balanceIntents: EnemyIntent[] = [
       "zh-CN": "从下一回合起，连续 2 回合在敌人行动后损失 6 EP。"
     },
     "epLoss": 0,
-    "references": [],
+    "environmentalDescription": [],
     "ongoingEffects": [
       {
         "amount": -6,
@@ -251,7 +239,7 @@ export const balanceIntents: EnemyIntent[] = [
       "zh-CN": "立即损失 7 EP。"
     },
     "epLoss": 7,
-    "references": []
+    "environmentalDescription": []
   },
   {
     "id": "EnemyAction_015",
@@ -270,7 +258,7 @@ export const balanceIntents: EnemyIntent[] = [
       "zh-CN": "立即损失 8 EP。损失 1 能量（最低为 0）。"
     },
     "epLoss": 8,
-    "references": [],
+    "environmentalDescription": [],
     "energyChange": -1
   }
 ];

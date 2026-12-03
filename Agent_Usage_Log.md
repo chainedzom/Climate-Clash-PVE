@@ -663,3 +663,19 @@
 - Updated CardDesigns.md, EnemyActions.md, README.md, Stages.md and the Card_001 reference assertion. Report figures, dates and named projects were transcribed from user-supplied text without independent verification or invented source links.
 - Validation: all 85 relevant tests passed; ESLint and production build including TypeScript passed. No browser visual inspection or deployment. No unfinished work within this request.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Complete remaining proposal descriptions
+- Preserved the user rename of Card_027 to Print Cookbooks / 印制食谱 and authored its bilingual references. Replaced short copy for EnemyAction_004, 009, 010, 016, 017, 023 and 024 with detailed English and Simplified Chinese text matching the proposal themes and recent user copy. No new statistics, named case studies or source links were introduced.
+- Aligned Ruin Dining Halls with food waste from portions, meal appeal and repetitive menus. Preserved all numerical effects, costs, categories, pools and mechanics.
+- Updated CardDesigns.md, EnemyActions.md, README.md, Stages.md and two stale test expectations.
+- Validation: all 75 relevant tests passed; ESLint and production build including TypeScript passed. No browser visual inspection or deployment. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Remove old environmental copy and rename references
+- Removed all pre-existing environmentalDescription fields, then renamed references to environmentalDescription in card/enemy data and types. Card LocalizedText copy is retained and shown in the existing small-text slot; enemy EducationalReference arrays remain empty. Existing context paragraphs are retained; deleted enemy environmental copy was not moved elsewhere.
+- Updated hand/pile/enemy rendering, tests, CardDesigns.md, EnemyActions.md, README.md and Stages.md. No changes to numerical rules or classifications.
+- Validation: 86 relevant tests passed; one additional language-switch regression passed after updating assertions for removed short copy. Initial full run: 205/212 passed, with that obsolete assertion plus six previously documented unrelated failures. ESLint and production build including TypeScript passed. No browser visual inspection or deployment.
+- Remaining: six previously documented unrelated test failures.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.

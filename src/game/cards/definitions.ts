@@ -10,14 +10,10 @@ export const cards: Record<string, CardDefinition> = {
     resourceCategory: null,
     name: { en: "Find Another Way", "zh-CN": "另辟蹊径" },
     description: { en: "Immediately gain 3 EP.", "zh-CN": "立即增加 3 EP。" },
-    environmentalDescription: {
-      en: "You have learned so many environmental measures. Now you can find another way.",
-      "zh-CN": "你了解了如此多的环境措施，现在你可以另辟蹊径了",
-    },
     cost: 0,
     effects: [{ type: "ep", amount: 3 }],
     removeAfterUse: true,
-    references: {
+    environmentalDescription: {
       en: `When one approach cannot solve an environmental problem, try reducing demand, reusing resources, or choosing a lower-impact alternative. Effective solutions prevent pollution rather than simply moving it elsewhere.`,
       "zh-CN": `当一种方法无法解决环境问题时，可以尝试减少需求、重复利用资源，或选择环境影响更小的替代方案。有效的解决方案应预防污染，而非仅将污染转移到别处。`
     },
@@ -37,7 +33,7 @@ export const cards: Record<string, CardDefinition> = {
     },
     cost: 2,
     effects: [{ type: "modifiers", changes: { energyGainedPerTurn: 1 } }],
-    references: {
+    environmentalDescription: {
       en: ``,
       "zh-CN": ``
     },
@@ -55,7 +51,7 @@ export const cards: Record<string, CardDefinition> = {
     effects: [
       { type: "delayed", rounds: 1, effect: { type: "ep", amount: 20 } },
     ],
-    references: {
+    environmentalDescription: {
       en: ``,
       "zh-CN": ``
     },
@@ -74,7 +70,7 @@ export const cards: Record<string, CardDefinition> = {
       { type: "energy", amount: 2 },
       { type: "draw", amount: 1 },
     ],
-    references: {
+    environmentalDescription: {
       en: ``,
       "zh-CN": ``
     },
@@ -95,7 +91,7 @@ export const cards: Record<string, CardDefinition> = {
         changes: { cardsDrawnPerTurn: 1, EPChangePerTurn: 5 },
       },
     ],
-    references: {
+    environmentalDescription: {
       en: ``,
       "zh-CN": ``
     },

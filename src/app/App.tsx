@@ -212,7 +212,7 @@ export default function App() {
               ))}
               <p>
                 {state.result === "playing"
-                  ? [intent?.current()?.description[language], intent?.current()?.environmentalDescription?.[language]].filter(Boolean).join(" ")
+                  ? intent?.current()?.description[language]
                   : t.locked}
               </p>
               <small>

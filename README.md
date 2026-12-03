@@ -222,3 +222,17 @@ App 将所选数字 ID 显式传给 `src/game/core/initializeLevel.ts` 的 initi
 - 将用户提供的8段卡牌英文原文应用于Card_020–026及Card_001的references，将5段敌人意图原文应用于EnemyAction_018–022现有environmentalDescription，并补齐简体中文译文。既有短背景字段和展示结构沿用，数值description、费用、energy分类及战斗机制不变。
 - 同步CardDesigns.md、EnemyActions.md及Card_001补充描述测试断言。项目、年份、报告数字按用户原文录入，本次未独立核验或添加来源链接。
 - 验证：85项相关测试全部通过，lint、TypeScript及生产构建通过。未进行本次真实浏览器视觉检查，未部署；本次范围无未完成事项。
+
+
+## 提案剩余详细描述补齐（2026-12-03）
+- 沿用用户将Card_027命名为Print Cookbooks / 印制食谱的更新，补写其references，以及EnemyAction_004、009、010的context和016、017、023、024的environmentalDescription，共8项英中双语正文。以提案主题和用户近期文风为依据，不新增具体统计、案例或链接。
+- 009由设施损坏改为份量、口味及重复菜单引发食物浪费，与提案一致。已保留近期用户提供的其他正文，未涉及旧原型。
+- 同步CardDesigns.md中的名称、牌池和原暂不实现说明，更新EnemyActions.md及旧测试预期；费用、效果数值、energy分类、意图安排和规则不变。
+- 验证：75项相关测试全部通过，lint、TypeScript及生产构建通过。未进行本次真实浏览器视觉检查，未部署；本次范围无未完成事项。
+
+
+## 环境描述字段迁移（2026-12-03）
+- 按用户要求先删除全部旧environmentalDescription字段（8张卡牌的短背景及9个敌人意图的环境正文），再将所有卡牌和敌人意图的references字段改名为environmentalDescription。
+- 卡牌新字段仍为双语LocalizedText，原references详细正文完整保留，在手牌及牌堆原小字号位置显示；删除旧背景的重复展示。敌人新字段保留原引用数组类型EducationalReference[]，当前均为空数组，不作为双语正文读取；context及其现有正文保留，原environmentalDescription正文不迁入context。
+- 同步类型、数据、界面、测试、CardDesigns.md及EnemyActions.md；数值、分类及战斗规则不变。此前文档中的字段名称及旧正文保留说明以本节为准。
+- 验证：86项相关测试通过，另1项语言切换回归在同步已删除的旧背景断言后通过。全量首次运行205/212通过，其中1项为该旧断言，另外6项为已知旧文案、资源与开局手牌预期问题。lint、TypeScript及生产构建通过。未做本次浏览器视觉检查，未部署。

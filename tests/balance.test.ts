@@ -23,7 +23,7 @@ describe("approved stage balance", () => {
     expect(cityCardIds).toHaveLength(7);
     expect(campusIntentIds).toHaveLength(7);
     expect(cityIntentIds).toHaveLength(7);
-    expect(balanceCards.some((card) => card.name.en === "Print Cookbooks")).toBe(false);
+    expect(cards.Card_027.name.en).toBe("Print Cookbooks");
     expect(level01.startingDeck).toEqual(stagePools.Level_01.cardIds);
     expect(level01.enemyActionSequence).toEqual(stagePools.Level_01.intentIds);
     expect(stagePools.Level_02.cardIds).toEqual(cityCardIds);
@@ -34,7 +34,7 @@ describe("approved stage balance", () => {
     const state = initializeBattle(level01, rng);
     expect([state.ep, state.player.energy, state.player.hand.length]).toEqual([100, 3, 3]);
     expect([level01.maxRounds, level01.EPThreshold]).toEqual([5, 100]);
-    expect(cards.Card_001.references.en).toContain("When one approach cannot solve an environmental problem");
+    expect(cards.Card_001.environmentalDescription.en).toContain("When one approach cannot solve an environmental problem");
   });
   it.each(balanceCards)("applies cost, timing, lifetime and expiration for $id", (card) => {
     const state = setup(card.id);

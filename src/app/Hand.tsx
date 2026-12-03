@@ -61,8 +61,7 @@ export function Hand({ state, language, onPlay, endTurnControl }: {
         {selected && instance ? <>
           <strong>{selected.name[language]}</strong>
           <p>{selected.description[language]}</p>
-            {selected.environmentalDescription && <p>{selected.environmentalDescription[language]}</p>}
-          <div><small>{selected.references[language]}</small></div>
+          <div><small>{selected.environmentalDescription[language]}</small></div>
           {reason && <p className="hand-unavailable">{errorText(reason)}</p>}
         </> : <p>{t.selectCardHint}</p>}
       </div>

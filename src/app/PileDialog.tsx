@@ -29,9 +29,8 @@ export function PileDialog({ pile, instances, language, onClose }: {
         {selected && instance ? <>
           <strong>{selected.name[language]}</strong>
           <p>{selected.description[language]}</p>
-          {selected.environmentalDescription && <p>{selected.environmentalDescription[language]}</p>}
           <small>{t.instance}: {instance.instanceId}</small>
-          <div><small>{selected.references[language]}</small></div>
+          <div><small>{selected.environmentalDescription[language]}</small></div>
         </> : <p>{t.inspectPileHint}</p>}
       </div>
       <div className="hand-row">

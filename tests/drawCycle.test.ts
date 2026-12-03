@@ -109,7 +109,7 @@ describe("draw, discard and Find Another Way rules", () => {
   });
   it("registers Card_001 only as a shared generated event and removes it after immediate EP", () => {
     expect(cards.Card_001).toMatchObject({ name: { en: "Find Another Way", "zh-CN": "另辟蹊径" }, cost: 0, cardType: "event", removeAfterUse: true,
-      environmentalDescription: { "zh-CN": "你了解了如此多的环境措施，现在你可以另辟蹊径了" } });
+      environmentalDescription: { "zh-CN": "当一种方法无法解决环境问题时，可以尝试减少需求、重复利用资源，或选择环境影响更小的替代方案。有效的解决方案应预防污染，而非仅将污染转移到别处。" } });
     for (const pool of Object.values(stagePools)) expect(pool.cardIds).not.toContain("Card_001");
     const state = setup();
     state.player.hand = [instance("Card_001", "fallback")];

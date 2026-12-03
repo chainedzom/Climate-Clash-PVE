@@ -149,14 +149,14 @@ it("switches all battle text and past logs without losing battle progress", () =
   );
   fireEvent.click(campaign.getByRole("button"));
   const detail = within(screen.getByRole("region", { name: "Card details" }));
-  expect(detail.getByText("You have learned so many environmental measures. Now you can find another way.")).toBeInTheDocument();
+  expect(detail.getByText("When one approach cannot solve an environmental problem, try reducing demand, reusing resources, or choosing a lower-impact alternative. Effective solutions prevent pollution rather than simply moving it elsewhere.")).toBeInTheDocument();
   expect(detail.queryByRole("link")).not.toBeInTheDocument();
   fireEvent.change(screen.getByRole("combobox", { name: "Language" }), {
     target: { value: "zh-CN" },
   });
   expect(campaign.getByRole("heading", { name: campaignNameZh })).toBeInTheDocument();
   expect(detail.getByText("立即增加 3 EP。")).toBeInTheDocument();
-  expect(detail.getByText("你了解了如此多的环境措施，现在你可以另辟蹊径了")).toBeInTheDocument();
+  expect(detail.getByText("当一种方法无法解决环境问题时，可以尝试减少需求、重复利用资源，或选择环境影响更小的替代方案。有效的解决方案应预防污染，而非仅将污染转移到别处。")).toBeInTheDocument();
   fireEvent.change(screen.getByRole("combobox", { name: "语言" }), {
     target: { value: "en" },
   });
