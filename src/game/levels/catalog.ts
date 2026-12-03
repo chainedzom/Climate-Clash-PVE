@@ -10,6 +10,7 @@ export interface LevelEntry {
   illustration: string;
   implemented: boolean;
   hidden?: boolean;
+  showPostSurvey?: boolean;
   gameplay?: LevelConfig;
 }
 
@@ -61,9 +62,10 @@ export const levels: readonly LevelEntry[] = [
     id: 4,
     illustration: "levels/Level_04.png",
     title: { en: "Level under development...", "zh-CN": "关卡待开发..." },
+    showPostSurvey: true,
     description: {
-      en: "Level 4 description placeholder. Theme details and educational context will be added here.",
-      "zh-CN": "关卡 4 介绍占位文字。主题详情与教育背景将在此补充。",
+      en: "More levels are still under development… Thank you for playing! If you completed the pre-survey before playing, please take a few minutes to click the link below and complete the post-survey. Thank you so much for your support!",
+      "zh-CN": "后续关卡尚未开发……感谢您的游玩！如您在游玩前填写了pre-survey，请花几分钟的时间点击以下链接以继续完成post-survey。万分感谢您的支持！",
     },
     implemented: false,
   },

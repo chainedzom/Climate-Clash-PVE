@@ -535,6 +535,45 @@
 - Remaining: No unfinished implementation in scope; real phone acceptance remains pending.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
 
+## 2026-12-02 — Next level from victory settlement
+- Request: Implement the approved Next Level button in the right side of the victory panel.
+- Files: src/app/App.tsx; src/app/i18n.ts; src/app/styles.css; tests/nextLevel.test.tsx; README.md; Stages.md; Agent_Usage_Log.md.
+- Changes: Navigate to the next non-hidden catalog entry introduction, clear battle/error state, preserve language and scroll to top. Starting the next battle remains explicit. Level 3 leads to the unavailable Level 4 introduction. Hide the button during play, after defeat, and when no visible successor exists. Stack below settlement text on narrow screens; reuse existing button styling. No card, engine, dependency or deployment changes.
+- Validation: All 9 targeted tests passed, including 5 new cases covering progression, bilingual navigation, fresh start, defeat and hidden-successor boundaries. ESLint and TypeScript/production build passed. Full suite and real-browser desktop/narrow-screen visual checks were not performed for this change; previously documented unrelated asset/assertion failures remain outside scope.
+- Remaining: Browser visual acceptance. Implementation complete; no deployment performed.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-02 — Post-survey links and Level 4 introduction
+- Request: Replace the Level 4 introduction with the supplied thank-you and post-survey invitation, append the provided survey link, and offer the same survey on level selection.
+- Files: src/game/levels/catalog.ts; src/app/App.tsx; src/app/i18n.ts; src/app/styles.css; tests/postSurvey.test.tsx; README.md; Stages.md; Agent_Usage_Log.md.
+- Changes: Preserved the supplied Chinese introduction and added English. Added optional catalog metadata to display the shared post-survey URL after the introduction. Level selection includes a bilingual completion prompt and link. Links use target=_blank and rel=noopener noreferrer; browser preferences determine window versus tab. Level 4 remains unavailable; no survey completion tracking, game rule, card design, dependency or deployment changes.
+- Validation: All 6 targeted tests passed, including bilingual survey placement, exact URL, new-context link attributes, Level 4 start restriction, absence on other introductions, and next-level navigation regression. ESLint and TypeScript/production build passed. No real-browser checks or full-suite rerun.
+- Remaining: No unfinished implementation in scope. Browser visual acceptance was not performed.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-02 — Reduce base energy per turn to three
+- Request: Grant three energy automatically each turn and synchronize documentation.
+- Files: src/game/effects/GlobalEffectManager.ts; src/app/i18n.ts; tests/battle.test.ts; tests/balance.test.ts; tests/drawCycle.test.ts; tests/incremental.test.ts; tests/levels.test.ts; AGENTS.md; README.md; DataPath.md; Stages.md; Agent_Usage_Log.md.
+- Changes: Set the shared base turn energy to 3 for all playable levels, including round one. Preserve carryover, the 999 cap, card costs/effects, enemy penalties and settlement timing. Updated English/Chinese rule and quarter text, current documentation, and dependent test expectations. The duplicate-modifier test now explicitly funds both cards to isolate its source-deduplication concern. Historical logs remain unchanged; the new documentation supersedes old four-energy references.
+- Validation: All 110 targeted rule tests passed, covering initialization, cumulative grants, cap, modifiers, scheduled penalties and final settlement. ESLint and TypeScript/production build passed. Initial full suite: 162/170 passed; all four energy-related failures were corrected and passed the targeted rerun. Four pre-existing failures remain: two missing-artwork checks, Level_01 PNG/JPG assertion, and the obsolete Level 4 placeholder-text assertion from the preceding content change. No browser checks or deployment.
+- Remaining: No unfinished implementation in scope; existing asset/UI assertion failures remain.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-02 — Investigate mobile pre-drag page movement
+- Request: Diagnose page shaking before card drag activation and propose a fix.
+- Files: Stages.md; Agent_Usage_Log.md. Runtime code and README unchanged.
+- Findings: Movement beyond 10px during the current 50ms hold cancels activation and enters manual scrolling. That phase recalculates its axis on every move and can call window.scrollBy after horizontal hand browsing. Existing tests explicitly permit this transition. Unconditional card focus scrollIntoView is another page movement risk; preview coordinates are captured before any focus-induced scroll. The documented 80ms hold differs from the current 50ms source.
+- Proposal: Reserve vertical card-face gestures for play, remove card-originated manual page scrolling, lock clearly horizontal browsing, preserve vertical pending activation, limit keyboard focus scrolling to the hand rail, and measure preview origin at activation. Keep current timing and play rules. Add regression coverage and verify stable page position on real phones.
+- Validation: All 18 targeted Hand and drag tests passed; ESLint, TypeScript and production build passed. No real-phone reproduction or browser verification; causal contribution of focus scrolling remains unconfirmed.
+- Remaining: Implement proposed changes and perform mobile acceptance. No deployment or commit.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-02 — Fix mobile page movement before card drag activation
+- Request: Implement the proposed mobile drag fix.
+- Files: src/app/useCardDrag.ts; src/app/Hand.tsx; tests/cardDrag.test.tsx; tests/Hand.test.tsx; README.md; Stages.md; Agent_Usage_Log.md.
+- Changes: Removed manual page scrolling from card gestures. Clearly horizontal movement before activation locks hand browsing until release; vertical movement preserves the hold timer. Pointer focus prevents ancestor scrolling, while keyboard focus adjusts only hand scrollLeft. Drag activation remeasures card bounds and uses the latest pending pointer displacement. Preserved the current 50ms hold, 100px release threshold and 180ms return duration; synchronized README. No game rule, card design or dependency changes.
+- Validation: All 27 targeted tests passed, including 9 new cases covering pending vertical movement, current activation geometry, cancellation, pointer focus and keyboard horizontal visibility. Full suite: 175/179 passed; the four previously documented failures remain missing card assets (two tests), Level_01 PNG/JPG assertion, and obsolete Level 4 placeholder text. ESLint, TypeScript and production build passed.
+- Remaining: Real-phone touch and page-position acceptance; no browser validation, deployment or commit performed.
 
 ## 2026-12-02 — Hide instance identifier in selected hand details
 - Request: Remove the instance section from selected-card details in battle.

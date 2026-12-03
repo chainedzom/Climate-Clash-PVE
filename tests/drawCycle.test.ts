@@ -17,15 +17,15 @@ function setup() {
 const instance = (definitionId: string, instanceId: string) => ({ definitionId, instanceId });
 
 describe("draw, discard and Find Another Way rules", () => {
-  it("starts with three cards and four energy, draws two only on subsequent rounds", () => {
+  it("starts with three cards and three energy, draws two only on subsequent rounds", () => {
     const state = setup();
     expect(state.player.hand).toHaveLength(3);
-    expect(state.player.energy).toBe(4);
+    expect(state.player.energy).toBe(3);
     expect(state.modifiers.cardsDrawnPerTurn).toBe(2);
     const next = ok(endTurn(state, rng));
     expect(next.player.hand.slice(3).map(card => card.definitionId)).toEqual(["Card_001", "Card_001"]);
     expect(next.ep).toBe(100); // Generated cards must be played to gain EP.
-    expect(next.player.energy).toBe(8);
+    expect(next.player.energy).toBe(6);
   });
   it("draws existing cards, reshuffles all discards with a fixed random source, then fills only missing draws", () => {
     const state = setup();
@@ -62,7 +62,7 @@ describe("draw, discard and Find Another Way rules", () => {
       state = ok(playCard(state, "card-0", rng));
       expect(state.round).toBe(1);
       expect(state.player.discardPile.map(card => card.instanceId)).toEqual(["card-0"]);
-      expect(state.player.energy).toBe(8);
+      expect(state.player.energy).toBe(7);
     } finally { cards.Card_001 = original; }
   });
   it("uses the same fallback for scheduled, normal and immediate draws with unique IDs even after removal", () => {

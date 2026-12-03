@@ -24,6 +24,7 @@ export function Hand({ state, language, onPlay, endTurnControl }: {
   const pileTrigger = useRef<HTMLButtonElement>(null);
   const [pile, setPile] = useState<"drawPile" | "discardPile" | null>(null);
   const rail = useRef<HTMLDivElement>(null);
+  const pointerFocus = useRef(false);
   const t = messages[language];
   const errorText = (code: string) => t[code as keyof typeof t] ?? t.unknownError;
   const instance = state.player.hand.find((card) => card.instanceId === selectedId);
@@ -109,11 +110,27 @@ export function Hand({ state, language, onPlay, endTurnControl }: {
               <button className="card-select" aria-pressed={isSelected}
                 aria-describedby="hand-drag-hint"
                 data-dragging={drag.preview?.instance.instanceId === cardInstance.instanceId}
-                onPointerDown={(event) => drag.start(event, cardInstance)}
+                onPointerDown={(event) => {
+                  if (event.button === 0 && event.isPrimary !== false) {
+                    // Keep pointer focus accessible without scrolling any ancestor.
+                    event.preventDefault();
+                    pointerFocus.current = true;
+                    event.currentTarget.focus({ preventScroll: true });
+                    pointerFocus.current = false;
+                  }
+                  drag.start(event, cardInstance);
+                }}
                 onDragStart={(event) => event.preventDefault()}
                 onContextMenu={(event) => event.preventDefault()}
                 aria-label={`${t.selectCard}: ${card.name[language]} · ${t.instance} ${cardInstance.instanceId}`}
-                onFocus={(event) => event.currentTarget.scrollIntoView?.({ block: "nearest", inline: "nearest" })}
+                onFocus={(event) => {
+                  if (pointerFocus.current || !event.currentTarget.matches(":focus-visible") || !rail.current) return;
+                  const bounds = rail.current.getBoundingClientRect();
+                  const cardBounds = event.currentTarget.getBoundingClientRect();
+                  const offset = cardBounds.left < bounds.left ? cardBounds.left - bounds.left
+                    : Math.max(0, cardBounds.right - bounds.right);
+                  rail.current.scrollLeft += offset;
+                }}
                 onClick={(event) => {
                   if (event.detail !== 0 && drag.suppressClick.current) { event.preventDefault(); return; }
                   setSelectedId(cardInstance.instanceId);

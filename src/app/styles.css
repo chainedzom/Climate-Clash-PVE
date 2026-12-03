@@ -79,6 +79,7 @@
 .level-availability[data-available="true"] { background: #174e40; border-color: #174e40; color: #fff; }
 .level-content { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 28px; align-items: start; margin-bottom: 24px; }
 .level-description { margin: 0; overflow-wrap: anywhere; }
+.level-survey { margin-top: 14px; }
 .level-illustration { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #fff; border: 1px solid #9bb7a4; border-radius: 12px; }
 @media (max-width: 750px) { .level-content { grid-template-columns: 1fr; gap: 20px; } }
 .hand-detail { height: 210px; overflow-y: auto; padding: 16px; background: white; border: 1px solid #bdcfc2; border-radius: 12px; overflow-wrap: anywhere; }
@@ -102,6 +103,11 @@
 @media (max-width: 400px) { .hand-row { gap: 4px; } .hand-scroll { flex-basis: 28px; width: 28px; } }
 
 /* Battle controls and current intent illustration. */
+.result { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.result-summary { min-width: 0; }
+.result-summary p { margin-bottom: 0; }
+.result > button { flex-shrink: 0; }
+@media (max-width: 650px) { .result { flex-direction: column; align-items: stretch; gap: 16px; } }
 .hand-actions { flex-wrap: wrap; }
 .hand-actions .end-turn { background: #8cce77; color: #173c31; border: 2px solid #39752b; }
 .hand-actions .end-turn:hover:not(:disabled) { background: #a1dd8e; }

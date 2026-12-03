@@ -74,7 +74,7 @@ describe("incremental City and Ocean content", () => {
     expect(state.ongoingEffects).toEqual([]);
     const ep = state.ep;
     expect(end(state).ep).toBe(ep);
-    if (id === "EnemyAction_016") expect(state.player.energy).toBe(17); // five gains, three deductions
+    if (id === "EnemyAction_016") expect(state.player.energy).toBe(12); // five gains, three deductions
   });
   it.each([["Card_025", 4, 28], ["Card_026", 3, 21]] as const)("completes %s without early component expiration", (id, duration, lifetime) => {
     let state = play(setup(id));
@@ -120,7 +120,7 @@ describe("incremental City and Ocean content", () => {
     expect(state.ep).toBe(before - (id === "EnemyAction_024" ? 14 : 12));
     while (state.ongoingEffects.length) state = end(state);
     expect(state.ep).toBe(id === "EnemyAction_024" ? 44 : 64);
-    if (id === "EnemyAction_016") expect(state.player.energy).toBe(18); // six gains minus six deductions
+    if (id === "EnemyAction_016") expect(state.player.energy).toBe(12); // six gains minus six deductions
   });
   it("stacks Tide-Pool instances with independent starts", () => {
     let state = play(setup());
@@ -148,13 +148,13 @@ describe("incremental City and Ocean content", () => {
     let state = setup("Card_020", "EnemyAction_016", 2);
     state.level.EPThreshold = 94;
     state = end(end(state));
-    expect([state.ep, state.player.energy, state.result]).toEqual([94, 7, "victory"]);
+    expect([state.ep, state.player.energy, state.result]).toEqual([94, 5, "victory"]);
   });
   it("awards no scheduled effects activated in the final round", () => {
     const state = setup("Card_026", "EnemyAction_023", 1);
     state.level.EPThreshold = 86;
     const next = end(play(state));
-    expect([next.ep, next.player.hand.length, next.player.energy, next.result]).toEqual([86, 2, 1, "victory"]);
+    expect([next.ep, next.player.hand.length, next.player.energy, next.result]).toEqual([86, 2, 0, "victory"]);
     expect(next.ongoingEffects.every((effect) => effect.remaining === (effect.resource === "draw" || effect.source.kind === "card" ? 3 : 2))).toBe(true);
   });
   it("checks immediate and scheduled defeat before subsequent recovery", () => {

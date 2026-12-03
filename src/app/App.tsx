@@ -16,6 +16,8 @@ import { CardClassificationLabel } from "./CardClassificationLabel";
 import { ArtworkImage } from "./ArtworkImage";
 import { placeholderArtwork, getArtworkPath } from "./assets/artwork";
 
+const postSurveyUrl = "https://docs.google.com/forms/d/e/1FAIpQLSdZPQ80nPx5BlvbLNHrgYXArbIe1MxZZCGydhRH_UvxUl7S_Q/viewform";
+
 export default function App() {
   const [state, setState] = useState<GameState | null>(null),
     [error, setError] = useState("");
@@ -27,6 +29,8 @@ export default function App() {
   const restartDialog = useRef<HTMLDialogElement>(null);
   const leaveDialog = useRef<HTMLDialogElement>(null);
   const selectedLevel = findLevel(selectedLevelId);
+  const nextLevel = levels.slice(levels.findIndex((level) => level.id === selectedLevelId) + 1)
+    .find((level) => !level.hidden);
   const t = messages[language];
   useEffect(() => {
     document.documentElement.lang = language;
@@ -125,6 +129,8 @@ export default function App() {
                   </button>
                 ))}
               </div>
+              <p>{t.postSurveyPrompt}</p>
+              <p><a href={postSurveyUrl} target="_blank" rel="noopener noreferrer">{t.postSurveyLink}</a></p>
               <button className="secondary" onClick={() => setPage("menu")}>{t.backMenu}</button>
             </>
           ) : (
@@ -135,7 +141,12 @@ export default function App() {
                 {selectedLevel?.implemented ? t.available : t.comingSoon}
               </p>
               <div className="level-content">
-                <p className="level-description">{selectedLevel?.description[language]}</p>
+                <div>
+                  <p className="level-description">{selectedLevel?.description[language]}</p>
+                  {selectedLevel?.showPostSurvey && (
+                    <p className="level-survey"><a href={postSurveyUrl} target="_blank" rel="noopener noreferrer">{t.postSurveyLink}</a></p>
+                  )}
+                </div>
                 {selectedLevel && (
                   <ArtworkImage
                     className="level-illustration"
@@ -219,11 +230,22 @@ export default function App() {
           </section>
           {state.result !== "playing" && (
             <section className="result" role="status">
-              <h2>{state.result === "victory" ? t.victory : t.defeat}</h2>
-              <p>
-                {t.finalEP}: {state.ep} · {t.threshold} ≥{" "}
-                {state.level.EPThreshold}
-              </p>
+              <div className="result-summary">
+                <h2>{state.result === "victory" ? t.victory : t.defeat}</h2>
+                <p>
+                  {t.finalEP}: {state.ep} · {t.threshold} ≥{" "}
+                  {state.level.EPThreshold}
+                </p>
+              </div>
+              {state.result === "victory" && nextLevel && (
+                <button onClick={() => {
+                  setState(null);
+                  setError("");
+                  setSelectedLevelId(nextLevel.id);
+                  setPage("description");
+                  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+                }}>{t.nextLevel}</button>
+              )}
             </section>
           )}
           <Hand key={`${battleVersion}:${state.round}:${state.result}`}
