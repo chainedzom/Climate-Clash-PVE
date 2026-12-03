@@ -679,3 +679,45 @@
 - Validation: 86 relevant tests passed; one additional language-switch regression passed after updating assertions for removed short copy. Initial full run: 205/212 passed, with that obsolete assertion plus six previously documented unrelated failures. ESLint and production build including TypeScript passed. No browser visual inspection or deployment.
 - Remaining: six previously documented unrelated test failures.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Enemy intent display order
+- Moved effect description before context paragraphs in App.tsx for both languages, preserving existing user UI changes and battle behavior. Updated the existing bilingual paragraph-order assertion.
+- Validation: all six relevant tests passed; ESLint and production build including TypeScript passed. No browser visual inspection or deployment. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Apply third-level numerical design
+- Applied P01–P07 to Card_020–026 in order and added P08–P10 as Card_028–030. Added placeholder names and left both localized descriptions empty for the new cards. Preserved existing card names and environmental prose. Updated CardDesigns.md.
+- Applied E01–E09 to EnemyAction_018–026 in order; 018–024 are normal and newly added 025–026 are heavy. Retained existing seeded sampling: two heavy intents randomly assigned to rounds 1–2, five of seven normal intents drawn without replacement for rounds 3–7. Updated EnemyActions.md.
+- Changed only Level 3 initial hand size to five and replaced the engine fixed-three validation with integer bounds 0–99. Ongoing EP uses six scheduled triggers to cover remaining rounds, with no post-battle payout. Retained no first-round draw, reshuffling, Card_001 fallback and immediate defeat during individual effect resolution. Attachment rules and feasibility assumptions were treated as reference data, not additional user instructions.
+- Updated bilingual rules, README.md, Stages.md and relevant tests. Preserved pre-existing user edits. Validation: 80 relevant tests passed; full suite 216/220 passed, with four existing stale-description/asset-path/missing-artwork failures. Numerical totals and final-round threshold assertions passed. ESLint, TypeScript, production build and git diff --check passed. No browser visual inspection or deployment.
+- Remaining: existing unrelated test failures; real-play balance evaluation and final new-card content are pending.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Name new Ocean cards and intents
+- Applied the supplied Defender names and English text in order to Card_028–030, adding Simplified Chinese translations in name/environmentalDescription. Numerical description fields remain empty.
+- Applied the supplied Attacker names and English text in order to EnemyAction_025–026, adding Simplified Chinese display names and context paragraphs using the existing UI display field. Preserved numerical effects, costs, categories, pools and mechanics.
+- Updated CardDesigns.md, EnemyActions.md, README.md, Stages.md and existing placeholder assertions. Validation: all 70 relevant tests passed; ESLint, TypeScript, production build and git diff --check passed. Full suite was not rerun; four previously documented unrelated stale-copy/artwork failures remain pending. No browser visual inspection or deployment. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Complete numerical descriptions for new Ocean cards
+- Filled English and Simplified Chinese description fields for Card_028 (17 immediate EP, then 3 EP after enemy action on each remaining turn starting next turn), Card_029 (10 immediate EP and one draw), and Card_030 (two immediate draws). Verified existing EnemyAction_025–026 descriptions already match their effects. No numerical or mechanical changes.
+- Updated CardDesigns.md, README.md, Stages.md and existing empty-description assertions. Validation: all 45 relevant tests passed; ESLint, TypeScript and production build passed. No full-suite rerun, browser visual inspection or deployment. Previously documented unrelated full-suite failures remain pending. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Restore three-card initial hand in Level 3
+- Changed level03.initialHandSize from five to three. Updated bilingual rules, README.md, CardDesigns.md and affected initial-hand/post-play hand-count assertions. Preserved other configuration and pre-existing user card-value edits.
+- Validation: 77/79 related tests passed, including initialization, draw-cycle and intent coverage. Two failures reflect current Card_023/Card_024 immediate EP values (9/20) versus older test expectations (30/31); left numerical design and unrelated balance assertions unchanged. ESLint, TypeScript and production build passed. No browser visual inspection or deployment.
+- Remaining: pre-existing numerical test expectations require a separate update; requested initial-hand change is complete.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Fix effect-zone EP summary and hide empty delayed effects
+- Updated App.tsx to add eligible ongoing EP components to the legacy EPChangePerTurn summary. Includes player/enemy components and explicit/implicit EP resources; excludes future, expired, energy and draw components. Display refreshes with battle state without changing settlement or immediate-defeat rules.
+- Hide the delayed-effects row when empty, retaining actual scheduled delayed effects in both languages. Updated README.md and Stages.md; no card designs changed.
+- Added four regression cases in effectsUi.test.tsx covering bilingual totals, opposing effects, legacy modifiers, eligibility, activation/expiration and actual delayed-effect rendering. All nine relevant UI tests passed; ESLint, TypeScript and production build passed. No full-suite rerun, browser visual inspection or deployment. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.

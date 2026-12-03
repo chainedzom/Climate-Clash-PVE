@@ -63,6 +63,10 @@ export default function App() {
     } else setError(result.error);
   };
   const intent = state ? intentManager(state) : null;
+  const ongoingEP = state ? state.modifiers.EPChangePerTurn + state.ongoingEffects
+    .filter((effect) => effect.remaining > 0 && effect.startRound <= state.round &&
+      (!effect.resource || effect.resource === "ep"))
+    .reduce((total, effect) => total + effect.amount, 0) : 0;
   return (
     <main>
       <header>
@@ -207,17 +211,17 @@ export default function App() {
                   : t.ended}
               </h2>
               {state.result === "playing" && intent?.current()?.Hard_Hit && <span className="badge hard-hit-badge">{t.hardHit}</span>}
-              {state.result === "playing" && intent?.current()?.context?.[language].map((paragraph, index) => (
-                <p className="intent-context" key={index}>{paragraph}</p>
-              ))}
               <p>
                 {state.result === "playing"
                   ? intent?.current()?.description[language]
                   : t.locked}
               </p>
+              {state.result === "playing" && intent?.current()?.context?.[language].map((paragraph, index) => (
+                <p className="intent-context" key={index}>{paragraph}</p>
+              ))}
               <small>
                 {t.nextIntent}: {intent?.next()?.displayName?.[language] ?? intent?.next()?.name ?? t.none}
-                {intent?.next()?.Hard_Hit ? ` (${t.hardHit})` : ""} ·{" "}
+                {intent?.next()?.Hard_Hit ? ` (${t.hardHit})` : ""} {" "}
                 {t.references}
               </small>
             </div>
@@ -263,7 +267,7 @@ export default function App() {
             <p>
               {t.energyPerTurn} +{state.modifiers.energyGainedPerTurn} ·{" "}
               {t.drawPerTurn} {state.modifiers.cardsDrawnPerTurn} ·{" "}
-              {t.ongoingEP} {signed(state.modifiers.EPChangePerTurn)}
+              {t.ongoingEP} {signed(ongoingEP)}
             </p>
             <p>
               {t.active}:{" "}
@@ -300,7 +304,7 @@ export default function App() {
                 </li>
               ))}
             </ul>
-            <p>
+            {state.delayed.length > 0 && <p>
               {t.delayed}:{" "}
               {state.delayed
                 .map((item) =>
@@ -308,8 +312,8 @@ export default function App() {
                     ? `Start of round ${item.dueRound}: EP ${signed(item.effect.amount)}`
                     : `第 ${item.dueRound} 轮开始 EP ${signed(item.effect.amount)}`,
                 )
-                .join("; ") || t.none}
-            </p>
+                .join("; ")}
+            </p>}
           </section>
           <details>
             <summary>{t.log}</summary>

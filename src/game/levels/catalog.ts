@@ -54,7 +54,7 @@ export const levels: readonly LevelEntry[] = [
   },
   {
     id: 3,
-    illustration: "levels/Level_03.png",
+    illustration: "levels/Level_03.jpg",
     title: { en: "Ocean", "zh-CN": "海洋" },
     description: {
       en: `Sea breezes sweep across the La Jolla coast as small creatures shelter in its tide pools. But clear water can hide growing threats. 
