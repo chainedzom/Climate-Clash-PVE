@@ -62,11 +62,7 @@ export function Hand({ state, language, onPlay, endTurnControl }: {
           <strong>{selected.name[language]}</strong>
           <p>{selected.description[language]}</p>
             {selected.environmentalDescription && <p>{selected.environmentalDescription[language]}</p>}
-          <div>{selected.references.length ? selected.references.map((reference) => (
-            <a key={reference.url} href={reference.url} target="_blank" rel="noopener noreferrer">
-              {t.researchReference} · {reference.title}
-            </a>
-          )) : <small>{t.references}</small>}</div>
+          <div><small>{selected.references[language]}</small></div>
           {reason && <p className="hand-unavailable">{errorText(reason)}</p>}
         </> : <p>{t.selectCardHint}</p>}
       </div>

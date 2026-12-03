@@ -31,10 +31,7 @@ export function PileDialog({ pile, instances, language, onClose }: {
           <p>{selected.description[language]}</p>
           {selected.environmentalDescription && <p>{selected.environmentalDescription[language]}</p>}
           <small>{t.instance}: {instance.instanceId}</small>
-          <div>{selected.references.length ? selected.references.map((reference) =>
-            <a key={reference.url} href={reference.url} target="_blank" rel="noopener noreferrer">
-              {t.researchReference} · {reference.title}
-            </a>) : <small>{t.references}</small>}</div>
+          <div><small>{selected.references[language]}</small></div>
         </> : <p>{t.inspectPileHint}</p>}
       </div>
       <div className="hand-row">
