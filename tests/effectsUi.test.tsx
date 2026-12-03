@@ -1,0 +1,56 @@
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import App from "../src/app/App";
+import * as levelInitializer from "../src/game/core/initializeLevel";
+import { initializeBattle } from "../src/game/core/battle";
+import { level01 } from "../src/game/levels/level01";
+import type { GameState, OngoingEffect } from "../src/game/types";
+
+beforeEach(() => { localStorage.clear(); });
+afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+function fixture() {
+  return initializeBattle({ ...level01, hardHitRounds: undefined, maxRounds: 4,
+    enemyActionSequence: [], sequenceEnd: "stop",
+  }, () => 0.999);
+}
+function show(state: GameState) {
+  vi.spyOn(levelInitializer, "initializeLevel").mockReturnValue({ success: true, state });
+  render(<App />);
+  fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+  fireEvent.click(screen.getByRole("button", { name: "Level Selection" }));
+  fireEvent.click(screen.getByRole("button", { name: /^Level 1 Campus/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
+}
+function effect(amount: number, overrides: Partial<OngoingEffect> = {}): OngoingEffect {
+  return { source: { kind: "card", id: "Card_020" }, amount, remaining: 2, startRound: 1, ...overrides };
+}
+it.each(["en", "zh-CN"])("sums active EP effects with legacy modifiers and hides empty delayed effects in %s", language => {
+  const state = fixture(); state.modifiers.EPChangePerTurn = 5;
+  state.ongoingEffects = [effect(8), effect(-6, { source: { kind: "enemy", id: "EnemyAction_018" } }),
+    effect(3, { resource: "ep" }), effect(100, { startRound: 2 }),
+    effect(20, { resource: "energy" }), effect(1, { resource: "draw" }), effect(100, { remaining: 0 })];
+  show(state);
+  if (language === "zh-CN") fireEvent.change(screen.getByRole("combobox"), { target: { value: language } });
+  expect(screen.getByText(language === "en" ? /EP after enemy action \+10/ : /敌人行动后 EP \+10/)).toBeInTheDocument();
+  expect(screen.queryByText(language === "en" ? /^Delayed effects:/ : /^延迟效果:/)).not.toBeInTheDocument();
+});
+it("updates the summary as effects start and expire without changing battle settlement", () => {
+  const state = fixture();
+  state.ongoingEffects = [effect(8, { startRound: 2, remaining: 1 }),
+    effect(-3, { remaining: 1, source: { kind: "enemy", id: "EnemyAction_018" } })];
+  show(state);
+  expect(screen.getByText(/EP after enemy action -3/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
+  expect(screen.getByText(/EP after enemy action \+8/)).toBeInTheDocument();
+  expect(screen.getByText("97")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
+  expect(screen.getByText(/EP after enemy action \+0/)).toBeInTheDocument();
+  expect(screen.getByText("105")).toBeInTheDocument();
+});
+it("continues to display actual delayed effects in both languages", () => {
+  const state = fixture(); state.delayed = [{ dueRound: 2, effect: { type: "ep", amount: 20 } }];
+  show(state);
+  expect(screen.getByText("Delayed effects: Start of round 2: EP +20")).toBeInTheDocument();
+  fireEvent.change(screen.getByRole("combobox"), { target: { value: "zh-CN" } });
+  expect(screen.getByText("延迟效果: 第 2 轮开始 EP +20")).toBeInTheDocument();
+});

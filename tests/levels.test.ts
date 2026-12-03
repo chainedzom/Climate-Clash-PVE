@@ -28,7 +28,7 @@ it.each([2, 3] as const)("starts and resolves level %s with its own content pool
   expect([...state.player.hand, ...state.player.drawPile].map((card) => card.definitionId).sort())
     .toEqual([...pool.cardIds].sort());
   expect([state.level.maxRounds, state.level.EPThreshold, state.ep, state.player.hand.length, state.player.energy])
-    .toEqual([id === 3 ? 7 : 5, 100, 100, id === 3 ? 5 : 3, 3]);
+    .toEqual([id === 3 ? 7 : 5, 100, 100, 3, 3]);
   while (state.result === "playing") {
     const next = endTurn(state, () => 0.999);
     if (!next.success) throw new Error(next.error);

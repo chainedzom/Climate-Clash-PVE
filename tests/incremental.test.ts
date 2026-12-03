@@ -32,7 +32,7 @@ describe("Ocean numerical design", () => {
     expect(oceanCardIds.some(id => level01.startingDeck.includes(id) || level02.startingDeck.includes(id))).toBe(false);
     for (const level of [level01, level02, level03]) {
       const s = initializeBattle(level, rng);
-      expect(s.player.hand).toHaveLength(level === level03 ? 5 : 3);
+      expect(s.player.hand).toHaveLength(3);
       expect(s.player.energy).toBe(3);
       expect(s.ep).toBe(100);
     }
@@ -42,7 +42,20 @@ describe("Ocean numerical design", () => {
         { en: "Beach Cleanup", "zh-CN": "海滩清理" },
         { en: "Wash Cars Responsibly", "zh-CN": "负责任地洗车" },
       ][index]);
-      expect(card.description).toEqual({ en: "", "zh-CN": "" });
+      expect(card.description).toEqual([
+  {
+    "en": "Immediately gain 17 EP. Gain 3 EP after the enemy acts on each remaining turn, starting next turn.",
+    "zh-CN": "立即获得 17 EP。从下一回合起至战斗结束，每回合在敌人行动后获得 3 EP。"
+  },
+  {
+    "en": "Immediately gain 10 EP and draw 1 card.",
+    "zh-CN": "立即获得 10 EP，并抽 1 张牌。"
+  },
+  {
+    "en": "Immediately draw 2 cards.",
+    "zh-CN": "立即抽 2 张牌。"
+  }
+][index]);
       expect(card.environmentalDescription.en).not.toBe("");
       expect(card.environmentalDescription["zh-CN"]).not.toBe("");
     }
@@ -52,7 +65,7 @@ describe("Ocean numerical design", () => {
     const next = play(s);
     expect(next.ep).toBe(100 + ep);
     expect(next.player.energy).toBe(0);
-    expect(next.player.hand).toHaveLength(4 + draw);
+    expect(next.player.hand).toHaveLength(2 + draw);
     expect(next.player.activeEffects).toHaveLength(i < 2 ? 1 : 0);
     expect(next.player.discardPile).toHaveLength(i < 2 ? 0 : 1);
     expect(next.ongoingEffects.map(e => [e.amount, e.startRound, e.remaining])).toEqual(ongoing ? [[ongoing, 2, 6]] : []);

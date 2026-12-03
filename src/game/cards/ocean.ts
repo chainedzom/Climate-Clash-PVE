@@ -11,14 +11,14 @@ export const oceanCards: CardDefinition[] = [
       "zh-CN": "雨前清理"
     },
     "description": {
-      "en": "Gain 8 EP after the enemy acts on each remaining turn, starting next turn.",
-      "zh-CN": "从下一回合起至战斗结束，每回合在敌人行动后获得 8 EP。"
+      "en": "Gain 10 EP after the enemy acts on each remaining turn, starting next turn.",
+      "zh-CN": "从下一回合起至战斗结束，每回合在敌人行动后获得 10 EP。"
     },
     "cost": 3,
     "effects": [
       {
         "type": "ongoing",
-        "amount": 8,
+        "amount": 10,
         "duration": 6
       }
     ],
@@ -85,14 +85,14 @@ export const oceanCards: CardDefinition[] = [
       "zh-CN": "观察而不采集"
     },
     "description": {
-      "en": "Immediately gain 30 EP.",
-      "zh-CN": "立即获得 30 EP。"
+      "en": "Immediately gain 9 EP.",
+      "zh-CN": "立即获得 9 EP。"
     },
-    "cost": 3,
+    "cost": 1,
     "effects": [
       {
         "type": "ep",
-        "amount": 30
+        "amount": 9
       }
     ],
     "environmentalDescription": {
@@ -102,21 +102,22 @@ export const oceanCards: CardDefinition[] = [
   },
   {
     "id": "Card_024",
-    "cardType": "action",
-    "resourceCategory": "energy",
+    "cardType": "event",
+    "resourceCategory": null,
     "name": {
       "en": "Sun Short",
       "zh-CN": "穿衣防晒"
     },
     "description": {
-      "en": "Immediately gain 31 EP.",
-      "zh-CN": "立即获得 31 EP。"
+      "en": "Immediately gain 8 EP.",
+      "zh-CN": "从下一回合起至战斗结束，每回合在敌人行动后获得 8 EP。"
     },
-    "cost": 3,
+    "cost": 2,
     "effects": [
       {
-        "type": "ep",
-        "amount": 31
+        "type": "ongoing",
+        "amount": 8,
+        "duration": 6
       }
     ],
     "environmentalDescription": {
@@ -197,8 +198,8 @@ export const oceanCards: CardDefinition[] = [
       }
     ],
     "description": {
-      "en": "",
-      "zh-CN": ""
+      "en": "Immediately gain 17 EP. Gain 3 EP after the enemy acts on each remaining turn, starting next turn.",
+      "zh-CN": "立即获得 17 EP。从下一回合起至战斗结束，每回合在敌人行动后获得 3 EP。"
     }
   },
   {
@@ -225,8 +226,8 @@ export const oceanCards: CardDefinition[] = [
       }
     ],
     "description": {
-      "en": "",
-      "zh-CN": ""
+      "en": "Immediately gain 10 EP and draw 1 card.",
+      "zh-CN": "立即获得 10 EP，并抽 1 张牌。"
     }
   },
   {
@@ -249,8 +250,8 @@ export const oceanCards: CardDefinition[] = [
       }
     ],
     "description": {
-      "en": "",
-      "zh-CN": ""
+      "en": "Immediately draw 2 cards.",
+      "zh-CN": "立即抽 2 张牌。"
     }
   }
 ];

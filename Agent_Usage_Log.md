@@ -701,3 +701,23 @@
 - Applied the supplied Attacker names and English text in order to EnemyAction_025–026, adding Simplified Chinese display names and context paragraphs using the existing UI display field. Preserved numerical effects, costs, categories, pools and mechanics.
 - Updated CardDesigns.md, EnemyActions.md, README.md, Stages.md and existing placeholder assertions. Validation: all 70 relevant tests passed; ESLint, TypeScript, production build and git diff --check passed. Full suite was not rerun; four previously documented unrelated stale-copy/artwork failures remain pending. No browser visual inspection or deployment. No unfinished work within this request.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Complete numerical descriptions for new Ocean cards
+- Filled English and Simplified Chinese description fields for Card_028 (17 immediate EP, then 3 EP after enemy action on each remaining turn starting next turn), Card_029 (10 immediate EP and one draw), and Card_030 (two immediate draws). Verified existing EnemyAction_025–026 descriptions already match their effects. No numerical or mechanical changes.
+- Updated CardDesigns.md, README.md, Stages.md and existing empty-description assertions. Validation: all 45 relevant tests passed; ESLint, TypeScript and production build passed. No full-suite rerun, browser visual inspection or deployment. Previously documented unrelated full-suite failures remain pending. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Restore three-card initial hand in Level 3
+- Changed level03.initialHandSize from five to three. Updated bilingual rules, README.md, CardDesigns.md and affected initial-hand/post-play hand-count assertions. Preserved other configuration and pre-existing user card-value edits.
+- Validation: 77/79 related tests passed, including initialization, draw-cycle and intent coverage. Two failures reflect current Card_023/Card_024 immediate EP values (9/20) versus older test expectations (30/31); left numerical design and unrelated balance assertions unchanged. ESLint, TypeScript and production build passed. No browser visual inspection or deployment.
+- Remaining: pre-existing numerical test expectations require a separate update; requested initial-hand change is complete.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Fix effect-zone EP summary and hide empty delayed effects
+- Updated App.tsx to add eligible ongoing EP components to the legacy EPChangePerTurn summary. Includes player/enemy components and explicit/implicit EP resources; excludes future, expired, energy and draw components. Display refreshes with battle state without changing settlement or immediate-defeat rules.
+- Hide the delayed-effects row when empty, retaining actual scheduled delayed effects in both languages. Updated README.md and Stages.md; no card designs changed.
+- Added four regression cases in effectsUi.test.tsx covering bilingual totals, opposing effects, legacy modifiers, eligibility, activation/expiration and actual delayed-effect rendering. All nine relevant UI tests passed; ESLint, TypeScript and production build passed. No full-suite rerun, browser visual inspection or deployment. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
