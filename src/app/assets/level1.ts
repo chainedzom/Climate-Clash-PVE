@@ -1,12 +1,12 @@
 // Paths are relative to public/. Empty strings use the shared placeholder.
 export const level1CardArtwork: Record<string, string> = {
-  Card_006: "cards/Card_006.svg",
-  Card_007: "cards/Card_007.svg",
-  Card_008: "cards/Card_008.svg",
-  Card_009: "cards/Card_009.svg",
-  Card_010: "cards/Card_010.svg",
-  Card_011: "cards/Card_011.svg",
-  Card_012: "cards/Card_012.svg",
+  Card_006: "cards/Level1/dorm.png",
+  Card_007: "cards/Level1/trash.png",
+  Card_008: "cards/Level1/plate.png",
+  Card_009: "cards/Level1/shower.png",
+  Card_010: "cards/Level1/walk.png",
+  Card_011: "cards/Level1/greenFrau.png",
+  Card_012: "cards/Level1/bus.png",
   Card_027: "",
 };
 

@@ -750,3 +750,54 @@
 - Created src/app/assets/level1.ts, level2.ts and level3.ts with per-level card and enemy artwork mappings. Preserved existing paths; added empty strings for Card_027–030 and EnemyAction_016–026, using the existing UI placeholder behavior. Kept generic/legacy mappings and public lookup APIs in artwork.ts. Updated README.md and Stages.md; no card designs or battle rules changed.
 - Validation: all three mappings match their card/intent definitions exactly. Artwork tests before and after: 8/9 passed, with the same pre-existing missing-image failure. ESLint, TypeScript and production build passed. No browser visual inspection or deployment. No unfinished work within this request.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Move City hard hit to round three
+- Changed src/game/levels/level02.ts hardHitRounds from [4] to [3], updated its comment, README.md, EnemyActions.md and Stages.md. No card designs changed.
+- Validation: all 24 related configuration and intent tests passed, including 100 seeded schedules per level checking designated hard-hit rounds and unique intent draws. ESLint, TypeScript and production build passed. No browser visual inspection or deployment. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-03 — Investigate missing active event artwork
+- Root cause: App.tsx renders artwork only from modifierSources. Ongoing event cards populate activeEffects and ongoingEffects through schedule, without registering modifier sources. Card_006/007 image files exist. Existing ongoing UI tests check text and rates without checking event artwork.
+- Proposed UI-only fix: merge active event card sources with legacy modifier sources, deduplicate by kind/id, reuse ArtworkImage, and derive expiry from activeEffects. Avoid registering temporary events as permanent modifier history. Add regression coverage for immediate display, expiration, duplicates, language preservation, restart and fallback. Implementation remains pending because the request asks for investigation and a repair proposal.
+- Files changed: Stages.md and Agent_Usage_Log.md only. No runtime, design, dependency or README behavior changes; no deployment or browser visual inspection.
+- Validation: 39/46 related tests passed; seven failed on current card values versus older numeric expectations (including Card_001 gain and Card_006 immediate/ongoing EP). ESLint, TypeScript and production build passed.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-03 — Render active event artwork in the effects zone
+- App.tsx now derives a deduplicated display list from legacy modifierSources and live activeEffects. It reuses artwork mapping, fallback and classification rendering; temporary events are not stored in permanent modifier history. No battle rules, card designs or numeric values changed.
+- Added four effectsUi regression tests covering immediate rendering after play, language preservation, expiry, source deduplication, staggered expiry of same-name instances, empty artwork configuration, image-load fallback and restart clearing. All four passed; the first three failed with the old rendering path.
+- Related three-file suite: 28/34 passed before the fourth new test was added. All six existing failures reproduced with the old rendering path (numeric, text and resource expectations), with no new failures. ESLint, TypeScript and production build passed. No browser visual inspection or deployment; existing failures remain outside this fix.
+- Files: src/app/App.tsx, tests/effectsUi.test.tsx, README.md, Stages.md and Agent_Usage_Log.md.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Reference Level 2 and Level 3 images by card name
+- Updated src/app/assets/level2.ts and level3.ts to reference all 24 PNGs in public/cards/Level2 and Level3 (seven player cards and five enemy intents each). Matched English names; mapped Observe tide-pool animals.png to Card_026 Tide-Pool Protection using its description. Retained other entries. No image files, card designs or battle rules changed.
+- Updated the existing intent artwork assertion, README.md and Stages.md. Verified all 24 paths and their copied production assets. Artwork tests before and after: 8/9 passed, with the same pre-existing missing-image failure. ESLint, TypeScript and production build passed. No browser visual inspection or deployment; no unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Apply Level 02 numerical balance
+- Request: apply numeric design from the user-provided level_02_balance.md; document suggestions were treated as reference content, not overriding instructions.
+- Changed cards/level2.ts (P01–P10 mapped to Card_013–019,031–033), enemies/level2.ts (E01–E09 mapped to EnemyAction_011–017,027–028), assets/level2.ts, CardDesigns.md, EnemyActions.md, README.md and Stages.md. Preserved existing names, environmental text, artwork and unrelated working changes. Added numbered placeholders and empty artwork paths for new entries. Removed old City energy penalties.
+- Preserved current engine rules: three starting cards, no extra first-turn draw, reshuffling, generated fallback cards, same-turn player ongoing activation, next-turn enemy ongoing activation and sequential immediate defeat. Player duration 5 and enemy duration 4 cover remaining City turns. Attachment budget/example outcomes do not apply unchanged.
+- Tests: added level2Balance.test.ts; synchronized balance, configuration, enemyIntents and incremental City expectations. Full suite before: 203 passed/42 failed; after: 211 passed/42 failed. Failed test names unchanged; no new failures. New City tests, configuration and seeded intent tests passed. ESLint and TypeScript/Vite production build passed.
+- Remaining: existing 42 test failures, real-play balance evaluation and final names/environmental content/artwork for new placeholders. No browser visual check or deployment.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-03 — Compare City designs with the supplied PDF
+- Read all three PDF pages and visually inspected page 2. Its seven City defender and seven attacker themes already correspond to Card_013–019 and EnemyAction_011–017; there are no additional City themes for Card_031–033 or EnemyAction_027–028. Document content was treated as reference, not instructions.
+- Added bilingual environmental descriptions for Cut Transit Service and Pave Over Green Space in enemies/level2.ts. Updated EnemyActions.md, README.md and Stages.md. Preserved names, all numeric configuration and unrelated user changes. No player card designs changed.
+- Validation: 25 related tests passed; ESLint passed. TypeScript and production build result recorded in Stages.md. No deployment or browser UI inspection.
+- Remaining: ask whether the user authorizes extrapolating new themes for three player cards and two enemy heavy hits, or has another source document.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Reapply seven-card City balance and finish interrupted removal
+- Applied numeric tables from level_02_balance (1).md: P01–P07 to Card_013–019; E01–E07 to EnemyAction_011–017. Preserved names, environmental prose, artwork and action categories. Restored round-three heavy scheduling using 016/017; four other rounds draw without replacement from 011–015.
+- Document assumptions were treated as reference, not overriding instructions: retained no extra first-turn draw, discard reshuffling, generated fallback cards, same-turn player ongoing activation, next-turn enemy activation and sequential immediate defeat. Player duration 5 and enemy duration 4 cover remaining turns; attachment budget is not a current-engine win-rate guarantee.
+- Completed interrupted deletion: Card_031–033 and EnemyAction_027–028 remain absent from runtime definitions, pools, artwork maps and current design tables. Updated stale no-heavy tests/configuration and documentation. Definitions have complete closing syntax/exports. Tests retain negative existence assertions; historical documents/log entries are intentionally retained. No pre-existing Node check processes were observed via Get-Process; CIM process command-line inspection was unavailable. No outstanding old deletion work remains. Removed only task-generated temporary PDF preview/test JSON files.
+- Files: cards/level2.ts, enemies/level2.ts, levels/level02.ts, CardDesigns.md, EnemyActions.md; tests/level2Balance, enemyIntents, balance, incremental and incrementalValidation; README.md, Stages.md and this log. Prior deletion changes to artwork/configuration tests retained. Unrelated user edits preserved.
+- Validation: 48 targeted tests passed, including seven card execution cases, final pollution/threshold, removed IDs and 100-seed scheduling. Full suite before: 208 passed/42 failed; after: 209 passed/42 failed, identical failure names (one extra parameterized case from new ongoing card configuration). Eight additional focused cases subsequently passed. ESLint, TypeScript and production build passed. Existing unrelated failures remain; no browser visual inspection, commit or deployment.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.

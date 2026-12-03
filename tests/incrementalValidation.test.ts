@@ -20,7 +20,7 @@ it("matches proposal EP totals and documents every new card with a placeholder a
     if (effect.type === "ongoing" && (!effect.resource || effect.resource === "ep")) return sum + effect.amount * effect.duration;
     return sum;
   }, 0), 0)).toBe(261);
-  for (const [ids, expected] of [[stagePools.Level_02.intentIds, 89], [stagePools.Level_03.intentIds, 371]] as const) {
+  for (const [ids, expected] of [[stagePools.Level_02.intentIds, 273], [stagePools.Level_03.intentIds, 371]] as const) {
     expect(ids.reduce((sum, id) => sum + enemyActions[id].epLoss - (enemyActions[id].ongoingEffects ?? []).reduce((total, effect) => total + ((!effect.resource || effect.resource === "ep") ? effect.amount * effect.duration : 0), 0), 0)).toBe(expected);
   }
   const documentation = readFileSync("src/game/cards/CardDesigns.md", "utf8");

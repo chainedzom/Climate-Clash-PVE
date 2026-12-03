@@ -93,11 +93,11 @@ describe("approved stage balance", () => {
   it("matches the approved balance table independently of the effect resolver", () => {
     expect(balanceCards.map((card) => [card.cost, card.effects[0].type === "ongoing" ? card.effects[0].amount * card.effects[0].duration : card.effects[0].type === "ep" ? card.effects[0].amount : 0])).toEqual([
       [3, 48], [1, 16], [2, 18], [2, 20], [3, 27], [3, 30], [2, 10],
-      [1, 7], [2, 12], [1, 8], [0, 4], [1, 8], [3, 28], [3, 24], [1, 0],
+      [3, 50], [1, 15], [3, 30], [3, 32], [3, 18], [3, 20], [1, 7], [1, 0],
     ]);
     expect(balanceIntents.map((intent) => [intent.epLoss, intent.ongoingEffects?.[0]?.amount ?? 0, intent.ongoingEffects?.[0]?.duration ?? 0])).toEqual([
       [0, -6, 4], [0, -7, 4], [12, -3, 4], [15, -3, 4], [25, 0, 0], [55, 0, 0], [60, 0, 0],
-      [8, 0, 0], [10, 0, 0], [0, -6, 2], [7, 0, 0], [8, 0, 0],
+      [0, -8, 4], [15, -4, 4], [22, 0, 0], [26, 0, 0], [30, 0, 0],
     ]);
   });
   it("includes delayed enemy damage in the final threshold check", () => {
@@ -109,11 +109,11 @@ describe("approved stage balance", () => {
     state = ok(endTurn(state, rng));
     expect([state.ep, state.result]).toEqual([75, "victory"]);
   });
-  it("preserves carryover and clamps the City energy penalty", () => {
+  it("preserves carryover without a City energy penalty", () => {
     const state = setup("Card_010");
     state.level.enemyActionSequence = ["EnemyAction_015"];
     state.player.energy = 5;
-    expect(ok(endTurn(state, rng)).player.energy).toBe(7);
+    expect(ok(endTurn(state, rng)).player.energy).toBe(8);
   });
   it("stacks independently and removes each expired event instance", () => {
     let state = setup("Card_006");

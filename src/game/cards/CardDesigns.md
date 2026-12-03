@@ -41,13 +41,15 @@
 
 | ID | English name | 中文卡名 | 类型 | 费用 | 当前可执行效果 |
 | --- | --- | --- | --- | --- | --- |
-| Card_013 | Share the Ride | 拼车出行 | 行动牌 / energy | 1 | 立即EP +7。 |
-| Card_014 | Rescue Surplus Food | 救助剩余食物 | 行动牌 / energy | 2 | 立即EP +12。 |
-| Card_015 | Water Wisely | 合理用水 | 行动牌 / energy | 1 | 立即EP +8。 |
-| Card_016 | Choose Reusables | 选择可重复使用物品 | 行动牌 / energy | 0 | 立即EP +4。 |
-| Card_017 | Save Energy Before the City | 从家庭开始节能 | 行动牌 / energy | 1 | 立即EP +8。 |
-| Card_018 | Connect the City | 连接城市 | 事件牌 | 3 | 本回合起敌人行动后EP +7，持续4次（战斗结束不补发）。 |
-| Card_019 | Streets Soak Up Rain | 让街道吸收雨水 | 事件牌 | 3 | 本回合起敌人行动后EP +8，持续3次（战斗结束不补发）。 |
+| Card_013 | Share the Ride | 拼车出行 | 事件牌 | 3 | 本回合起敌人行动后EP +10，持续5次（战斗结束不补发）。 |
+| Card_014 | Rescue Surplus Food | 救助剩余食物 | 事件牌 | 1 | 本回合起敌人行动后EP +3，持续5次（战斗结束不补发）。 |
+| Card_015 | Water Wisely | 合理用水 | 行动牌 / energy | 3 | 立即EP +30。 |
+| Card_016 | Choose Reusables | 选择可重复使用物品 | 行动牌 / energy | 3 | 立即EP +32。 |
+| Card_017 | Save Energy Before the City | 从家庭开始节能 | 行动牌 / energy | 3 | 立即EP +18。本回合起敌人行动后EP +4，持续5次（战斗结束不补发）。 |
+| Card_018 | Connect the City | 连接城市 | 行动牌 / energy | 3 | 立即EP +20。本回合起敌人行动后EP +3，持续5次（战斗结束不补发）。 |
+| Card_019 | Streets Soak Up Rain | 让街道吸收雨水 | 行动牌 / energy | 1 | 立即EP +7。立即抽1张。 |
+
+第二关仅保留Card_013–019，各一张；Card_031–033已按用户要求删除。
 
 ## Level 3 / 海洋
 

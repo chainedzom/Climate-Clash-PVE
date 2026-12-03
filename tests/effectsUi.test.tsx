@@ -1,10 +1,11 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import App from "../src/app/App";
 import * as levelInitializer from "../src/game/core/initializeLevel";
 import { initializeBattle } from "../src/game/core/battle";
 import { level01 } from "../src/game/levels/level01";
 import type { GameState, OngoingEffect } from "../src/game/types";
+import { getArtworkPath, placeholderArtwork, publicAssetUrl } from "../src/app/assets/artwork";
 
 beforeEach(() => { localStorage.clear(); });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
@@ -24,6 +25,76 @@ function show(state: GameState) {
 function effect(amount: number, overrides: Partial<OngoingEffect> = {}): OngoingEffect {
   return { source: { kind: "card", id: "Card_020" }, amount, remaining: 2, startRound: 1, ...overrides };
 }
+it("shows event artwork immediately, preserves it across language changes, and removes it on expiry", () => {
+  const state = fixture();
+  state.player.hand = [{ instanceId: "event", definitionId: "Card_007" }];
+  show(state);
+  const artwork = screen.getByRole("list", { name: "Global modifier artwork" });
+  expect(artwork).toBeEmptyDOMElement();
+  fireEvent.click(screen.getByRole("button", { name: /Select card: Label Trash/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Use" }));
+  expect(within(artwork).getByAltText("")).toHaveAttribute("src", publicAssetUrl(getArtworkPath("card", "Card_007")));
+  fireEvent.change(screen.getByRole("combobox"), { target: { value: "zh-CN" } });
+  expect(artwork).toHaveTextContent("标注垃圾分类");
+  expect(artwork).toHaveTextContent("事件牌");
+  for (let round = 0; round < 3; round++) {
+    fireEvent.click(screen.getByRole("button", { name: /结束回合/ }));
+    expect(within(artwork).getAllByRole("listitem")).toHaveLength(1);
+  }
+  fireEvent.click(screen.getByRole("button", { name: /结束回合/ }));
+  expect(artwork).toBeEmptyDOMElement();
+});
+it("deduplicates active event sources while retaining legacy modifier artwork", () => {
+  const state = fixture();
+  state.modifierSources = [{ kind: "card", id: "Card_007" }, { kind: "enemy", id: "EnemyAction_001" }];
+  state.player.activeEffects = [
+    { instanceId: "one", definitionId: "Card_007" },
+    { instanceId: "two", definitionId: "Card_007" },
+    { instanceId: "three", definitionId: "Card_006" },
+  ];
+  show(state);
+  const artwork = screen.getByRole("list", { name: "Global modifier artwork" });
+  expect(within(artwork).getAllByRole("listitem")).toHaveLength(3);
+  expect(within(artwork).getAllByAltText("").map(image => image.getAttribute("src"))).toEqual([
+    publicAssetUrl(getArtworkPath("card", "Card_007")),
+    publicAssetUrl(getArtworkPath("enemy", "EnemyAction_001")),
+    publicAssetUrl(getArtworkPath("card", "Card_006")),
+  ]);
+});
+it("falls back for failed event artwork and clears it on restart", () => {
+  Object.defineProperty(HTMLDialogElement.prototype, "showModal", { configurable: true, value: function(this: HTMLDialogElement) { this.setAttribute("open", ""); } });
+  Object.defineProperty(HTMLDialogElement.prototype, "close", { configurable: true, value: function(this: HTMLDialogElement) { this.removeAttribute("open"); } });
+  const state = fixture();
+  state.player.hand = [{ instanceId: "event", definitionId: "Card_007" }];
+  show(state);
+  const artwork = screen.getByRole("list", { name: "Global modifier artwork" });
+  fireEvent.click(screen.getByRole("button", { name: /Select card: Label Trash/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Use" }));
+  const image = within(artwork).getByAltText("");
+  fireEvent.error(image);
+  expect(image).toHaveAttribute("src", publicAssetUrl(placeholderArtwork));
+  fireEvent.click(screen.getByRole("button", { name: "Restart level" }));
+  fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Restart" }));
+  expect(artwork).toBeEmptyDOMElement();
+});
+it("keeps shared artwork until the last event instance expires and supports unconfigured artwork", () => {
+  const state = fixture();
+  state.player.activeEffects = [
+    { instanceId: "first", definitionId: "Card_028" },
+    { instanceId: "last", definitionId: "Card_028" },
+  ];
+  state.ongoingEffects = [
+    effect(1, { source: { kind: "card", id: "Card_028" }, instanceId: "first", remaining: 1 }),
+    effect(1, { source: { kind: "card", id: "Card_028" }, instanceId: "last", remaining: 2 }),
+  ];
+  show(state);
+  const artwork = screen.getByRole("list", { name: "Global modifier artwork" });
+  expect(within(artwork).getByAltText("")).toHaveAttribute("src", publicAssetUrl(placeholderArtwork));
+  fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
+  expect(within(artwork).getAllByRole("listitem")).toHaveLength(1);
+  fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
+  expect(artwork).toBeEmptyDOMElement();
+});
 it.each(["en", "zh-CN"])("sums active EP effects with legacy modifiers and hides empty delayed effects in %s", language => {
   const state = fixture(); state.modifiers.EPChangePerTurn = 5;
   state.ongoingEffects = [effect(8), effect(-6, { source: { kind: "enemy", id: "EnemyAction_018" } }),

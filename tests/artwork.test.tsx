@@ -52,8 +52,10 @@ it("uses the placeholder immediately for an empty path", () => {
   expect(screen.getByAltText("")).toHaveAttribute("src", publicAssetUrl(placeholderArtwork));
 });
 
-it("maps every balance intent to its numbered PNG without requiring the file yet", () => {
+it("maps balance intent artwork to its configured PNG location", () => {
   for (const { id } of balanceIntents) {
-    expect(getArtworkPath("enemy", id)).toBe(`enemy-actions/${id}.png`);
+    const cityIntent = level2Intents.find((intent) => intent.id === id);
+    const path = cityIntent ? `cards/Level2/${cityIntent.name.en}.png` : `enemy-actions/${id}.png`;
+    expect(getArtworkPath("enemy", id)).toBe(path);
   }
 });

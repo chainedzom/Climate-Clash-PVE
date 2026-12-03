@@ -136,10 +136,10 @@ describe("Ocean numerical design", () => {
   it.each([-1, 1.5, 100, NaN, Infinity])("rejects invalid initial hand size %s", initialHandSize => {
     expect(() => initializeBattle({ ...level03, initialHandSize }, rng)).toThrow();
   });
-  it("keeps City energy penalties capped and preserves carryover", () => {
-    let s = setup("Card_022", "EnemyAction_016"); s.player.energy = 0; s.modifiers.energyGainedPerTurn = 0;
+  it("removes City energy penalties and preserves carryover", () => {
+    let s = setup("Card_022", "EnemyAction_016"); s.ep = 999; s.player.energy = 0; s.modifiers.energyGainedPerTurn = 0;
     s = end(s); expect(s.player.energy).toBe(0);
     s.modifiers.energyGainedPerTurn = 4; s.player.energy = 5;
-    s = end(s); expect(s.player.energy).toBe(8);
+    s = end(s); expect(s.player.energy).toBe(9);
   });
 });

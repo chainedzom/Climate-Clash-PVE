@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { ActionResult, GameState } from "../game/types";
+import type { ActionResult, GameState, ModifierSource } from "../game/types";
 import {
   playCard,
   endTurn,
@@ -63,6 +63,16 @@ export default function App() {
     } else setError(result.error);
   };
   const intent = state ? intentManager(state) : null;
+  // Derive temporary event artwork from live instances so expiration removes it.
+  const effectArtworkSources = new Map<string, ModifierSource>();
+  if (state) {
+    for (const source of state.modifierSources) {
+      effectArtworkSources.set(`${source.kind}:${source.id}`, source);
+    }
+    for (const card of state.player.activeEffects) {
+      effectArtworkSources.set(`card:${card.definitionId}`, { kind: "card", id: card.definitionId });
+    }
+  }
   const ongoingEP = state ? state.modifiers.EPChangePerTurn + state.ongoingEffects
     .filter((effect) => effect.remaining > 0 && effect.startRound <= state.round &&
       (!effect.resource || effect.resource === "ep"))
@@ -279,7 +289,7 @@ export default function App() {
                 .join(", ") || t.none}
             </p>
             <ul className="effect-art-list" aria-label={t.effectArt}>
-              {state.modifierSources.map(({ kind, id }) => (
+              {Array.from(effectArtworkSources.values()).map(({ kind, id }) => (
                 <li key={`${kind}:${id}`}>
                   <ArtworkImage
                     className="card-art"
