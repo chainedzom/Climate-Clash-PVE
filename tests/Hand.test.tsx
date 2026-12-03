@@ -84,3 +84,23 @@ it("allows inspecting unaffordable cards without enabling use or changing battle
   expect(onPlay).not.toHaveBeenCalled();
   expect(state).toEqual(before);
 });
+
+it.each([
+  { left: -30, right: 190, expected: 70 },
+  { left: 200, right: 420, expected: 220 },
+  { left: 20, right: 240, expected: 100 },
+])("keeps keyboard focus scrolling inside the hand rail: $left", ({ left, right, expected }) => {
+  const state = initializeBattle(level01, () => 0.999);
+  render(<Hand state={state} language="en" onPlay={() => true} />);
+  const card = screen.getAllByRole("button", { name: /^Select card:/ })[0];
+  const rail = document.getElementById("hand-rail")!;
+  rail.scrollLeft = 100;
+  vi.spyOn(card, "matches").mockReturnValue(true);
+  vi.spyOn(card, "getBoundingClientRect").mockReturnValue({ left, right } as DOMRect);
+  vi.spyOn(rail, "getBoundingClientRect").mockReturnValue({ left: 0, right: 300 } as DOMRect);
+  const scrollIntoView = vi.fn();
+  Object.defineProperty(card, "scrollIntoView", { configurable: true, value: scrollIntoView });
+  fireEvent.focus(card);
+  expect(rail.scrollLeft).toBe(expected);
+  expect(scrollIntoView).not.toHaveBeenCalled();
+});
