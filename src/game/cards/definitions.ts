@@ -17,7 +17,10 @@ export const cards: Record<string, CardDefinition> = {
     cost: 0,
     effects: [{ type: "ep", amount: 3 }],
     removeAfterUse: true,
-    references: [],
+    references: {
+      en: ``,
+      "zh-CN": ``
+    },
   },
   // Classifications for Card_002–005 are temporary until their themes are defined.
   Card_002: {
@@ -34,7 +37,10 @@ export const cards: Record<string, CardDefinition> = {
     },
     cost: 2,
     effects: [{ type: "modifiers", changes: { energyGainedPerTurn: 1 } }],
-    references: [],
+    references: {
+      en: ``,
+      "zh-CN": ``
+    },
   },
   Card_003: {
     id: "Card_003",
@@ -49,7 +55,10 @@ export const cards: Record<string, CardDefinition> = {
     effects: [
       { type: "delayed", rounds: 1, effect: { type: "ep", amount: 20 } },
     ],
-    references: [],
+    references: {
+      en: ``,
+      "zh-CN": ``
+    },
   },
   Card_004: {
     id: "Card_004",
@@ -65,7 +74,10 @@ export const cards: Record<string, CardDefinition> = {
       { type: "energy", amount: 2 },
       { type: "draw", amount: 1 },
     ],
-    references: [],
+    references: {
+      en: ``,
+      "zh-CN": ``
+    },
   },
   Card_005: {
     id: "Card_005",
@@ -83,6 +95,9 @@ export const cards: Record<string, CardDefinition> = {
         changes: { cardsDrawnPerTurn: 1, EPChangePerTurn: 5 },
       },
     ],
-    references: [],
+    references: {
+      en: ``,
+      "zh-CN": ``
+    },
   },
 };

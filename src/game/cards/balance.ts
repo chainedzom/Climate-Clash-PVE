@@ -21,7 +21,10 @@ export const balanceCards: CardDefinition[] = [
         "duration": 3
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_007",
@@ -43,7 +46,10 @@ export const balanceCards: CardDefinition[] = [
         "duration": 3
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_008",
@@ -64,7 +70,10 @@ export const balanceCards: CardDefinition[] = [
         "amount": 12
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_009",
@@ -85,7 +94,10 @@ export const balanceCards: CardDefinition[] = [
         "amount": 13
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_010",
@@ -106,7 +118,10 @@ export const balanceCards: CardDefinition[] = [
         "amount": 4
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_011",
@@ -128,7 +143,10 @@ export const balanceCards: CardDefinition[] = [
         "duration": 4
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_012",
@@ -150,7 +168,10 @@ export const balanceCards: CardDefinition[] = [
         "duration": 3
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_013",
@@ -171,7 +192,10 @@ export const balanceCards: CardDefinition[] = [
         "amount": 7
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_014",
@@ -192,7 +216,10 @@ export const balanceCards: CardDefinition[] = [
         "amount": 12
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_015",
@@ -213,7 +240,10 @@ export const balanceCards: CardDefinition[] = [
         "amount": 8
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_016",
@@ -234,7 +264,10 @@ export const balanceCards: CardDefinition[] = [
         "amount": 4
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_017",
@@ -255,7 +288,10 @@ export const balanceCards: CardDefinition[] = [
         "amount": 8
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_018",
@@ -277,7 +313,10 @@ export const balanceCards: CardDefinition[] = [
         "duration": 4
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_019",
@@ -299,7 +338,10 @@ export const balanceCards: CardDefinition[] = [
         "duration": 3
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   }
 ];
 

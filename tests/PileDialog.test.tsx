@@ -3,6 +3,36 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { Hand } from "../src/app/Hand";
 import { initializeBattle } from "../src/game/core/battle";
 import { level01 } from "../src/game/levels/level01";
+import { cards } from "../src/game/cards/definitions";
+
+it.each(["drawPile", "discardPile"] as const)("shows localized reference text in hand and %s without links", (pile) => {
+  const state = initializeBattle(level01, () => 0.999);
+  const card = cards[state.player.hand[0].definitionId];
+  const original = card.references;
+  card.references = { en: "Additional card description.", "zh-CN": "补充卡牌描述。" };
+  try {
+    state.player[pile] = [state.player.hand[0]];
+    const before = structuredClone(state);
+    const view = render(<Hand state={state} language="en" onPlay={() => true} />);
+    fireEvent.click(screen.getAllByRole("button", { name: /^Select card:/ })[0]);
+    const detail = screen.getByRole("region", { name: "Card details" });
+    expect(within(detail).getByText("Additional card description.").tagName).toBe("SMALL");
+    expect(within(detail).queryByRole("link")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: pile === "drawPile" ? "Draw pile" : "Discard pile" }));
+    const dialog = screen.getByRole("dialog");
+    fireEvent.click(within(dialog).getByRole("button", { name: /^Select card:/ }));
+    expect(within(dialog).getByText("Additional card description.")).toBeInTheDocument();
+    view.rerender(<Hand state={state} language="zh-CN" onPlay={() => true} />);
+    expect(within(detail).getByText("补充卡牌描述。")).toBeInTheDocument();
+    expect(within(dialog).getByText("补充卡牌描述。").tagName).toBe("SMALL");
+    expect(within(dialog).queryByRole("link")).not.toBeInTheDocument();
+    expect(state).toEqual(before);
+    card.references = { en: "", "zh-CN": "" };
+    view.rerender(<Hand state={state} language="en" onPlay={() => true} />);
+    expect(screen.queryByText("Additional card description.")).not.toBeInTheDocument();
+    expect(screen.queryByText("Educational references coming soon")).not.toBeInTheDocument();
+  } finally { card.references = original; }
+});
 
 beforeEach(() => {
   Object.defineProperty(HTMLDialogElement.prototype, "showModal", { configurable: true, value: function(this: HTMLDialogElement) { this.setAttribute("open", ""); } });

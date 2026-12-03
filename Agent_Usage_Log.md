@@ -610,3 +610,27 @@
 - Validation: All 3 bilingual intent UI tests, ESLint, TypeScript and production build passed. No browser visual inspection or deployment.
 - Remaining: None in scope.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-02 — Restart from defeat settlement
+- Request: Add Restart in the defeat settlement at the position corresponding to victory's Next Level, restarting the current level on click.
+- Files: src/app/App.tsx; tests/nextLevel.test.tsx; tests/battleUi.test.tsx; tests/App.test.tsx; README.md; Stages.md; Agent_Usage_Log.md.
+- Changes: Reuse the existing start function directly from a defeat-only bilingual Restart button, sharing the existing settlement layout. This resets the current battle and errors, remounts the hand, scrolls to top and preserves language. The bottom Restart level entry retains its confirmation dialog. No rule, card design, dependency or deployment changes.
+- Validation: 27/29 relevant tests passed, including three new cases for direct restart of each playable level, language preservation, absence of confirmation, restored active play and scroll reset; playing/victory visibility checks also passed. Two existing App assertions failed: obsolete Level 4 placeholder text and Level_01 PNG/JPG path. ESLint and TypeScript/production build passed. No real-browser visual check or full-suite run.
+- Remaining: No unfinished implementation in scope; existing unrelated UI assertions remain.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-02 — Localized card references text
+- Request: Replace card reference-material presentation with bilingual card description text accepting en and zh-CN, preserving typography and position.
+- Files: src/game/types/index.ts; src/game/cards/definitions.ts; src/game/cards/balance.ts; src/game/cards/ocean.ts; src/game/cards/CardDesigns.md; src/app/Hand.tsx; src/app/PileDialog.tsx; tests/PileDialog.test.tsx; tests/balance.test.ts; README.md; Stages.md; Agent_Usage_Log.md.
+- Changes: Retained the actual field name references and changed its card type to LocalizedText. Migrated all 26 empty reference arrays to bilingual empty strings without inventing descriptions. Hand and both pile details render selected-language plain text in the existing div/small location, removing citation links and the citation placeholder. No CSS, game rules, card costs/effects or enemy reference changes.
+- Validation: 42/44 relevant tests passed, including both new cases covering hand/draw/discard rendering, localization with preserved state, small markup, no links and empty text. Two failures concern current EnemyAction_010 settlement and enemy balance-table expectations, unrelated to this card-field change. ESLint and TypeScript/production build passed. No full-suite or real-browser visual check.
+- Remaining: Actual supplemental description content awaits user input; schema and rendering are complete. No deployment.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-02 — Multiline references source formatting
+- Request: Format references like name with separate indented language properties and backtick-delimited text values for multiline authoring.
+- Files: src/game/cards/definitions.ts; src/game/cards/balance.ts; src/game/cards/ocean.ts; src/game/cards/CardDesigns.md; README.md; Stages.md; Agent_Usage_Log.md.
+- Changes: Expanded all 26 card references objects and replaced empty double-quoted values with empty template literals. Preserved each file's property-quoting convention. Values, runtime rendering and styling remain unchanged.
+- Validation: All 10 Hand/PileDialog tests passed; ESLint and TypeScript/production build passed. No new tests needed for formatting-only changes; no browser check or deployment.
+- Remaining: None in scope.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.

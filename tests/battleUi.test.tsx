@@ -90,7 +90,7 @@ it("updates current intent artwork and translated alt text, falls back on error 
     for (let i = 0; i < 5; i++) fireEvent.click(screen.getByRole("button", { name: /结束回合/ }));
     expect(screen.getByRole("img", { name: "敌人意图插图占位 — 战斗已结束" })).toHaveAttribute("src", publicAssetUrl(placeholderArtwork));
     expect(screen.getByRole("button", { name: /结束回合/ })).toBeDisabled();
-    expect(screen.queryByRole("button", { name: "重新开始" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "重新开始" })).toBeInTheDocument();
   } finally {
     if (original4 === undefined) delete enemyArtwork.EnemyAction_007; else enemyArtwork.EnemyAction_007 = original4;
     if (original5 === undefined) delete enemyArtwork.EnemyAction_005; else enemyArtwork.EnemyAction_005 = original5;

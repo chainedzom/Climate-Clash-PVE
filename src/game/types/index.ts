@@ -58,7 +58,7 @@ export type CardDefinition = CardClassification & {
   cost: number;
   effects: CardEffect[];
   removeAfterUse?: boolean;
-  references: EducationalReference[];
+  references: LocalizedText;
 };
 export interface CardInstance {
   instanceId: string;

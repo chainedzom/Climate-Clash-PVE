@@ -25,7 +25,10 @@ export const oceanCards: CardDefinition[] = [
         "amount": 13
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_021",
@@ -50,7 +53,10 @@ export const oceanCards: CardDefinition[] = [
         "amount": 8
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_022",
@@ -75,7 +81,10 @@ export const oceanCards: CardDefinition[] = [
         "amount": 4
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_023",
@@ -100,7 +109,10 @@ export const oceanCards: CardDefinition[] = [
         "amount": 7
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_024",
@@ -125,7 +137,10 @@ export const oceanCards: CardDefinition[] = [
         "amount": 7
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_025",
@@ -151,7 +166,10 @@ export const oceanCards: CardDefinition[] = [
         "duration": 4
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   },
   {
     "id": "Card_026",
@@ -183,7 +201,10 @@ export const oceanCards: CardDefinition[] = [
         "duration": 3
       }
     ],
-    "references": []
+    "references": {
+      "en": ``,
+      "zh-CN": ``
+    }
   }
 ];
 
