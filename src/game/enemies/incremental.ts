@@ -3,6 +3,7 @@ import type { EnemyIntent } from "../types";
 export const incrementalIntents: EnemyIntent[] = [
   {
     "id": "EnemyAction_016",
+    "Hard_Hit": true,
     "name": "EnemyAction_016",
     "displayName": {
       "en": "Cut Transit Service",
@@ -32,6 +33,7 @@ export const incrementalIntents: EnemyIntent[] = [
   },
   {
     "id": "EnemyAction_017",
+    "Hard_Hit": true,
     "name": "EnemyAction_017",
     "displayName": {
       "en": "Pave Over Green Space",
@@ -56,6 +58,7 @@ export const incrementalIntents: EnemyIntent[] = [
   },
   {
     "id": "EnemyAction_018",
+    "Hard_Hit": false,
     "name": "EnemyAction_018",
     "displayName": {
       "en": "Oily Runoff",
@@ -74,6 +77,7 @@ export const incrementalIntents: EnemyIntent[] = [
   },
   {
     "id": "EnemyAction_019",
+    "Hard_Hit": false,
     "name": "EnemyAction_019",
     "displayName": {
       "en": "Plastic Litter",
@@ -98,6 +102,7 @@ export const incrementalIntents: EnemyIntent[] = [
   },
   {
     "id": "EnemyAction_020",
+    "Hard_Hit": false,
     "name": "EnemyAction_020",
     "displayName": {
       "en": "Tide-Pool Trampling",
@@ -116,6 +121,7 @@ export const incrementalIntents: EnemyIntent[] = [
   },
   {
     "id": "EnemyAction_021",
+    "Hard_Hit": false,
     "name": "EnemyAction_021",
     "displayName": {
       "en": "Bucket Collectors",
@@ -134,6 +140,7 @@ export const incrementalIntents: EnemyIntent[] = [
   },
   {
     "id": "EnemyAction_022",
+    "Hard_Hit": false,
     "name": "EnemyAction_022",
     "displayName": {
       "en": "Sunscreen Wash off",
@@ -152,6 +159,7 @@ export const incrementalIntents: EnemyIntent[] = [
   },
   {
     "id": "EnemyAction_023",
+    "Hard_Hit": true,
     "name": "EnemyAction_023",
     "displayName": {
       "en": "Runoff Surge",
@@ -176,6 +184,7 @@ export const incrementalIntents: EnemyIntent[] = [
   },
   {
     "id": "EnemyAction_024",
+    "Hard_Hit": true,
     "name": "EnemyAction_024",
     "displayName": {
       "en": "Plastic Tide",

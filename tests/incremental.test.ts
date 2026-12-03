@@ -15,7 +15,7 @@ function ok(result: ActionResult<GameState>) {
   return result.state;
 }
 function setup(cardId = "Card_026", intentId?: string, maxRounds = 10) {
-  return initializeBattle({ ...level01, id: "Level_03", maxRounds,
+  return initializeBattle({ ...level01, hardHitRounds: undefined, id: "Level_03", maxRounds,
     startingDeck: Array.from({ length: 20 }, () => cardId),
     enemyActionSequence: intentId ? [intentId] : [], sequenceEnd: "stop",
   }, rng);

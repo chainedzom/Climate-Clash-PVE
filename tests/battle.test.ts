@@ -18,7 +18,7 @@ import {
 import { cards } from "../src/game/cards/definitions";
 import type { ActionResult, CardInstance } from "../src/game/types";
 const legacyLevel = {
-  ...level01,
+  ...level01, hardHitRounds: undefined,
   startingDeck: ["Card_001", "Card_002", "Card_003", "Card_004", "Card_005", "Card_001", "Card_003", "Card_004"],
   enemyActionSequence: ["EnemyAction_001", "EnemyAction_002", "EnemyAction_003"],
 };

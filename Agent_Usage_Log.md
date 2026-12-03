@@ -543,3 +543,31 @@
 - Validation: All 18 targeted Hand and drag tests passed; ESLint, TypeScript and production build passed. No browser visual check or deployment.
 - Remaining: None in scope.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-02 — Plan seeded normal and hard-hit enemy intent pools
+- Request: Propose Hard_Hit classification from the supplied attacker_cards.md, seeded per-battle draws, fixed heavy rounds (Level 1: 5; Level 2: 4; Level 3: 1 and 2), and seven rounds for Level 3. Missing intents may receive provisional effects.
+- Files: Stages.md; Agent_Usage_Log.md. No runtime changes.
+- Findings: All six heavy intents exist (009, 010, 016, 017, 023, 024). Cool an Empty Toss differs from existing Cool an Empty House; propose a separate EnemyAction_025 in City normal pool with provisional immediate EP loss of 8. Preserve 015 as normal. Last-round Level 1 heavy ongoing effects will not trigger after battle under existing rules.
+- Proposal: Required Hard_Hit booleans, level-local pools, heavy round arrays, independent per-battle seed and precomputed uniform draws with replacement, read-only manager previews, consistent execution, configuration validation and bilingual heavy labels. Update affected tests and documents during implementation.
+- Validation: All 99 baseline battle, balance, incremental and level tests passed; ESLint, TypeScript and production build passed.
+- Remaining: Implementation and new-mechanic validation. No deployment.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-02 — Implement seeded intent draws without replacement
+- Request: Implement Hard_Hit pools with fixed heavy rounds, no replacement or repeated intents, exactly maxRounds draws, seven Ocean rounds, and no next intent in the final round. Treat Cool an Empty Toss as a typo for existing Cool an Empty House.
+- Files: EnemyIntent types and enemy state; enemy definitions and manager; battle initialization; Level 1–3 configurations; App and bilingual messages; affected rule/UI fixtures; new enemyIntents.test.ts and enemyIntentsUi.test.tsx; README.md; DataPath.md; EnemyActions.md; Stages.md; Agent_Usage_Log.md.
+- Changes: Explicit Hard_Hit on all 24 definitions (009, 010, 016, 017, 023, 024 true). Per-level normal/heavy pools are sampled uniformly without replacement into a maxRounds-sized schedule using an independent seeded Mulberry32 generator. Store seed and schedule in battle state; allow explicit replay seed. Heavy rounds are [5], [4], [1, 2]; Ocean maxRounds is 7. Preview and execution share the schedule, final/ended battles show no next intent, and heavy markers support English and Chinese. Reject invalid rounds, duplicate/unknown IDs and insufficient pools. Preserve legacy sequential configurations only for isolated rule-test compatibility. No new intent, dependency, player-card design, energy or effect changes.
+- Validation: All 25 new tests passed (22 engine and 3 bilingual UI flows), including 100 seeds per level for uniqueness/classification, replay, RNG independence, preview purity, execution consistency, invalid configurations, final-round ongoing effects, seven-round settlement and final-next labels. Full suite: 186/189 passed; remaining three pre-existing failures are two missing-artwork checks and the Level_01 PNG/JPG assertion. ESLint, TypeScript and production build passed.
+- Remaining: Real-browser visual acceptance was not performed. Implementation complete; no deployment or commit.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-02 — Improve hard-hit badge contrast
+- Request: Make the light hard-hit badge text more distinct, based on the supplied screenshot.
+- Files: src/app/App.tsx; src/app/styles.css; README.md; Stages.md; Agent_Usage_Log.md.
+- Changes: Added a dedicated hard-hit-badge class with bold dark red (#8b1e16) text on the existing pale background for both languages. Other badges and game rules are unchanged.
+- Validation: All 3 bilingual intent UI tests, ESLint, TypeScript and production build passed. No browser visual inspection or deployment.
+- Remaining: None in scope.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.

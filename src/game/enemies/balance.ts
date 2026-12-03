@@ -4,6 +4,7 @@ import type { EnemyIntent } from "../types";
 export const balanceIntents: EnemyIntent[] = [
   {
     "id": "EnemyAction_004",
+    "Hard_Hit": false,
     "name": "EnemyAction_004",
     "displayName": {
       "en": "30 Minute Shower",
@@ -22,6 +23,7 @@ export const balanceIntents: EnemyIntent[] = [
   },
   {
     "id": "EnemyAction_005",
+    "Hard_Hit": false,
     "name": "EnemyAction_005",
     "displayName": {
       "en": "Solo Car Commute",
@@ -40,6 +42,7 @@ export const balanceIntents: EnemyIntent[] = [
   },
   {
     "id": "EnemyAction_006",
+    "Hard_Hit": false,
     "name": "EnemyAction_006",
     "displayName": {
       "en": "Fast Fashion Haul",
@@ -58,6 +61,7 @@ export const balanceIntents: EnemyIntent[] = [
   },
   {
     "id": "EnemyAction_007",
+    "Hard_Hit": false,
     "name": "EnemyAction_007",
     "displayName": {
       "en": "Contaminate Trash",
@@ -76,6 +80,7 @@ export const balanceIntents: EnemyIntent[] = [
   },
   {
     "id": "EnemyAction_008",
+    "Hard_Hit": false,
     "name": "EnemyAction_008",
     "displayName": {
       "en": "Leave Electronics Plugged/Running",
@@ -100,6 +105,7 @@ export const balanceIntents: EnemyIntent[] = [
   },
   {
     "id": "EnemyAction_009",
+    "Hard_Hit": true,
     "name": "EnemyAction_009",
     "displayName": {
       "en": "Ruin Dining Halls",
@@ -110,10 +116,10 @@ export const balanceIntents: EnemyIntent[] = [
       "zh-CN": ["食堂设施遭到破坏。"]
     },
     "description": {
-      "en": "Lose 8 EP after the enemy acts on each of the next 3 turns.",
-      "zh-CN": "从下一回合起，连续 3 回合在敌人行动后损失 8 EP。"
+      "en": "Lose 20 EP immediately. Lose 8 EP after the enemy acts on each of the next 3 turns.",
+      "zh-CN": "立即损失20EP。从下一回合起，连续 3 回合在敌人行动后损失 8 EP。"
     },
-    "epLoss": 0,
+    "epLoss": 20,
     "references": [],
     "ongoingEffects": [
       {
@@ -124,6 +130,7 @@ export const balanceIntents: EnemyIntent[] = [
   },
   {
     "id": "EnemyAction_010",
+    "Hard_Hit": true,
     "name": "EnemyAction_010",
     "displayName": {
       "en": "Construct Parking",
@@ -134,20 +141,21 @@ export const balanceIntents: EnemyIntent[] = [
       "zh-CN": ["更多空间被用于修建停车场。"]
     },
     "description": {
-      "en": "Immediately lose 8 EP. Lose 7 EP after the enemy acts on each of the next 3 turns.",
-      "zh-CN": "立即损失 8 EP。从下一回合起，连续 3 回合在敌人行动后损失 7 EP。"
+      "en": "Immediately lose 40 EP. ",
+      "zh-CN": "立即损失 40 EP。"
     },
     "epLoss": 8,
     "references": [],
     "ongoingEffects": [
       {
-        "amount": -7,
-        "duration": 3
+        "amount": 0,
+        "duration": 0
       }
     ]
   },
   {
     "id": "EnemyAction_011",
+    "Hard_Hit": false,
     "name": "EnemyAction_011",
     "displayName": {
       "en": "Idle Away",
@@ -166,6 +174,7 @@ export const balanceIntents: EnemyIntent[] = [
   },
   {
     "id": "EnemyAction_012",
+    "Hard_Hit": false,
     "name": "EnemyAction_012",
     "displayName": {
       "en": "Food to the Trashcan",
@@ -184,6 +193,7 @@ export const balanceIntents: EnemyIntent[] = [
   },
   {
     "id": "EnemyAction_013",
+    "Hard_Hit": false,
     "name": "EnemyAction_013",
     "displayName": {
       "en": "Sprinkler Spill",
@@ -208,6 +218,7 @@ export const balanceIntents: EnemyIntent[] = [
   },
   {
     "id": "EnemyAction_014",
+    "Hard_Hit": false,
     "name": "EnemyAction_014",
     "displayName": {
       "en": "Use Once Throw",
@@ -226,6 +237,7 @@ export const balanceIntents: EnemyIntent[] = [
   },
   {
     "id": "EnemyAction_015",
+    "Hard_Hit": false,
     "name": "EnemyAction_015",
     "displayName": {
       "en": "Cool an Empty House",

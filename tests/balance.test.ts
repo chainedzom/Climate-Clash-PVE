@@ -15,7 +15,7 @@ function ok(result: ActionResult<GameState>) {
   return result.state;
 }
 function setup(id: string) {
-  return initializeBattle({ ...level01, maxRounds: 10, startingDeck: [id, id, id, id], enemyActionSequence: [], sequenceEnd: "stop" }, rng);
+  return initializeBattle({ ...level01, hardHitRounds: undefined, maxRounds: 10, startingDeck: [id, id, id, id], enemyActionSequence: [], sequenceEnd: "stop" }, rng);
 }
 describe("approved stage balance", () => {
   it("registers isolated Campus and City pools and opens City", () => {

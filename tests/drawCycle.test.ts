@@ -11,7 +11,7 @@ function ok(result: ActionResult<GameState>) {
   return result.state;
 }
 function setup() {
-  return initializeBattle({ ...level01, startingDeck: ["Card_004", "Card_010", "Card_008"],
+  return initializeBattle({ ...level01, hardHitRounds: undefined, startingDeck: ["Card_004", "Card_010", "Card_008"],
     enemyActionSequence: [], sequenceEnd: "stop" }, rng);
 }
 const instance = (definitionId: string, instanceId: string) => ({ definitionId, instanceId });

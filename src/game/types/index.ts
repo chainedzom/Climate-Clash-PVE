@@ -65,6 +65,7 @@ export interface CardInstance {
   definitionId: string;
 }
 export interface EnemyIntent {
+  Hard_Hit: boolean;
   context?: { en: string[]; "zh-CN": string[] };
   id: string;
   name: string;
@@ -85,6 +86,8 @@ export interface LevelConfig {
   EPThreshold: number;
   enemyId: string;
   enemyActionSequence: string[];
+  /** When present, enemyActionSequence is a candidate pool, not an ordered sequence. */
+  hardHitRounds?: number[];
   sequenceEnd: "loop" | "stop";
   startingDeck: string[];
   initialHandSize: number;
@@ -100,6 +103,8 @@ export interface PlayerState {
 export interface EnemyState {
   id: string;
   intentIndex: number;
+  intentSeed: number;
+  intentSchedule?: string[];
 }
 export type GameResult = "playing" | "victory" | "defeat";
 export interface GameState {
