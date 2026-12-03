@@ -149,7 +149,7 @@ it("uses the release position even when no move event reports that final positio
   expect(onPlay).toHaveBeenCalledTimes(1);
 });
 
-it("scrolls instead of dragging when movement precedes the hold and cancels the timer", () => {
+it("locks horizontal browsing before the hold without ever scrolling the page", () => {
   const { card, onPlay } = setup();
   const rail = document.getElementById("hand-rail")!;
   rail.scrollLeft = 100;
@@ -158,7 +158,8 @@ it("scrolls instead of dragging when movement precedes the hold and cancels the 
   expect(rail.scrollLeft).toBe(150);
   act(() => vi.advanceTimersByTime(500));
   move(100);
-  expect(window.scrollBy).toHaveBeenCalled();
+  expect(window.scrollBy).not.toHaveBeenCalled();
+  expect(rail.scrollLeft).toBe(100);
   fireEvent.pointerUp(window, pointer);
   fireEvent.click(card, { detail: 1 });
   expect(card).toHaveAttribute("aria-pressed", "false");
@@ -184,4 +185,46 @@ it("keeps quick clicks and keyboard activation, translates the hint and cleans u
   move(100);
   expect(onPlay).not.toHaveBeenCalled();
   expect(document.querySelector(".hand-drag-preview")).toBeNull();
+});
+
+it("keeps vertical movement pending, measures the activation origin and follows the latest pointer", () => {
+  const { card, onPlay } = setup();
+  const bounds = vi.spyOn(card, "getBoundingClientRect");
+  bounds.mockReturnValue({ left: 20, top: 400 } as DOMRect);
+  fireEvent.pointerDown(card, pointer);
+  move(260);
+  expect(window.scrollBy).not.toHaveBeenCalled();
+  expect(document.querySelector(".hand-drag-preview")).toBeNull();
+  bounds.mockReturnValue({ left: 30, top: 390 } as DOMRect);
+  act(() => vi.advanceTimersByTime(cardDragSettings.hold));
+  expect(document.querySelector(".hand-drag-preview")).toHaveStyle({ left: "30px", top: "390px", transform: "translate(0px, -40px)" });
+  move(190);
+  fireEvent.pointerUp(window, { ...pointer, clientY: 190 });
+  expect(onPlay).toHaveBeenCalledTimes(1);
+  expect(window.scrollBy).not.toHaveBeenCalled();
+});
+
+it.each(["pointercancel", "lostpointercapture", "blur", "resize"])("cleans up vertical pending movement on %s", (kind) => {
+  const { card, onPlay } = setup();
+  fireEvent.pointerDown(card, pointer);
+  move(250);
+  fireEvent(window, new PointerEvent(kind, pointer));
+  act(() => vi.advanceTimersByTime(cardDragSettings.hold));
+  expect(document.querySelector(".hand-drag-preview")).toBeNull();
+  expect(window.scrollBy).not.toHaveBeenCalled();
+  expect(onPlay).not.toHaveBeenCalled();
+});
+
+it("focuses pointer-selected cards without requesting ancestor scrolling", () => {
+  const { card } = setup();
+  const focus = vi.spyOn(card, "focus");
+  const rail = document.getElementById("hand-rail")!;
+  rail.scrollLeft = 50;
+  fireEvent.pointerDown(card, pointer);
+  expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+  expect(rail.scrollLeft).toBe(50);
+  expect(window.scrollBy).not.toHaveBeenCalled();
+  fireEvent.pointerUp(window, pointer);
+  fireEvent.click(card, { detail: 1 });
+  expect(card).toHaveAttribute("aria-pressed", "true");
 });

@@ -37,15 +37,14 @@ export function useCardDrag(onPlay: (id: string) => boolean, onSelect: (id: stri
       const current = gesture.current;
       if (!current || event.pointerId !== current.pointerId || current.phase === "done") return;
       const x = event.clientX - current.startX, y = event.clientY - current.startY;
-      if (current.phase === "pending" && Math.hypot(x, y) > cardDragSettings.tolerance) {
+      if (current.phase === "pending" && Math.abs(x) > cardDragSettings.tolerance && Math.abs(x) > Math.abs(y)) {
         clearTimeout(timer.current);
         current.phase = "scrolling";
         suppressClick.current = true;
       }
       if (current.phase === "scrolling") {
         if (event.pointerType === "touch") {
-          if (Math.abs(x) >= Math.abs(y)) current.rail.scrollLeft -= event.clientX - current.lastX;
-          else window.scrollBy(0, current.lastY - event.clientY);
+          current.rail.scrollLeft -= event.clientX - current.lastX;
         }
       } else if (current.phase === "dragging") {
         event.preventDefault();
@@ -116,6 +115,9 @@ export function useCardDrag(onPlay: (id: string) => boolean, onSelect: (id: stri
     timer.current = setTimeout(() => {
       if (gesture.current !== current || current.phase !== "pending") return;
       current.phase = "dragging";
+      const rect = element.getBoundingClientRect();
+      current.preview = { ...current.preview, left: rect.left, top: rect.top,
+        x: current.lastX - current.startX, y: current.lastY - current.startY };
       suppressClick.current = true;
       callbacks.current.onSelect(instance.instanceId);
       setPreview(current.preview);

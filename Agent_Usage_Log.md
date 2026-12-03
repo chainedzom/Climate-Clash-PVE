@@ -558,3 +558,20 @@
 - Validation: All 110 targeted rule tests passed, covering initialization, cumulative grants, cap, modifiers, scheduled penalties and final settlement. ESLint and TypeScript/production build passed. Initial full suite: 162/170 passed; all four energy-related failures were corrected and passed the targeted rerun. Four pre-existing failures remain: two missing-artwork checks, Level_01 PNG/JPG assertion, and the obsolete Level 4 placeholder-text assertion from the preceding content change. No browser checks or deployment.
 - Remaining: No unfinished implementation in scope; existing asset/UI assertion failures remain.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-02 — Investigate mobile pre-drag page movement
+- Request: Diagnose page shaking before card drag activation and propose a fix.
+- Files: Stages.md; Agent_Usage_Log.md. Runtime code and README unchanged.
+- Findings: Movement beyond 10px during the current 50ms hold cancels activation and enters manual scrolling. That phase recalculates its axis on every move and can call window.scrollBy after horizontal hand browsing. Existing tests explicitly permit this transition. Unconditional card focus scrollIntoView is another page movement risk; preview coordinates are captured before any focus-induced scroll. The documented 80ms hold differs from the current 50ms source.
+- Proposal: Reserve vertical card-face gestures for play, remove card-originated manual page scrolling, lock clearly horizontal browsing, preserve vertical pending activation, limit keyboard focus scrolling to the hand rail, and measure preview origin at activation. Keep current timing and play rules. Add regression coverage and verify stable page position on real phones.
+- Validation: All 18 targeted Hand and drag tests passed; ESLint, TypeScript and production build passed. No real-phone reproduction or browser verification; causal contribution of focus scrolling remains unconfirmed.
+- Remaining: Implement proposed changes and perform mobile acceptance. No deployment or commit.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-02 — Fix mobile page movement before card drag activation
+- Request: Implement the proposed mobile drag fix.
+- Files: src/app/useCardDrag.ts; src/app/Hand.tsx; tests/cardDrag.test.tsx; tests/Hand.test.tsx; README.md; Stages.md; Agent_Usage_Log.md.
+- Changes: Removed manual page scrolling from card gestures. Clearly horizontal movement before activation locks hand browsing until release; vertical movement preserves the hold timer. Pointer focus prevents ancestor scrolling, while keyboard focus adjusts only hand scrollLeft. Drag activation remeasures card bounds and uses the latest pending pointer displacement. Preserved the current 50ms hold, 100px release threshold and 180ms return duration; synchronized README. No game rule, card design or dependency changes.
+- Validation: All 27 targeted tests passed, including 9 new cases covering pending vertical movement, current activation geometry, cancellation, pointer focus and keyboard horizontal visibility. Full suite: 175/179 passed; the four previously documented failures remain missing card assets (two tests), Level_01 PNG/JPG assertion, and obsolete Level 4 placeholder text. ESLint, TypeScript and production build passed.
+- Remaining: Real-phone touch and page-position acceptance; no browser validation, deployment or commit performed.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
