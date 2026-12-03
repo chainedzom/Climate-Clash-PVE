@@ -9,6 +9,21 @@ const balanceIntents = [...level1Intents, ...level2Intents.slice(0, 5)];
 
 afterEach(cleanup);
 
+it("resolves newly supplied Ocean illustrations with their exact filenames", () => {
+  const entries = [
+    ["card", "Card_028", "Choose Mineral Sunscreen.png"],
+    ["card", "Card_029", "beach cleanup.png"],
+    ["card", "Card_030", "Wash Cars Responsibly.png"],
+    ["enemy", "EnemyAction_023", "Runoff Surge.png"],
+    ["enemy", "EnemyAction_025", "Cigarette Butt Litter.png"],
+  ] as const;
+  for (const [kind, id, filename] of entries) {
+    const path = `cards/Level3/${filename}`;
+    expect(getArtworkPath(kind, id)).toBe(path);
+    expect(existsSync(`public/${path}`)).toBe(true);
+  }
+});
+
 it("resolves card assets and accepts replaceable PNG placeholder dimensions", () => {
   const excludedCardIds = new Set(["Card_002", "Card_003", "Card_004", "Card_005"]);
   const checkedPaths = Object.entries(cardArtwork)
@@ -57,9 +72,15 @@ it("uses the placeholder immediately for an empty path", () => {
 });
 
 it("maps balance intent artwork to its configured PNG location", () => {
+  const campusFilenames = [
+    "30minshower", "solo commute", "fast fashion", "Contaminate Trash",
+    "Leave Electronics Plugged", "Ruin Dining Halls", "parking lot",
+  ];
   for (const { id } of balanceIntents) {
     const cityIntent = level2Intents.find((intent) => intent.id === id);
-    const path = cityIntent ? `cards/Level2/${cityIntent.name.en}.png` : `enemy-actions/${id}.png`;
+    const campusIndex = level1Intents.findIndex((intent) => intent.id === id);
+    const path = cityIntent ? `cards/Level2/${cityIntent.name.en}.png` : `cards/Level1/${campusFilenames[campusIndex]}.png`;
     expect(getArtworkPath("enemy", id)).toBe(path);
+    expect(existsSync(`public/${path}`)).toBe(true);
   }
 });

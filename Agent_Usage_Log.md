@@ -845,3 +845,15 @@
 - Updated AGENTS.md and current README quarter explanation to three months, superseding historical four-month notes. App wording already matches; no energy or rule values changed. Appended README/Stages status without rewriting old logs.
 - Validation: all 259 tests across 22 files passed; ESLint, TypeScript/Vite build and whitespace check passed. Previously reported missing enemy and level 4/5 artwork remains handled by existing fallback, outside this request. No browser visual inspection or deployment. No unfinished work within the authorized scope.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-03 — Reference new Campus enemy illustrations
+- Mapped EnemyAction_004–010 in src/app/assets/level1.ts to the seven newly supplied PNGs under public/cards/Level1, matching shower, solo commute, fast fashion, trash contamination, plugged electronics, dining halls and parking themes. Preserved original filenames and image files.
+- Updated tests/artwork.test.tsx to assert the new mappings and file existence, and updated README.md and Stages.md. No card designs, balance values or game rules changed.
+- Validation: all 9 artwork tests passed; ESLint and TypeScript/Vite production build passed. No browser visual inspection or deployment. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-03 — Reference new Ocean illustrations
+- Updated src/app/assets/level3.ts: Card_028–030 use Choose Mineral Sunscreen.png, beach cleanup.png and Wash Cars Responsibly.png; EnemyAction_023 and025 use Runoff Surge.png and Cigarette Butt Litter.png. Preserved supplied filenames and files. EnemyAction_024 and026 retain empty references and existing placeholder behavior because no matching files are present.
+- Added mapping and file-existence assertions in tests/artwork.test.tsx; updated README.md and Stages.md. Preserved other working changes. No card designs, balance values or rules changed.
+- Validation: all 10 artwork tests passed; ESLint and TypeScript/Vite production build passed. No browser visual inspection or deployment. All newly supplied Level3 images are referenced.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.

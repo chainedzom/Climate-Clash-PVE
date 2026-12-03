@@ -15,6 +15,6 @@ export const level2EnemyArtwork: Record<string, string> = {
   EnemyAction_013: "cards/Level2/Sprinkler Spill.png",
   EnemyAction_014: "cards/Level2/Use Once Throw.png",
   EnemyAction_015: "cards/Level2/Cool an Empty House.png",
-  EnemyAction_016: "",
-  EnemyAction_017: "",
+  EnemyAction_016: "cards/Level2/cut transit service.png",
+  EnemyAction_017: "cards/Level2/Pave Over Green Space.png",
 };
