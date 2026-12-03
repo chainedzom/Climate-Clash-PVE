@@ -105,21 +105,21 @@ describe("cards and resources", () => {
   it("replaces the campaign with an immediate zero-cost event removed after use", () => {
     const s = initial();
     const played = ok(playCard(s, s.player.hand[0].instanceId, rng));
-    expect(played.ep).toBe(103);
+    expect(played.ep).toBe(105);
     expect(played.player.energy).toBe(3);
     expect(played.player.hand).toHaveLength(2);
     expect(played.player.activeEffects).toEqual([]);
     expect(played.player.discardPile).toEqual([]);
     expect(played.modifiers.EPChangePerTurn).toBe(0);
     expect(played.modifierSources).toEqual([]);
-    expect(ok(endTurn(played, rng)).ep).toBe(83);
+    expect(ok(endTurn(played, rng)).ep).toBe(85);
   });
   it("allows same-name instances independently", () => {
     let s = initial();
     s.player.hand = [instance("Card_001", 1), instance("Card_001", 2)];
     s = ok(playCard(s, "test-1"));
     s = ok(playCard(s, "test-2"));
-    expect(s.ep).toBe(106);
+    expect(s.ep).toBe(110);
   });
   it("moves event cards into the effects zone once", () => {
     let s = initial();

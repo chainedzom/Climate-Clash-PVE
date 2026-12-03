@@ -5,11 +5,11 @@ export const level1Cards: CardDefinition[] = [
     id: "Card_006",
     name: {
       en: `Resident Hall Competition`,
-      "zh-CN": `宿舍竞赛`,
+      "zh-CN": `宿舍节能竞赛`,
     },
     description: {
-      en: `Immediately gain 6 EP. Gain 10 EP after the enemy acts.`,
-      "zh-CN": `立即获得 8 EP。每回合在敌人行动后获得 9 EP。`,
+      en: `Immediately gain 8 EP. Gain 9 EP after the enemy acts each turn, starting this turn, for up to 4 triggers or until battle ends.`,
+      "zh-CN": `立即获得 8 EP。从本回合起，每回合在敌人行动后获得 9 EP，最多触发 4 次，战斗结束时停止。`,
     },
     environmentalDescription: {
       en: `Residence halls compete to save energy by switching off unused lights and appliances and conserving hot water. Small actions add up when everyone participates.`,
@@ -34,11 +34,11 @@ export const level1Cards: CardDefinition[] = [
     id: "Card_007",
     name: {
       en: `Label Trash`,
-      "zh-CN": `标注垃圾分类`,
+      "zh-CN": `设置垃圾分类标识`,
     },
     description: {
-      en: `Gain 4 EP after the enemy acts.`,
-      "zh-CN": `每回合在敌人行动后获得 4 EP。`,
+      en: `Gain 4 EP after the enemy acts each turn, starting this turn, for up to 4 triggers or until battle ends.`,
+      "zh-CN": `从本回合起，每回合在敌人行动后获得 4 EP，最多触发 4 次，战斗结束时停止。`,
     },
     environmentalDescription: {
       en: `Clear labels and pictures help people sort waste correctly. Following campus sorting guidelines reduces contamination and supports effective recycling and food-scrap processing.`,
@@ -59,7 +59,7 @@ export const level1Cards: CardDefinition[] = [
     id: "Card_008",
     name: {
       en: `Reduce Plate Waste`,
-      "zh-CN": `减少餐盘浪费`,
+      "zh-CN": `减少剩餐浪费`,
     },
     description: {
       en: `Immediately gain 18 EP.`,
@@ -83,7 +83,7 @@ export const level1Cards: CardDefinition[] = [
     id: "Card_009",
     name: {
       en: `Trade Showerheads`,
-      "zh-CN": `更换淋浴喷头`,
+      "zh-CN": `换用节水喷头`,
     },
     description: {
       en: `Immediately gain 20 EP.`,
@@ -158,8 +158,8 @@ export const level1Cards: CardDefinition[] = [
       "zh-CN": `公交电动化`,
     },
     description: {
-      en: `Immediately gain 10 EP. Gain 3 EP after the enemy acts.`,
-      "zh-CN": `立即获得 10 EP。每回合在敌人行动后获得 3 EP。`,
+      en: `Immediately gain 10 EP. Gain 3 EP after the enemy acts each turn, starting this turn, for up to 4 triggers or until battle ends.`,
+      "zh-CN": `立即获得 10 EP。从本回合起，每回合在敌人行动后获得 3 EP，最多触发 4 次，战斗结束时停止。`,
     },
     environmentalDescription: {
       en: `Electric buses produce no tailpipe emissions, helping improve air quality along campus roads. Shared public transport also reduces the number of vehicles needed for travel.`,

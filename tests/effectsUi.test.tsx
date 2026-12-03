@@ -35,7 +35,7 @@ it("shows event artwork immediately, preserves it across language changes, and r
   fireEvent.click(screen.getByRole("button", { name: "Use" }));
   expect(within(artwork).getByAltText("")).toHaveAttribute("src", publicAssetUrl(getArtworkPath("card", "Card_007")));
   fireEvent.change(screen.getByRole("combobox"), { target: { value: "zh-CN" } });
-  expect(artwork).toHaveTextContent("标注垃圾分类");
+  expect(artwork).toHaveTextContent("设置垃圾分类标识");
   expect(artwork).toHaveTextContent("事件牌");
   for (let round = 0; round < 3; round++) {
     fireEvent.click(screen.getByRole("button", { name: /结束回合/ }));
@@ -135,10 +135,10 @@ it("updates the EP rate immediately after playing an ongoing card and pays it at
   show(state);
   fireEvent.click(screen.getByRole("button", { name: /Select card: Resident Hall Competition/ }));
   fireEvent.click(screen.getByRole("button", { name: "Use" }));
-  expect(screen.getByText("100")).toBeInTheDocument();
-  expect(screen.getByText("(per turn +12)")).toBeInTheDocument();
+  expect(screen.getByText("108")).toBeInTheDocument();
+  expect(screen.getByText("(per turn +9)")).toBeInTheDocument();
   expect(screen.getByText(/Player: Resident Hall Competition/)).toHaveTextContent("Starts in round: 1");
   fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
-  expect(screen.getByText("112")).toBeInTheDocument();
+  expect(screen.getByText("117")).toBeInTheDocument();
   expect(screen.getByText(/Player: Resident Hall Competition/)).toHaveTextContent("turns remaining: 3");
 });

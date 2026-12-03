@@ -30,7 +30,7 @@ export const level2Cards: CardDefinition[] = [
     id: "Card_014",
     name: {
       en: `Rescue Surplus Food`,
-      "zh-CN": `救助剩余食物`
+      "zh-CN": `分享富余食物`
     },
     description: {
       en: `Gain 3 EP after the enemy acts on each remaining turn, including this turn.`,
@@ -132,7 +132,7 @@ export const level2Cards: CardDefinition[] = [
     id: "Card_018",
     name: {
       en: `Connect the City`,
-      "zh-CN": `连接城市`
+      "zh-CN": `完善公交衔接`
     },
     description: {
       en: `Immediately gain 20 EP. Gain 3 EP after the enemy acts on each remaining turn, including this turn.`,
@@ -161,7 +161,7 @@ export const level2Cards: CardDefinition[] = [
     id: "Card_019",
     name: {
       en: `Streets Soak Up Rain`,
-      "zh-CN": `让街道吸收雨水`
+      "zh-CN": `建设透水街道`
     },
     description: {
       en: `Immediately gain 7 EP. Draw 1 card.`,

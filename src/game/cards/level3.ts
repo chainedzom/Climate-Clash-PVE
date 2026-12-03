@@ -8,8 +8,8 @@ export const level3Cards: CardDefinition[] = [
       "zh-CN": `雨前清理`,
     },
     description: {
-      en: `Gain 10 EP after the enemy acts on each remaining turn.`,
-      "zh-CN": `每回合在敌人行动后获得 11 EP。`,
+      en: `Gain 11 EP after the enemy acts each turn, starting this turn, for up to 6 triggers or until battle ends.`,
+      "zh-CN": `从本回合起，每回合在敌人行动后获得 11 EP，最多触发 6 次，战斗结束时停止。`,
     },
     environmentalDescription: {
       en: `Pick up litter around streets and storm-drain entrances before rainfall. Removing waste on land helps prevent rain from carrying it into rivers, beaches, and the ocean.`,
@@ -33,8 +33,8 @@ export const level3Cards: CardDefinition[] = [
       "zh-CN": `告别一次性用品`,
     },
     description: {
-      en: `Gain 3 EP after the enemy acts on each remaining turn.`,
-      "zh-CN": `每回合在敌人行动后获得 5 EP。`,
+      en: `Gain 4 EP after the enemy acts each turn, starting this turn, for up to 6 triggers or until battle ends.`,
+      "zh-CN": `从本回合起，每回合在敌人行动后获得 4 EP，最多触发 6 次，战斗结束时停止。`,
     },
     environmentalDescription: {
       en: `Keep using reusable bags, bottles, and containers instead of disposable alternatives. Preventing plastic waste at its source helps keep it out of coastal habitats.`,
@@ -55,7 +55,7 @@ export const level3Cards: CardDefinition[] = [
     id: "Card_022",
     name: {
       en: `Watch Your Step`,
-      "zh-CN": `留意脚下`,
+      "zh-CN": `小心落脚`,
     },
     description: {
       en: `Immediately gain 22 EP.`,
@@ -79,11 +79,11 @@ export const level3Cards: CardDefinition[] = [
     id: "Card_023",
     name: {
       en: `Look, Don't Collect`,
-      "zh-CN": `观察而不采集`,
+      "zh-CN": `只观察不采集`,
     },
     description: {
-      en: `Immediately gain 10 EP.`,
-      "zh-CN": `立即获得 10 EP。`,
+      en: `Immediately gain 11 EP.`,
+      "zh-CN": `立即获得 11 EP。`,
     },
     environmentalDescription: {
       en: `Observe tide-pool animals without removing them from their habitat. Leaving animals, shells, and rocks in place helps preserve the homes and relationships that support this ecosystem.`,
@@ -103,11 +103,11 @@ export const level3Cards: CardDefinition[] = [
     id: "Card_024",
     name: {
       en: `Sun Short`,
-      "zh-CN": `穿衣防晒`,
+      "zh-CN": `穿防晒衣`,
     },
     description: {
-      en: `Immediately gain 6 EP. Gain 6 EP after the enemy acts on each remaining turn.`,
-      "zh-CN": `立即获得6EP。每回合在敌人行动后获得 6 EP。`,
+      en: `Immediately gain 6 EP. Gain 6 EP after the enemy acts each turn, starting this turn, for up to 6 triggers or until battle ends.`,
+      "zh-CN": `立即获得 6 EP。从本回合起，每回合在敌人行动后获得 6 EP，最多触发 6 次，战斗结束时停止。`,
     },
     environmentalDescription: {
       en: `Sun-protective clothing helps protect your skin while reducing the area that needs sunscreen. This can help limit sunscreen ingredients washing into the ocean while maintaining sun protection.`,
@@ -132,11 +132,11 @@ export const level3Cards: CardDefinition[] = [
     id: "Card_025",
     name: {
       en: `Stormwater Treatment Network`,
-      "zh-CN": `雨水处理网络`,
+      "zh-CN": `雨水径流处理网络`,
     },
     description: {
-      en: `Immediately gain 52 EP.`,
-      "zh-CN": `立即获得 52 EP。`,
+      en: `Immediately gain 60 EP.`,
+      "zh-CN": `立即获得 60 EP。`,
     },
     environmentalDescription: {
       en: `Capture and filter polluted runoff before it reaches the coast. At La Jolla Shores, San Diego’s Kellogg Park Green Lot project was designed to collect, filter, and infiltrate runoff from parking areas and nearby streets, helping protect coastal waters.`,
@@ -159,8 +159,8 @@ export const level3Cards: CardDefinition[] = [
       "zh-CN": `潮池保护`,
     },
     description: {
-      en: `Immediately gain 20 EP. Draw 3 cards`,
-      "zh-CN": `立即获得20EP，并抽3张牌。`,
+      en: `Immediately gain 20 EP. Draw 2 cards.`,
+      "zh-CN": `立即获得 20 EP。抽 2 张牌。`,
     },
     environmentalDescription: {
       en: `Visitor education and careful management help protect fragile tide-pool habitats. In San Diego, Cabrillo National Monument launched its Tidepool Protection, Education, and Restoration Program in 1996 after research identified damage from trampling, collecting, and disturbing marine life.`,
@@ -187,8 +187,8 @@ export const level3Cards: CardDefinition[] = [
       "zh-CN": `选择矿物防晒霜`,
     },
     description: {
-      en: `Immediately gain 17 EP. Gain 3 EP after the enemy acts on each remaining turn.`,
-      "zh-CN": `立即获得 18 EP。每回合在敌人行动后获得 5 EP。`,
+      en: `Immediately gain 18 EP. Gain 5 EP after the enemy acts each turn, starting this turn, for up to 6 triggers or until battle ends.`,
+      "zh-CN": `立即获得 18 EP。从本回合起，每回合在敌人行动后获得 5 EP，最多触发 6 次，战斗结束时停止。`,
     },
     environmentalDescription: {
       en: `Choose mineral sunscreen instead of sunscreen containing potentially harmful chemical UV filters to reduce the impact of sunscreen wash-off on marine life.`,
@@ -216,8 +216,8 @@ export const level3Cards: CardDefinition[] = [
       "zh-CN": `海滩清理`,
     },
     description: {
-      en: `Immediately gain 10 EP and draw 1 card.`,
-      "zh-CN": `每回合在敌人行动后获得 8 EP。`,
+      en: `Gain 8 EP after the enemy acts each turn, starting this turn, for up to 6 triggers or until battle ends.`,
+      "zh-CN": `从本回合起，每回合在敌人行动后获得 8 EP，最多触发 6 次，战斗结束时停止。`,
     },
     environmentalDescription: {
       en: `Organize a community beach cleanup to remove litter from the coastline before it enters the ocean and harms marine wildlife.`,
@@ -238,11 +238,11 @@ export const level3Cards: CardDefinition[] = [
     id: "Card_030",
     name: {
       en: `Wash Cars Responsibly`,
-      "zh-CN": `负责任地洗车`,
+      "zh-CN": `妥善处理洗车污水`,
     },
     description: {
-      en: `Immediately gain 6 EP. Draw 2 cards.`,
-      "zh-CN": `立即获得6EP。抽 2 张牌。`,
+      en: `Immediately draw 2 cards, then gain 6 EP.`,
+      "zh-CN": `立即抽 2 张牌，然后获得 6 EP。`,
     },
     environmentalDescription: {
       en: `Wash cars at facilities that collect and manage wastewater instead of letting dirty wash water flow into storm drains and reach the ocean.`,

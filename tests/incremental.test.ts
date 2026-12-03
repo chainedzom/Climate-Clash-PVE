@@ -22,8 +22,8 @@ function setup(cardId = "Card_020", intentId?: string, maxRounds = 7) {
 const end = (s: GameState) => ok(endTurn(s, rng));
 const play = (s: GameState) => ok(playCard(s, s.player.hand[0].instanceId, rng));
 const playerRows = [
-  [3, 0, 8, 0], [1, 0, 3, 0], [2, 22, 0, 0], [3, 30, 0, 0], [3, 31, 0, 0],
-  [3, 33, 0, 0], [3, 34, 0, 0], [3, 17, 3, 0], [1, 10, 0, 1], [1, 0, 0, 2],
+  [3, 0, 11, 0], [1, 0, 4, 0], [2, 22, 0, 0], [1, 11, 0, 0], [2, 6, 6, 0],
+  [4, 60, 0, 0], [3, 20, 0, 2], [3, 18, 5, 0], [2, 0, 8, 0], [1, 6, 0, 2],
 ];
 describe("Ocean numerical design", () => {
   it("maps the ten cards and nine intents in document order and isolates the pools", () => {
@@ -40,22 +40,22 @@ describe("Ocean numerical design", () => {
       expect(card.name).toEqual([
         { en: "Choose Mineral Sunscreen", "zh-CN": "选择矿物防晒霜" },
         { en: "Beach Cleanup", "zh-CN": "海滩清理" },
-        { en: "Wash Cars Responsibly", "zh-CN": "负责任地洗车" },
+        { en: "Wash Cars Responsibly", "zh-CN": "妥善处理洗车污水" },
       ][index]);
       expect(card.description).toEqual([
-  {
-    "en": "Immediately gain 17 EP. Gain 3 EP after the enemy acts on each remaining turn.",
-    "zh-CN": "立即获得 17 EP。每回合在敌人行动后获得 3 EP。"
-  },
-  {
-    "en": "Immediately gain 10 EP and draw 1 card.",
-    "zh-CN": "立即获得 10 EP，并抽 1 张牌。"
-  },
-  {
-    "en": "Immediately draw 2 cards.",
-    "zh-CN": "立即抽 2 张牌。"
-  }
-][index]);
+        {
+          en: "Immediately gain 18 EP. Gain 5 EP after the enemy acts each turn, starting this turn, for up to 6 triggers or until battle ends.",
+          "zh-CN": "立即获得 18 EP。从本回合起，每回合在敌人行动后获得 5 EP，最多触发 6 次，战斗结束时停止。",
+        },
+        {
+          en: "Gain 8 EP after the enemy acts each turn, starting this turn, for up to 6 triggers or until battle ends.",
+          "zh-CN": "从本回合起，每回合在敌人行动后获得 8 EP，最多触发 6 次，战斗结束时停止。",
+        },
+        {
+          en: "Immediately draw 2 cards, then gain 6 EP.",
+          "zh-CN": "立即抽 2 张牌，然后获得 6 EP。",
+        }
+      ][index]);
       expect(card.environmentalDescription.en).not.toBe("");
       expect(card.environmentalDescription["zh-CN"]).not.toBe("");
     }
@@ -66,21 +66,26 @@ describe("Ocean numerical design", () => {
     expect(next.ep).toBe(100 + ep);
     expect(next.player.energy).toBe(0);
     expect(next.player.hand).toHaveLength(2 + draw);
-    expect(next.player.activeEffects).toHaveLength(i < 2 ? 1 : 0);
-    expect(next.player.discardPile).toHaveLength(i < 2 ? 0 : 1);
+    expect(next.player.activeEffects).toHaveLength([0, 1, 4, 8].includes(i) ? 1 : 0);
+    expect(next.player.discardPile).toHaveLength([0, 1, 4, 8].includes(i) ? 0 : 1);
     expect(next.ongoingEffects.map(e => [e.amount, e.startRound, e.remaining])).toEqual(ongoing ? [[ongoing, 1, 6]] : []);
     expect(oceanCards[i].cost).toBe(cost);
-    expect(oceanCards[i].cardType).toBe(i < 2 ? "event" : "action");
+    expect(oceanCards[i].cardType).toBe([0, 1, 4, 8].includes(i) ? "event" : "action");
     s.player.energy = cost - 1;
     const before = structuredClone(s);
     expect(playCard(s, s.player.hand[0].instanceId)).toEqual({ success: false, error: "insufficientEnergy" });
     expect(s).toEqual(before);
   });
-  it.each([["Card_020", 0, 8], ["Card_021", 0, 3], ["Card_028", 17, 3]] as const)("keeps %s active through the last round then checks victory", (id, immediate, amount) => {
+  it.each([["Card_020", 0, 11], ["Card_021", 0, 4], ["Card_028", 18, 5]] as const)("resolves %s six times from this turn, expires, then checks final victory", (id, immediate, amount) => {
     let s = setup(id); s.level.EPThreshold = 100 + immediate + 6 * amount;
-    s = play(s); s = end(s);
+    s = play(s);
     expect(s.ep).toBe(100 + immediate);
-    for (let i = 1; i <= 6; i++) { s = end(s); expect(s.ep).toBe(100 + immediate + amount * i); }
+    for (let turn = 1; turn <= 7; turn++) {
+      s = end(s);
+      expect(s.ep).toBe(100 + immediate + amount * Math.min(turn, 6));
+      if (turn < 7) expect(s.result).toBe("playing");
+      if (turn >= 6) expect(s.ongoingEffects).toEqual([]);
+    }
     expect(s.result).toBe("victory");
     expect(s.ongoingEffects).toEqual([]);
     expect(s.player.activeEffects).toEqual([]);
@@ -95,17 +100,17 @@ describe("Ocean numerical design", () => {
   });
   it("stacks ongoing recovery with independent starts", () => {
     let s = end(play(setup())); s.player.energy = 3; s = end(play(s));
-    expect(s.ep).toBe(108);
-    expect(s.ongoingEffects.map(e => e.remaining)).toEqual([5, 6]);
+    expect(s.ep).toBe(133);
+    expect(s.ongoingEffects.map(e => e.remaining)).toEqual([4, 5]);
     while (s.result === "playing") s = end(s);
-    expect(s.ep).toBe(188);
-    expect(s.ongoingEffects.map(e => e.remaining)).toEqual([1]);
+    expect(s.ep).toBe(232);
+    expect(s.ongoingEffects.map(e => e.remaining)).toEqual([]);
   });
   it("does not pay future effects after a final-round activation", () => {
     let s = setup("Card_028", "EnemyAction_026", 1); s.ep = 200;
     s = end(play(s));
-    expect(s.ep).toBe(162);
-    expect(s.ongoingEffects.map(e => e.remaining)).toEqual([6, 6]);
+    expect(s.ep).toBe(168);
+    expect(s.ongoingEffects.map(e => e.remaining)).toEqual([5, 6]);
     expect(endTurn(s).success).toBe(false);
   });
   it("fails on immediate damage and on pollution before a later recovery", () => {
@@ -124,7 +129,7 @@ describe("Ocean numerical design", () => {
     expect(next.player.discardPile).toEqual([s.player.hand[0]]);
     s.player.discardPile = [];
     const empty = play(s);
-    expect(empty.ep).toBe(100);
+    expect(empty.ep).toBe(106);
     expect(empty.player.hand.slice(-2).map(c => c.definitionId)).toEqual(["Card_001", "Card_001"]);
   });
   it("stops extra draws at the hand limit", () => {
