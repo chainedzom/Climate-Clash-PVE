@@ -72,15 +72,15 @@ it("places end turn after Use and Cancel and resets scroll only when entering or
 });
 
 it("updates current intent artwork and translated alt text, falls back on error and uses placeholder after battle", () => {
-  const original4 = enemyArtwork.EnemyAction_004;
+  const original4 = enemyArtwork.EnemyAction_007;
   const original5 = enemyArtwork.EnemyAction_005;
-  enemyArtwork.EnemyAction_004 = "enemy-actions/EnemyAction_001.svg";
+  enemyArtwork.EnemyAction_007 = "enemy-actions/EnemyAction_001.svg";
   enemyArtwork.EnemyAction_005 = "enemy-actions/EnemyAction_002.svg";
   try {
     render(<App />);
     startBattle();
-    const image = screen.getByRole("img", { name: /Current enemy intent illustration: 30 Minute Shower/ });
-    expect(image).toHaveAttribute("src", publicAssetUrl(enemyArtwork.EnemyAction_004));
+    const image = screen.getByRole("img", { name: /Current enemy intent illustration: Contaminate Trash/ });
+    expect(image).toHaveAttribute("src", publicAssetUrl(enemyArtwork.EnemyAction_007));
     fireEvent.error(image);
     expect(image).toHaveAttribute("src", publicAssetUrl(placeholderArtwork));
     fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
@@ -92,7 +92,7 @@ it("updates current intent artwork and translated alt text, falls back on error 
     expect(screen.getByRole("button", { name: /结束回合/ })).toBeDisabled();
     expect(screen.queryByRole("button", { name: "重新开始" })).not.toBeInTheDocument();
   } finally {
-    if (original4 === undefined) delete enemyArtwork.EnemyAction_004; else enemyArtwork.EnemyAction_004 = original4;
+    if (original4 === undefined) delete enemyArtwork.EnemyAction_007; else enemyArtwork.EnemyAction_007 = original4;
     if (original5 === undefined) delete enemyArtwork.EnemyAction_005; else enemyArtwork.EnemyAction_005 = original5;
   }
 });

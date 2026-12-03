@@ -9,6 +9,7 @@ export const enemyActions: Record<string, EnemyIntent> = Object.fromEntries(
     return [
       id,
       {
+        Hard_Hit: false,
         id,
         name: id,
         description: {

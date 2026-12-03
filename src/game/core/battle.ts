@@ -13,6 +13,7 @@ import {
   GlobalEffectManager,
 } from "../effects/GlobalEffectManager";
 import { resolveEnemyAction } from "../enemies/resolveEnemyAction";
+import { generateIntentSchedule } from "../enemies/EnemyIntentManager";
 import { changeEP } from "./changeEP";
 export function shuffle<T>(items: T[], random: RandomSource): T[] {
   const result = [...items];
@@ -56,6 +57,7 @@ function beginRound(state: GameState, random: RandomSource) {
 export function initializeBattle(
   level: LevelConfig,
   random: RandomSource = Math.random,
+  intentSeed?: number,
 ): GameState {
   if (
     level.maxRounds < 1 ||
@@ -72,6 +74,12 @@ export function initializeBattle(
     ),
     random,
   );
+  const seedValue = intentSeed === undefined ? random() : undefined;
+  if (seedValue !== undefined && (!Number.isFinite(seedValue) || seedValue < 0 || seedValue >= 1)) {
+    throw new Error("Invalid random source");
+  }
+  const seed = intentSeed ?? Math.floor(seedValue! * 4294967296);
+  const intentSchedule = level.hardHitRounds === undefined ? undefined : generateIntentSchedule(level, seed);
   const state: GameState = {
     nextCardInstanceId: level.startingDeck.length,
     level: structuredClone(level),
@@ -85,7 +93,7 @@ export function initializeBattle(
       discardPile: [],
       activeEffects: [],
     },
-    enemy: { id: level.enemyId, intentIndex: 0 },
+    enemy: { id: level.enemyId, intentIndex: 0, intentSeed: seed, intentSchedule },
     modifiers: { ...defaultModifiers },
     modifierSources: [],
     ongoingEffects: [],

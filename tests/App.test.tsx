@@ -1,3 +1,5 @@
+import { initializeLevel } from "../src/game/core/initializeLevel";
+import { intentManager } from "../src/game/enemies/EnemyIntentManager";
 import { cardArtwork, getArtworkPath, publicAssetUrl } from "../src/app/assets/artwork";
 import { fireEvent, render, screen, cleanup, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
@@ -39,6 +41,7 @@ beforeEach(() => {
   Object.defineProperty(HTMLDialogElement.prototype, "close", { configurable: true, value: function(this: HTMLDialogElement) { this.removeAttribute("open"); } });
   Object.assign(level01, { ...currentLevel,
     startingDeck: ["Card_001", "Card_002", "Card_003", "Card_004", "Card_005", "Card_001", "Card_003", "Card_004"],
+    hardHitRounds: undefined,
     enemyActionSequence: ["EnemyAction_001", "EnemyAction_002", "EnemyAction_003"],
   });
   localStorage.clear();
@@ -253,18 +256,21 @@ it("browses visible descriptions, remembers selection, and returns to menu", () 
 });
 
 it.each([2, 3])("starts, restarts and leaves newly opened level %s", (id) => {
+  const expected = initializeLevel(id, () => 0.999);
+  if (!expected.success) throw new Error(expected.error);
+  const maxRounds = expected.state.level.maxRounds;
   render(<App />);
   fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
   fireEvent.click(screen.getByRole("button", { name: "Level Selection" }));
   fireEvent.click(screen.getByRole("button", { name: new RegExp(`^Level ${id} `) }));
   fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
-  expect(screen.getByText("Round 1 / 5")).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: id === 2 ? "Idle Away" : "Oily Runoff" })).toBeInTheDocument();
+  expect(screen.getByText(`Round 1 / ${maxRounds}`)).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: intentManager(expected.state).current()!.displayName!.en })).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
-  expect(screen.getByText("Round 2 / 5")).toBeInTheDocument();
+  expect(screen.getByText(`Round 2 / ${maxRounds}`)).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Restart level" }));
   fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Restart" }));
-  expect(screen.getByText("Round 1 / 5")).toBeInTheDocument();
+  expect(screen.getByText(`Round 1 / ${maxRounds}`)).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Back to Level Selection" }));
   fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Leave Battle" }));
   expect(screen.getByRole("button", { name: new RegExp(`^Level ${id} `) })).toHaveAttribute("aria-current", "true");

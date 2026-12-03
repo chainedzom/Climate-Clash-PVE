@@ -9,6 +9,7 @@ export const level01: LevelConfig = {
     "zh-CN": "编号占位测试关卡，所有数值仅供验证。",
   },
   maxRounds: 5,
+  hardHitRounds: [5],
   EPThreshold: 100,
   enemyId: "Enemy_001",
   enemyActionSequence: campusIntentIds,

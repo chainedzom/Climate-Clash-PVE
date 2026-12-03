@@ -32,7 +32,7 @@ it("matches proposal EP totals and documents every new card with a placeholder a
 });
 it("expires the final scheduled benefit before evaluating the final threshold", () => {
   const rng = () => 0.999;
-  let state = initializeBattle({ ...level01, maxRounds: 5, EPThreshold: 128,
+  let state = initializeBattle({ ...level01, hardHitRounds: undefined, maxRounds: 5, EPThreshold: 128,
     startingDeck: ["Card_025", "Card_020", "Card_021", "Card_022"], enemyActionSequence: [], sequenceEnd: "stop",
   }, rng);
   state = ok(playCard(state, state.player.hand[0].instanceId, rng));

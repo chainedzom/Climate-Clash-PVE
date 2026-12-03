@@ -115,6 +115,7 @@
 .restart-level { font-weight: 700; }
 .arena { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; }
 .intent-text { min-width: 0; overflow-wrap: anywhere; }
+.hard-hit-badge { color: #8b1e16; font-weight: 700; }
 .intent-art { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: white; border: 2px solid #b9d2c1; border-radius: 10px; }
 @media (max-width: 750px) { .arena { grid-template-columns: minmax(0, 1fr); } }
 

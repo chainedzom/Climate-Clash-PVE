@@ -206,6 +206,7 @@ export default function App() {
                   ? (intent?.current()?.displayName?.[language] ?? intent?.current()?.name ?? t.noAction)
                   : t.ended}
               </h2>
+              {state.result === "playing" && intent?.current()?.Hard_Hit && <span className="badge hard-hit-badge">{t.hardHit}</span>}
               {state.result === "playing" && intent?.current()?.context?.[language].map((paragraph, index) => (
                 <p className="intent-context" key={index}>{paragraph}</p>
               ))}
@@ -215,7 +216,8 @@ export default function App() {
                   : t.locked}
               </p>
               <small>
-                {t.nextIntent}: {intent?.next()?.displayName?.[language] ?? intent?.next()?.name ?? t.none} ·{" "}
+                {t.nextIntent}: {intent?.next()?.displayName?.[language] ?? intent?.next()?.name ?? t.none}
+                {intent?.next()?.Hard_Hit ? ` (${t.hardHit})` : ""} ·{" "}
                 {t.references}
               </small>
             </div>

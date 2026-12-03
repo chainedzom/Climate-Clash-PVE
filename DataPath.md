@@ -12,7 +12,7 @@
 | 卡牌效果 | `src/game/cards/definitions.ts` | 各卡的 `effects` 字段；效果执行由 `src/game/core/battle.ts` 分派 |
 | 敌人行为数据 | `src/game/enemies/definitions.ts` | `enemyActions`，包含编号、双语描述、`epLoss` 和可选的 `modifierChanges` |
 | 敌人行为结算 | `src/game/enemies/resolveEnemyAction.ts` | `resolveEnemyAction`，由 `endTurn` 调用 |
-| 敌人行为序列 | `src/game/levels/level01.ts` | `enemyActionSequence`、`sequenceEnd`；序列管理由 `src/game/enemies/EnemyIntentManager.ts` 执行 |
+| 敌人候选池与重击回合 | `src/game/levels/level01.ts`、`level02.ts`、`level03.ts` | `enemyActionSequence`、`hardHitRounds`、`maxRounds`；意图的 `Hard_Hit` 在 enemies 定义中配置，EnemyIntentManager 生成不重复意图表，战斗状态保存 `enemy.intentSeed` 与 `enemy.intentSchedule` |
 | 关卡数据 | `src/game/levels/level01.ts` | `level01`；关卡编号、轮数、胜利阈值、敌人、牌堆和初始手牌设置 |
 | 全局默认效果 | `src/game/effects/GlobalEffectManager.ts` | `defaultModifiers`：每回合抽牌数、每回合能量、每回合 EP 变化的初值 |
 | 全局效果修改规则 | `src/game/effects/GlobalEffectManager.ts` | `GlobalEffectManager.modify`；下限拒绝、上限 999 截断和原子性校验 |

@@ -9,7 +9,7 @@ it("displays both scheduled components, environment context and bilingual durati
   const original = structuredClone(level01);
   try {
     // Exercise the Ocean components with a controlled Campus test configuration.
-    Object.assign(level01, { ...original,
+    Object.assign(level01, { ...original, hardHitRounds: undefined,
       startingDeck: ["Card_026", ...Array.from({ length: 15 }, () => "Card_020")],
       enemyActionSequence: ["EnemyAction_016"], sequenceEnd: "stop",
     });
