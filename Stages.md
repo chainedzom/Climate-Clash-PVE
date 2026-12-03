@@ -495,3 +495,13 @@ Card_031–033、EnemyAction_027–028已删除，定义、自动派生牌池、
 - 按名称将Choose Mineral Sunscreen、beach cleanup、Wash Cars Responsibly接入Card_028–030，将Runoff Surge、Cigarette Butt Litter接入EnemyAction_023、025；维护于src/app/assets/level3.ts，保留原图片文件名。
 - tests/artwork.test.tsx补充5项映射及文件存在性断言；10项素材测试、lint、TypeScript与生产构建通过。同步README与英文使用日志。
 - EnemyAction_024、026尚无对应图片，保留空引用及现有占位回退。未改动卡牌设计、数值、规则或其他关卡引用，未进行浏览器视觉检查，未部署。本次新增图片引用已全部完成。
+
+## 战斗按钮配色（2026-12-03）
+- 按用户要求将结束回合按钮改为黄色、使用卡牌按钮改为绿色，补齐悬停颜色；保留灰色禁用状态及键盘焦点提示。修改Hand.tsx与styles.css，并同步README和英文日志。
+- 黄色#facc15、绿色#15803d为本次实现色值，不视为最终整体视觉设计；不改变按钮行为或游戏规则。
+- 验证：Hand与battleUi共10项相关测试通过，lint、TypeScript及生产构建通过；未进行浏览器视觉检查，未部署。本次范围无未完成事项。
+
+## 游戏侧边二维码浮窗（2026-12-03）
+- 将用户提供的二维码原图复制到public/climate-clash-qr.png，App.tsx全局挂载右下侧固定浮窗，覆盖所有页面与战斗状态；提供英中提示与替代文本，可折叠展开。
+- styles.css沿用现有配色，桌面宽180px、窄屏140px及底部留白为本次临时布局参数，不视为最终视觉设计。未改变规则、卡牌或数值。
+- 新增tests/gameQr.test.tsx验证静态资源、初始展开、导航至战斗及语言切换后保留二维码与战斗。1项相关测试、lint、TypeScript及生产构建通过。未进行真实浏览器视觉或实机扫码检查，未部署；同步README与英文日志。

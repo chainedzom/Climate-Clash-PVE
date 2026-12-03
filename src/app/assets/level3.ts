@@ -18,8 +18,8 @@ export const level3EnemyArtwork: Record<string, string> = {
   EnemyAction_020: "cards/Level3/Tide-Pool Trampling.png",
   EnemyAction_021: "cards/Level3/Bucket Collectors.png",
   EnemyAction_022: "cards/Level3/Sunscreen Wash off.png",
-  EnemyAction_023: "cards/Level3/Runoff Surge.png",
+  EnemyAction_023: "",
   EnemyAction_024: "",
   EnemyAction_025: "cards/Level3/Cigarette Butt Litter.png",
-  EnemyAction_026: "",
+  EnemyAction_026: "cards/Level3/Runoff Surge.png",
 };

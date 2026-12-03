@@ -86,6 +86,10 @@
 .hand-detail a { display: block; color: #174e40; }
 .hand-actions { display: flex; justify-content: center; gap: 16px; margin: 16px 0; }
 .hand-actions button { min-width: 100px; }
+.hand-actions .use-card:not(:disabled) { background: #15803d; color: #fff; }
+.hand-actions .use-card:hover:not(:disabled) { background: #166534; }
+
+
 .hand-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .cards.hand-rail { display: flex; flex: 1; min-width: 0; gap: 16px; overflow-x: auto; padding: 8px 4px 16px; }
 .hand-rail .card { flex: 0 0 220px; width: 220px; height: 340px; padding: 0; border: 0; background: transparent; }
@@ -109,8 +113,10 @@
 .result > button { flex-shrink: 0; }
 @media (max-width: 650px) { .result { flex-direction: column; align-items: stretch; gap: 16px; } }
 .hand-actions { flex-wrap: wrap; }
-.hand-actions .end-turn { background: #8cce77; color: #173c31; border: 2px solid #39752b; }
-.hand-actions .end-turn:hover:not(:disabled) { background: #a1dd8e; }
+.hand-actions .end-turn { background: #facc15; color: #422006; border: 2px solid #a16207; }
+.hand-actions .end-turn:hover:not(:disabled) { background: #eab308; }
+
+
 .hand-actions .end-turn:disabled { background: #e2e8e2; color: #53675d; border-color: #a7b6ad; }
 .restart-level { font-weight: 700; }
 .arena { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; }
@@ -149,3 +155,26 @@
 @keyframes card-return { to { transform: translate(0, 0); } }
 .hand-drag-preview h3 { height: 44px; flex-shrink: 0; margin: 0; font-size: 15px; line-height: 22px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .hand-drag-preview[data-returning="true"] { animation: none; transform: translate(0, 0) !important; } }
+
+.game-qr {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+  width: 180px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #9bb7a4;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 20px rgb(15 40 32 / 18%);
+}
+.game-qr details { padding: 0; }
+.game-qr summary { font-size: 13px; line-height: 1.4; }
+.game-qr img { display: block; width: 100%; height: auto; margin-top: 8px; }
+@media (max-width: 1500px) {
+  main { padding-bottom: 240px; }
+}
+@media (max-width: 650px) {
+  .game-qr { right: 8px; bottom: 8px; width: 140px; padding: 8px; }
+}

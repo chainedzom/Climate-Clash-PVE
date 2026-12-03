@@ -857,3 +857,15 @@
 - Added mapping and file-existence assertions in tests/artwork.test.tsx; updated README.md and Stages.md. Preserved other working changes. No card designs, balance values or rules changed.
 - Validation: all 10 artwork tests passed; ESLint and TypeScript/Vite production build passed. No browser visual inspection or deployment. All newly supplied Level3 images are referenced.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-03 — Change battle action button colors
+- Added a use-card class in src/app/Hand.tsx. Updated src/app/styles.css so End Turn uses yellow with dark text and Use uses green with white text; hover shades deepen and disabled controls remain gray. Existing focus indicators and behavior remain unchanged.
+- Updated README.md and Stages.md. Colors are implementation choices for this requested prototype adjustment; no game rules or card designs changed.
+- Validation: all 10 Hand and battleUi tests passed; ESLint and TypeScript/Vite production build passed. No browser visual inspection or deployment. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-03 — Add persistent game QR panel
+- Copied the user-supplied original PNG to public/climate-clash-qr.png. Added a fixed, collapsible lower-right panel in src/app/App.tsx with centralized English/Chinese prompt and image alt text in i18n.ts. QR remains available on all pages and during battle without resetting state.
+- Added responsive panel styling and bottom spacing in styles.css; widths of 180px/140px are provisional layout choices. Preserved existing working changes. Updated README.md and Stages.md; no game rules or card designs changed.
+- Validation: the new gameQr UI test passed, including file existence, navigation into battle and language switching; ESLint and TypeScript/Vite production build passed. No browser visual inspection, physical scan verification or deployment. No unfinished implementation work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
