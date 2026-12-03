@@ -534,3 +534,12 @@
 - Validation: All 24 relevant UI tests passed, including 15 gesture tests. Coverage includes release boundary, unrelated pointers, duplicate release, release-coordinate accuracy, crossing then retreating, cancellation beyond the threshold and engine rejection without mutation. ESLint and TypeScript/production build passed. No new real-browser or phone gesture validation; no deployment. Full suite was not rerun; previously recorded unrelated artwork/assertion failures remain outside scope.
 - Remaining: No unfinished implementation in scope; real phone acceptance remains pending.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-02 — Hide instance identifier in selected hand details
+- Request: Remove the instance section from selected-card details in battle.
+- Files: src/app/Hand.tsx; README.md; Stages.md; Agent_Usage_Log.md.
+- Changes: Removed the visible instance identifier line from hand details. Preserved internal identity, selection, accessibility labels and card operations. No rule or card-design changes.
+- Validation: All 18 targeted Hand and drag tests passed; ESLint, TypeScript and production build passed. No browser visual check or deployment.
+- Remaining: None in scope.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
