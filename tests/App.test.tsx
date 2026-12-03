@@ -6,6 +6,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import App from "../src/app/App";
 import { enemyActions } from "../src/game/enemies/EnemyIntentManager";
 import { level01 } from "../src/game/levels/level01";
+import { levels } from "../src/game/levels/catalog";
 const currentLevel = structuredClone(level01);
 const campaignName = "Find Another Way";
 const campaignNameZh = "另辟蹊径";
@@ -149,14 +150,14 @@ it("switches all battle text and past logs without losing battle progress", () =
   );
   fireEvent.click(campaign.getByRole("button"));
   const detail = within(screen.getByRole("region", { name: "Card details" }));
-  expect(detail.getByText("When one approach cannot solve an environmental problem, try reducing demand, reusing resources, or choosing a lower-impact alternative. Effective solutions prevent pollution rather than simply moving it elsewhere.")).toBeInTheDocument();
+  expect(detail.getByText("You've learned enough about environmental strategies—now it's time to FIND ANOTHER WAY! (Appears only when the deck is empty.)")).toBeInTheDocument();
   expect(detail.queryByRole("link")).not.toBeInTheDocument();
   fireEvent.change(screen.getByRole("combobox", { name: "Language" }), {
     target: { value: "zh-CN" },
   });
   expect(campaign.getByRole("heading", { name: campaignNameZh })).toBeInTheDocument();
-  expect(detail.getByText("立即增加 3 EP。")).toBeInTheDocument();
-  expect(detail.getByText("当一种方法无法解决环境问题时，可以尝试减少需求、重复利用资源，或选择环境影响更小的替代方案。有效的解决方案应预防污染，而非仅将污染转移到别处。")).toBeInTheDocument();
+  expect(detail.getByText("立即增加 5 EP。")).toBeInTheDocument();
+  expect(detail.getByText("你已经了解了足够多的环境措施，你现在可以另辟蹊径了！（仅在牌堆空时出现）")).toBeInTheDocument();
   fireEvent.change(screen.getByRole("combobox", { name: "语言" }), {
     target: { value: "en" },
   });
@@ -169,7 +170,7 @@ it("switches all battle text and past logs without losing battle progress", () =
   });
   expect(document.documentElement.lang).toBe("zh-CN");
   expect(screen.getByText("回合 2 / 5")).toBeInTheDocument();
-  expect(screen.getByText("83")).toBeInTheDocument();
+  expect(screen.getByText("85")).toBeInTheDocument();
   expect(screen.getByRole("list", { name: /卡图/ })).toBeEmptyDOMElement();
   expect(screen.getByText("占位行为：EP −30")).toBeInTheDocument();
   fireEvent.click(screen.getByText("战斗记录"));
@@ -237,7 +238,7 @@ it("browses visible descriptions, remembers selection, and returns to menu", () 
   for (let id = 1; id <= 4; id++) {
     fireEvent.click(screen.getByRole("button", { name: new RegExp(`^Level ${id} `) }));
     expect(screen.getByRole("heading", { name: ["Campus", "City", "Ocean", "Level under development...", "Placeholder 5"][id - 1] })).toBeInTheDocument();
-    expect(screen.getByText(new RegExp(id === 1 ? "^The bell rings" : `^Level ${id} description placeholder`))).toBeInTheDocument();
+    expect(screen.getByText(levels[id - 1].description.en.replace(/\s+/g, " ").trim())).toBeInTheDocument();
     const start = screen.getByRole("button", { name: "Start Game" });
     if (id > 3) {
       expect(start).toBeDisabled();
@@ -246,7 +247,7 @@ it("browses visible descriptions, remembers selection, and returns to menu", () 
     } else expect(start).toBeEnabled();
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "zh-CN" } });
     expect(screen.getByRole("heading", { name: ["校园", "城市", "海洋", "关卡待开发...", "占位主题 5"][id - 1] })).toBeInTheDocument();
-    expect(screen.getByText(new RegExp(id === 1 ? "^铃声响起" : `^关卡 ${id} 介绍占位文字`))).toBeInTheDocument();
+    expect(screen.getByText(levels[id - 1].description["zh-CN"].replace(/\s+/g, " ").trim())).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "返回关卡选择" }));
     expect(screen.getByRole("button", { name: new RegExp(`^关卡 ${id} `) })).toHaveAttribute("aria-current", "true");
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "en" } });
@@ -316,7 +317,7 @@ it("separates availability from descriptions and localizes level illustrations",
   for (let id = 1; id <= 4; id++) {
     fireEvent.click(screen.getByRole("button", { name: new RegExp("^Level " + id + " ") }));
     const image = screen.getByRole("img", { name: /^Level illustration/ });
-    expect(image).toHaveAttribute("src", import.meta.env.BASE_URL + "levels/Level_0" + id + ".png");
+    expect(image).toHaveAttribute("src", import.meta.env.BASE_URL + "levels/Level_0" + id + (id <= 3 ? ".jpg" : ".png"));
     expect(screen.getByText(id <= 3 ? "Available" : "Coming Soon · Not implemented")).toHaveClass("level-availability");
     fireEvent.change(screen.getByRole("combobox", { name: "Language" }), { target: { value: "zh-CN" } });
     expect(screen.getByRole("img", { name: /^关卡插图/ })).toHaveAttribute("src", image.getAttribute("src"));
@@ -379,11 +380,11 @@ it("generates fallback cards through normal draws and shows played actions in th
   expect(screen.getAllByRole("heading", { name: "Find Another Way" })).toHaveLength(2);
   fireEvent.click(screen.getAllByRole("button", { name: /^Select card: Find Another Way/ })[0]);
   fireEvent.click(screen.getByRole("button", { name: "Use" }));
-  expect(screen.getByText("103")).toBeInTheDocument();
+  expect(screen.getByText("105")).toBeInTheDocument();
   expect(screen.getAllByRole("heading", { name: "Find Another Way" })).toHaveLength(1);
   fireEvent.click(screen.getAllByRole("button", { name: /^Select card: Walk to Class/ })[0]);
   fireEvent.click(screen.getByRole("button", { name: "Use" }));
-  expect(screen.getByText("130")).toBeInTheDocument();
+  expect(screen.getByText("132")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Discard pile" }));
   const dialog = screen.getByRole("dialog", { name: "Discard pile (1)" });
   expect(within(dialog).getByRole("heading", { name: "Walk to Class" })).toBeInTheDocument();

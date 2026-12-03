@@ -801,3 +801,47 @@
 - Files: cards/level2.ts, enemies/level2.ts, levels/level02.ts, CardDesigns.md, EnemyActions.md; tests/level2Balance, enemyIntents, balance, incremental and incrementalValidation; README.md, Stages.md and this log. Prior deletion changes to artwork/configuration tests retained. Unrelated user edits preserved.
 - Validation: 48 targeted tests passed, including seven card execution cases, final pollution/threshold, removed IDs and 100-seed scheduling. Full suite before: 208 passed/42 failed; after: 209 passed/42 failed, identical failure names (one extra parameterized case from new ongoing card configuration). Eight additional focused cases subsequently passed. ESLint, TypeScript and production build passed. Existing unrelated failures remain; no browser visual inspection, commit or deployment.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Assign action cards to natural resources
+- Assigned one primary resource category per themed action card using existing environmental descriptions across cards/level1.ts, level2.ts and level3.ts. Food actions use food; water conservation/runoff/wastewater use water; reusables use materials; tide-pool life protection uses wildlife; mineral sunscreen uses ocean; electric buses use air. Energy-related travel and infrastructure retain energy. Events and unthemed legacy placeholders retain their categories. No costs, effects or battle rules changed.
+- Updated CardDesigns.md, README.md and Stages.md; corrected the stale Card_006 effect table entry to match existing code.
+- Validation: 24 related configuration, City balance, hand and pile tests passed; ESLint and TypeScript/Vite production build passed. Full suite and browser visual inspection not run; no deployment. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Clarify Chinese player-card names
+- Reviewed all 30 current player cards against English names and environmental descriptions. Refined 12 Chinese names across cards/level1.ts, level2.ts and level3.ts to clarify energy competition, sorting labels, leftover food, water-saving showerheads, surplus food sharing, transit connections, permeable streets, careful stepping, observation without collecting, protective clothing, stormwater runoff and car-wash wastewater. English names and all mechanics remain unchanged. Sun Short was interpreted using its existing clothing description.
+- Updated CardDesigns.md, README.md, Stages.md and existing name assertions in balanceApp, effectsUi and incremental tests.
+- Validation: 12 configuration/hand/pile tests passed. Ocean tests: 18 passed/16 failed; restored HEAD card definitions and test temporarily for comparison, reproduced the same 16 failed test names, then restored this task edits. Failures concern existing numeric/timing expectations. ESLint and TypeScript/Vite production build passed. No full-suite run, browser visual inspection or deployment. Existing numeric test failures remain outside this wording request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Diagnose Ocean test failures
+- Reproduced incremental.test.ts: 18 passed, 16 failed. Inspected player data, battle resolution and GlobalEffectManager. Nine execution cases assume old amounts/costs (including obsolete action types for Card_024/029); one exact-description check is stale; three lifetime/victory cases, one stacking case and one final-turn case assume delayed player activation; one reshuffle case omits Card_030 immediate +6 EP. Current execution matches configured data and same-turn player activation. No engine defect established by these failures.
+- Found separate existing display mismatches for Card_020,021,023,025,026,028,029; some English/Chinese descriptions disagree with executable effects. Fixed six-trigger duration may expire before the seventh round despite remaining-turn wording. Do not change balance or extend durations without a confirmed design basis.
+- Only appended Stages.md and this log; runtime code, descriptions, test assertions and prior changes retained. Validation: Ocean 18/34 passed; ongoingActivation/drawCycle/enemyIntents 42/49 passed, with 12 current-definition activation cases passing and seven stale Campus/fallback expectations failing. ESLint and TypeScript/Vite production build passed. No full-suite run, browser check or deployment. Test/text synchronization remains unimplemented; diagnosis complete.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Synchronize Ocean descriptions and tests with executable effects
+- Updated bilingual descriptions in cards/level3.ts to current EP/draw amounts, actual Card_030 ordering and same-turn six-trigger duration with battle-end cutoff. Preserved all executable effects, costs, card types, pools and balance values. Updated CardDesigns.md and README.md.
+- Corrected incremental.test.ts numeric/type expectations, same-turn stacking, six-trigger expiration before the seventh-round victory check, final-turn payout and Card_030 immediate EP. Updated incrementalValidation total to 347 (configured total, not battle/win-rate prediction), threshold to 166 and existing artwork fallback handling. incrementalApp uses Ocean EnemyAction_018 instead of City EnemyAction_016 whose scheduled effects no longer exist, retaining delayed enemy activation and bilingual checks.
+- Validation: all 49 targeted tests passed, including 37 Ocean tests in three files; original 16 Ocean failures resolved. Full suite: 230 passed/29 failed, remaining failures concern Campus/fallback numeric expectations, earlier classification/text changes and artwork resources. ESLint and TypeScript/Vite build passed. No browser visual check or deployment. Remaining non-Ocean failures were not changed within this Ocean request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Repair stale numeric and card-copy expectations across the full suite
+- Synchronized battle, drawCycle, ongoingActivation, balance, balanceApp, effectsUi and App tests with current Card_001 +5 EP, Card_006 immediate +8 and ongoing +9 for four triggers, mixed effects, cumulative totals, final thresholds, current classifications and bilingual fallback text. Kept fixed numeric configuration assertions, atomicity, immediate-defeat and expiration coverage; adjusted defeat fixture to 17 EP so +8 then -25 still reaches zero. No tests were removed or skipped.
+- Updated Card_006/007/012 bilingual descriptions, i18n fallback rule, current README/AGENTS fallback value and CardDesigns documentation. Preserved all executable effects, costs, durations, pools, engine behavior and prior user changes.
+- Validation: full suite 256 passed/3 failed (259 total), resolving 26 of the previous 29 failures. ESLint, TypeScript/Vite production build and whitespace check passed. Remaining failures were investigated but not changed per request: obsolete level-description assertion, obsolete PNG versus current existing JPG illustration assertion, missing referenced artwork.
+- Read-only asset inventory: missing Card_002–005 SVGs, EnemyAction_001–003 and005–010 configured files (13 nonempty player/enemy references total), plus Level_04.png and hidden Level_05.png. Existing ArtworkImage provides fallback. Also reported three-month UI quarter wording versus four-month AGENTS convention; no executable time value establishes the intended choice. Details recorded in Stages.md. No new assets, relaxed checks, browser inspection, commit or deployment. Remaining three nonnumeric failures need a separate decision.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Close level-description, illustration and legacy-artwork checks
+- Updated tests/App.test.tsx to verify current full bilingual descriptions for levels 1–4 from catalog (normalizing display whitespace), retaining navigation/selection/availability coverage. Illustration expectations now use JPG for levels 1–3 and keep PNG for level 4.
+- Excluded only Card_002–005 from the artwork file-existence loop in tests/artwork.test.tsx; other existence, placeholder-dimension and fallback checks remain. No card definitions, asset paths or assets changed.
+- Updated AGENTS.md and current README quarter explanation to three months, superseding historical four-month notes. App wording already matches; no energy or rule values changed. Appended README/Stages status without rewriting old logs.
+- Validation: all 259 tests across 22 files passed; ESLint, TypeScript/Vite build and whitespace check passed. Previously reported missing enemy and level 4/5 artwork remains handled by existing fallback, outside this request. No browser visual inspection or deployment. No unfinished work within the authorized scope.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.

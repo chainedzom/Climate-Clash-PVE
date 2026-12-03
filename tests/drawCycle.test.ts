@@ -72,7 +72,7 @@ describe("draw, discard and Find Another Way rules", () => {
     const generated = state.player.hand.slice(3);
     expect(generated).toHaveLength(3);
     for (const card of generated) state = ok(playCard(state, card.instanceId, rng));
-    expect(state.ep).toBe(109);
+    expect(state.ep).toBe(115);
     state = ok(playCard(state, "card-0", rng));
     state = ok(endTurn(state, rng));
     const all = [...state.player.hand, ...state.player.drawPile, ...state.player.discardPile];
@@ -109,13 +109,13 @@ describe("draw, discard and Find Another Way rules", () => {
   });
   it("registers Card_001 only as a shared generated event and removes it after immediate EP", () => {
     expect(cards.Card_001).toMatchObject({ name: { en: "Find Another Way", "zh-CN": "另辟蹊径" }, cost: 0, cardType: "event", removeAfterUse: true,
-      environmentalDescription: { "zh-CN": "当一种方法无法解决环境问题时，可以尝试减少需求、重复利用资源，或选择环境影响更小的替代方案。有效的解决方案应预防污染，而非仅将污染转移到别处。" } });
+      environmentalDescription: { "zh-CN": "你已经了解了足够多的环境措施，你现在可以另辟蹊径了！（仅在牌堆空时出现）" } });
     for (const pool of Object.values(stagePools)) expect(pool.cardIds).not.toContain("Card_001");
     const state = setup();
     state.player.hand = [instance("Card_001", "fallback")];
     state.player.energy = 0;
     const next = ok(playCard(state, "fallback", rng));
-    expect(next.ep).toBe(103);
+    expect(next.ep).toBe(105);
     expect(next.player.energy).toBe(0);
     expect(next.player.hand).toEqual([]);
     expect(next.player.discardPile).toEqual([]);
@@ -125,11 +125,11 @@ describe("draw, discard and Find Another Way rules", () => {
   it("checks the final threshold after playing fallback and does not draw after the final round", () => {
     let state = setup();
     state.level.maxRounds = 1;
-    state.level.EPThreshold = 103;
+    state.level.EPThreshold = 105;
     state.player.hand = [instance("Card_001", "fallback")];
     state = ok(playCard(state, "fallback", rng));
     state = ok(endTurn(state, rng));
-    expect([state.ep, state.result, state.player.hand.length]).toEqual([103, "victory", 0]);
+    expect([state.ep, state.result, state.player.hand.length]).toEqual([105, "victory", 0]);
     expect(endTurn(state).success).toBe(false);
     expect(playCard(state, "fallback").success).toBe(false);
   });

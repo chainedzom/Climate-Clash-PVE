@@ -30,7 +30,7 @@ export const level2Cards: CardDefinition[] = [
     id: "Card_014",
     name: {
       en: `Rescue Surplus Food`,
-      "zh-CN": `救助剩余食物`
+      "zh-CN": `分享富余食物`
     },
     description: {
       en: `Gain 3 EP after the enemy acts on each remaining turn, including this turn.`,
@@ -66,7 +66,7 @@ export const level2Cards: CardDefinition[] = [
       "zh-CN": `修复漏水，将喷头对准植物而非路面。仅在需要时浇水，可以节约淡水并减少不必要的径流。`
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "water",
     cost: 3,
     effects: [
       {
@@ -90,7 +90,7 @@ export const level2Cards: CardDefinition[] = [
       "zh-CN": `持续重复使用袋子、杯子和容器，减少选择一次性用品。延长使用时间可以减少垃圾，以及制造替代用品所需的资源。`
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "materials",
     cost: 3,
     effects: [
       {
@@ -132,7 +132,7 @@ export const level2Cards: CardDefinition[] = [
     id: "Card_018",
     name: {
       en: `Connect the City`,
-      "zh-CN": `连接城市`
+      "zh-CN": `完善公交衔接`
     },
     description: {
       en: `Immediately gain 20 EP. Gain 3 EP after the enemy acts on each remaining turn, including this turn.`,
@@ -161,7 +161,7 @@ export const level2Cards: CardDefinition[] = [
     id: "Card_019",
     name: {
       en: `Streets Soak Up Rain`,
-      "zh-CN": `让街道吸收雨水`
+      "zh-CN": `建设透水街道`
     },
     description: {
       en: `Immediately gain 7 EP. Draw 1 card.`,
@@ -172,7 +172,7 @@ export const level2Cards: CardDefinition[] = [
       "zh-CN": `雨水花园和透水地面有助于雨水渗入土壤，减少将油污、垃圾和其他污染物带入水道的径流。`
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "water",
     cost: 1,
     effects: [
       {

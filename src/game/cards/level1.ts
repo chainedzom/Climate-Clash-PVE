@@ -5,11 +5,11 @@ export const level1Cards: CardDefinition[] = [
     id: "Card_006",
     name: {
       en: `Resident Hall Competition`,
-      "zh-CN": `宿舍竞赛`,
+      "zh-CN": `宿舍节能竞赛`,
     },
     description: {
-      en: `Immediately gain 6 EP. Gain 10 EP after the enemy acts.`,
-      "zh-CN": `立即获得 8 EP。每回合在敌人行动后获得 9 EP。`,
+      en: `Immediately gain 8 EP. Gain 9 EP after the enemy acts each turn, starting this turn, for up to 4 triggers or until battle ends.`,
+      "zh-CN": `立即获得 8 EP。从本回合起，每回合在敌人行动后获得 9 EP，最多触发 4 次，战斗结束时停止。`,
     },
     environmentalDescription: {
       en: `Residence halls compete to save energy by switching off unused lights and appliances and conserving hot water. Small actions add up when everyone participates.`,
@@ -34,11 +34,11 @@ export const level1Cards: CardDefinition[] = [
     id: "Card_007",
     name: {
       en: `Label Trash`,
-      "zh-CN": `标注垃圾分类`,
+      "zh-CN": `设置垃圾分类标识`,
     },
     description: {
-      en: `Gain 4 EP after the enemy acts.`,
-      "zh-CN": `每回合在敌人行动后获得 4 EP。`,
+      en: `Gain 4 EP after the enemy acts each turn, starting this turn, for up to 4 triggers or until battle ends.`,
+      "zh-CN": `从本回合起，每回合在敌人行动后获得 4 EP，最多触发 4 次，战斗结束时停止。`,
     },
     environmentalDescription: {
       en: `Clear labels and pictures help people sort waste correctly. Following campus sorting guidelines reduces contamination and supports effective recycling and food-scrap processing.`,
@@ -59,7 +59,7 @@ export const level1Cards: CardDefinition[] = [
     id: "Card_008",
     name: {
       en: `Reduce Plate Waste`,
-      "zh-CN": `减少餐盘浪费`,
+      "zh-CN": `减少剩餐浪费`,
     },
     description: {
       en: `Immediately gain 18 EP.`,
@@ -70,7 +70,7 @@ export const level1Cards: CardDefinition[] = [
       "zh-CN": `按自己的食量取餐，需要时再添。减少剩餐也能节约种植、加工和运输食物所需的水和能源。`,
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "food",
     cost: 2,
     effects: [
       {
@@ -83,7 +83,7 @@ export const level1Cards: CardDefinition[] = [
     id: "Card_009",
     name: {
       en: `Trade Showerheads`,
-      "zh-CN": `更换淋浴喷头`,
+      "zh-CN": `换用节水喷头`,
     },
     description: {
       en: `Immediately gain 20 EP.`,
@@ -94,7 +94,7 @@ export const level1Cards: CardDefinition[] = [
       "zh-CN": `节水型淋浴喷头可减少使用时的水流量。减少热水用量既能节约用水，也能节省加热热水所需的能源。`,
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "water",
     cost: 2,
     effects: [
       {
@@ -158,15 +158,15 @@ export const level1Cards: CardDefinition[] = [
       "zh-CN": `公交电动化`,
     },
     description: {
-      en: `Immediately gain 10 EP. Gain 3 EP after the enemy acts.`,
-      "zh-CN": `立即获得 10 EP。每回合在敌人行动后获得 3 EP。`,
+      en: `Immediately gain 10 EP. Gain 3 EP after the enemy acts each turn, starting this turn, for up to 4 triggers or until battle ends.`,
+      "zh-CN": `立即获得 10 EP。从本回合起，每回合在敌人行动后获得 3 EP，最多触发 4 次，战斗结束时停止。`,
     },
     environmentalDescription: {
       en: `Electric buses produce no tailpipe emissions, helping improve air quality along campus roads. Shared public transport also reduces the number of vehicles needed for travel.`,
       "zh-CN": `电动公交车不产生尾气排放，有助于改善校园道路沿线的空气质量。共享公共交通还能减少出行所需的车辆数量。`,
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "air",
     cost: 2,
     effects: [
       {
@@ -195,7 +195,7 @@ export const level1Cards: CardDefinition[] = [
       "zh-CN": `分享实用食谱，帮助学生自己做饭并利用已有食材。合理规划份量，并在条件允许时在家烹饪，可以减少食物浪费和对单独配送餐食的依赖。`,
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "food",
     cost: 1,
     effects: [
       {

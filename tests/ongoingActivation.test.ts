@@ -32,11 +32,11 @@ it.each(ongoingCards)("activates $id immediately and preserves its EP amount and
   }
 });
 it("counts final-round ongoing recovery before checking victory", () => {
-  const state = setup("Card_006", 1); state.level.EPThreshold = 112;
+  const state = setup("Card_006", 1); state.level.EPThreshold = 117;
   const played = ok(playCard(state, state.player.hand[0].instanceId, rng));
-  expect(played.ep).toBe(100);
+  expect(played.ep).toBe(108);
   const finished = ok(endTurn(played, rng));
-  expect(finished).toMatchObject({ ep: 112, result: "victory" });
+  expect(finished).toMatchObject({ ep: 117, result: "victory" });
   expect(finished.ongoingEffects[0].remaining).toBe(3);
   expect(endTurn(finished).success).toBe(false);
 });
@@ -45,19 +45,19 @@ it("stacks two played instances in the same round", () => {
   state = ok(playCard(state, state.player.hand[0].instanceId, rng));
   state = ok(playCard(state, state.player.hand[0].instanceId, rng));
   const next = ok(endTurn(state, rng));
-  expect(next.ep).toBe(124);
+  expect(next.ep).toBe(134);
   expect(next.ongoingEffects.map(effect => effect.remaining)).toEqual([3, 3]);
 });
 it("keeps enemy pollution delayed while player recovery starts this round", () => {
   let state = setup("Card_006", 10, ["EnemyAction_004"]);
   state = ok(playCard(state, state.player.hand[0].instanceId, rng));
   state = ok(endTurn(state, rng));
-  expect(state.ep).toBe(112);
+  expect(state.ep).toBe(117);
   expect(state.ongoingEffects.map(effect => [effect.source.kind, effect.startRound, effect.remaining])).toEqual([["card", 1, 3], ["enemy", 2, 4]]);
-  expect(ok(endTurn(state, rng)).ep).toBe(118);
+  expect(ok(endTurn(state, rng)).ep).toBe(120);
 });
 it("does not let same-turn recovery rescue immediate defeat", () => {
-  let state = setup("Card_006", 10, ["EnemyAction_008"]); state.ep = 25;
+  let state = setup("Card_006", 10, ["EnemyAction_008"]); state.ep = 17;
   state = ok(playCard(state, state.player.hand[0].instanceId, rng));
   const next = ok(endTurn(state, rng));
   expect(next).toMatchObject({ ep: 0, result: "defeat" });

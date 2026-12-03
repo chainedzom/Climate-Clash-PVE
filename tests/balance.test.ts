@@ -38,7 +38,7 @@ describe("approved stage balance", () => {
     const state = initializeBattle(level01, rng);
     expect([state.ep, state.player.energy, state.player.hand.length]).toEqual([100, 3, 3]);
     expect([level01.maxRounds, level01.EPThreshold]).toEqual([5, 100]);
-    expect(cards.Card_001.environmentalDescription.en).toContain("When one approach cannot solve an environmental problem");
+    expect(cards.Card_001.environmentalDescription.en).toContain("now it's time to FIND ANOTHER WAY!");
   });
   it.each(balanceCards)("applies cost, timing, lifetime and expiration for $id", (card) => {
     const state = setup(card.id);
@@ -48,23 +48,20 @@ describe("approved stage balance", () => {
     expect(state).toEqual(before);
     expect(played.player.energy).toBe(0);
     expect(playCard(played, state.player.hand[0].instanceId).success).toBe(false);
-    const effect = card.effects[0];
-    if (effect.type === "ep") {
-      expect(played.ep).toBe(100 + effect.amount);
-      expect(ok(endTurn(played, rng)).ep).toBe(played.ep + card.effects.reduce((sum, item) => sum + (item.type === "ongoing" ? item.amount : 0), 0));
-      expect(card.resourceCategory).toBe("energy");
-    } else if (effect.type === "ongoing") {
-      expect(played.ep).toBe(100);
-      expect(played.ongoingEffects[0].startRound).toBe(1);
-      expect(played.ongoingEffects[0].remaining).toBe(effect.duration);
-      for (let i = 1; i <= effect.duration; i++) {
-        played = ok(endTurn(played, rng));
-        expect(played.ep).toBe(100 + effect.amount * i);
-      }
-      expect(played.ongoingEffects).toEqual([]);
-      expect(played.player.activeEffects).toEqual([]);
-      expect(ok(endTurn(played, rng)).ep).toBe(played.ep);
+    const immediate = card.effects.reduce((sum, effect) => sum + (effect.type === "ep" ? effect.amount : 0), 0);
+    const ongoing = card.effects.filter(effect => effect.type === "ongoing");
+    expect(played.ep).toBe(100 + immediate);
+    expect(played.player.activeEffects).toHaveLength(card.cardType === "event" ? 1 : 0);
+    expect(played.player.discardPile).toHaveLength(card.cardType === "action" ? 1 : 0);
+    expect(played.ongoingEffects.map(effect => [effect.startRound, effect.remaining])).toEqual(ongoing.map(effect => [1, effect.duration]));
+    const duration = Math.max(1, ...ongoing.map(effect => effect.duration));
+    for (let turn = 1; turn <= duration; turn++) {
+      played = ok(endTurn(played, rng));
+      expect(played.ep).toBe(100 + immediate + ongoing.reduce((sum, effect) => sum + effect.amount * Math.min(turn, effect.duration), 0));
     }
+    expect(played.ongoingEffects).toEqual([]);
+    expect(played.player.activeEffects).toEqual([]);
+    expect(ok(endTurn(played, rng)).ep).toBe(played.ep);
     if (card.cost > 0) {
       state.player.energy = card.cost - 1;
       const snapshot = structuredClone(state);
@@ -91,9 +88,9 @@ describe("approved stage balance", () => {
     }
   });
   it("matches the approved balance table independently of the effect resolver", () => {
-    expect(balanceCards.map((card) => [card.cost, card.effects[0].type === "ongoing" ? card.effects[0].amount * card.effects[0].duration : card.effects[0].type === "ep" ? card.effects[0].amount : 0])).toEqual([
-      [3, 48], [1, 16], [2, 18], [2, 20], [3, 27], [3, 30], [2, 10],
-      [3, 50], [1, 15], [3, 30], [3, 32], [3, 18], [3, 20], [1, 7], [1, 0],
+    expect(balanceCards.map((card) => [card.cost, card.effects.reduce((sum, effect) => sum + (effect.type === "ongoing" ? effect.amount * effect.duration : effect.type === "ep" ? effect.amount : 0), 0)])).toEqual([
+      [3, 44], [1, 16], [2, 18], [2, 20], [3, 27], [3, 30], [2, 22],
+      [3, 50], [1, 15], [3, 30], [3, 32], [3, 38], [3, 35], [1, 7], [1, 0],
     ]);
     expect(balanceIntents.map((intent) => [intent.epLoss, intent.ongoingEffects?.[0]?.amount ?? 0, intent.ongoingEffects?.[0]?.duration ?? 0])).toEqual([
       [0, -6, 4], [0, -7, 4], [12, -3, 4], [15, -3, 4], [25, 0, 0], [55, 0, 0], [60, 0, 0],
@@ -122,16 +119,16 @@ describe("approved stage balance", () => {
     state = ok(endTurn(state, rng));
     state = ok(playCard(state, state.player.hand[0].instanceId, rng));
     state = ok(endTurn(state, rng));
-    expect(state.ep).toBe(136);
+    expect(state.ep).toBe(143);
     expect(state.ongoingEffects.map((effect) => effect.remaining)).toEqual([2, 3]);
     state = ok(endTurn(state, rng));
     state = ok(endTurn(state, rng));
     expect(state.player.activeEffects).toHaveLength(1);
     state = ok(endTurn(state, rng));
-    expect(state.ep).toBe(196);
+    expect(state.ep).toBe(188);
     expect(state.player.activeEffects).toHaveLength(0);
     state = ok(endTurn(state, rng));
-    expect(state.ep).toBe(196);
+    expect(state.ep).toBe(188);
     expect(state.player.activeEffects).toEqual([]);
   });
   it("checks defeat after each reduction before later recovery", () => {
@@ -151,11 +148,11 @@ describe("approved stage balance", () => {
   it("resolves final scheduled EP before threshold and grants no future benefits", () => {
     let state = setup("Card_006");
     state.level.maxRounds = 2;
-    state.level.EPThreshold = 124;
+    state.level.EPThreshold = 126;
     state = ok(playCard(state, state.player.hand[0].instanceId, rng));
     state = ok(endTurn(state, rng));
     state = ok(endTurn(state, rng));
-    expect([state.ep, state.result]).toEqual([124, "victory"]);
+    expect([state.ep, state.result]).toEqual([126, "victory"]);
     expect(state.ongoingEffects[0].remaining).toBe(2);
     expect(endTurn(state).success).toBe(false);
     const final = setup("Card_006");
@@ -175,13 +172,13 @@ it("provides bilingual environmental descriptions for every balance intent", () 
   }
 });
 
-it("matches every Campus component and keeps all action categories as energy", () => {
+it("matches every Campus component and its primary resource category", () => {
   expect(campusCardIds.map((id) => {
     const card = cards[id];
-    if (card.cardType === "action") expect(card.resourceCategory).toBe("energy");
+    expect(card.resourceCategory).toBe([null, null, "food", "water", "energy", "energy", "air", "food"][campusCardIds.indexOf(id)]);
     return [card.cost, card.cardType, card.effects];
   })).toEqual([
-    [3, "event", [{ type: "ongoing", amount: 12, duration: 4 }]],
+    [3, "event", [{ type: "ep", amount: 8 }, { type: "ongoing", amount: 9, duration: 4 }]],
     [1, "event", [{ type: "ongoing", amount: 4, duration: 4 }]],
     [2, "action", [{ type: "ep", amount: 18 }]],
     [2, "action", [{ type: "ep", amount: 20 }]],
@@ -200,7 +197,7 @@ it("settles the Campus sequence with same-turn ongoing activation", () => {
     state.player.hand = ids.map((definitionId) => ({ definitionId, instanceId: "example-" + definitionId }));
     for (const card of [...state.player.hand]) state = ok(playCard(state, card.instanceId, rng));
     state = ok(endTurn(state, rng));
-    expect(state.ep).toBe([112, 134, 155, 160, 111][index]);
+    expect(state.ep).toBe([117, 136, 154, 156, 107][index]);
   });
   expect(state.result).toBe("victory");
 });
