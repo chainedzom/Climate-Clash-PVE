@@ -634,3 +634,32 @@
 - Validation: All 10 Hand/PileDialog tests passed; ESLint and TypeScript/production build passed. No new tests needed for formatting-only changes; no browser check or deployment.
 - Remaining: None in scope.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Level 1 balance configuration
+- Request: apply the supplied player-card and enemy-intent values to Level 1; retain energy for every action category.
+- Changes: mapped P01–P07 to Card_006–012, added placeholder Card_027 for P08, and mapped E01–E07 to EnemyAction_004–010. Preserved existing names, user-authored reference text, other level pools, draw/recycle rules and per-instance resolution. Updated bilingual descriptions, CardDesigns.md, enemy documentation, README.md, Stages.md and relevant tests.
+- Validation: 206/212 tests passed. All six remaining failures reproduced with pre-update card/intent definitions: stale Level 4 text, illustration/resource expectations, and old Level 2/3 initial-hand expectations. Added full Campus component assertions and a deterministic document example ending at 104 EP. ESLint and production build including TypeScript passed. No browser visual inspection or deployment.
+- Remaining: actual balance/win-rate evaluation and existing unrelated test failures.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Campus environmental description copy
+- Applied the seven user-supplied English card paragraphs to Card_006–012 references and four attacker paragraphs to EnemyAction_005–008 context. Added Simplified Chinese translations and preserved all numerical descriptions, costs, categories and mechanics.
+- Updated CardDesigns.md, EnemyActions.md, README.md, Stages.md and the existing context UI assertion.
+- Validation: 49 relevant tests passed; ESLint and production build including TypeScript passed. No browser visual inspection or deployment. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — City environmental description copy
+- Applied seven user-supplied English paragraphs to Card_013–019 references and five to EnemyAction_011–015 context. Added Simplified Chinese translations, preserving numerical descriptions, costs, energy classifications, pools and rules.
+- Updated CardDesigns.md, EnemyActions.md, README.md and Stages.md.
+- Validation: all 49 relevant tests passed; ESLint and production build including TypeScript passed. No browser visual inspection or deployment. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Ocean and fallback card environmental copy
+- Applied eight supplied English card paragraphs to Card_020–026 and Card_001 references, and five enemy paragraphs to EnemyAction_018–022 existing environmentalDescription fields. Added Simplified Chinese translations. Preserved numerical effects, costs, energy categories, pools and mechanics.
+- Updated CardDesigns.md, EnemyActions.md, README.md, Stages.md and the Card_001 reference assertion. Report figures, dates and named projects were transcribed from user-supplied text without independent verification or invented source links.
+- Validation: all 85 relevant tests passed; ESLint and production build including TypeScript passed. No browser visual inspection or deployment. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.

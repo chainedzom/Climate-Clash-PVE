@@ -354,13 +354,13 @@ it("renders intent context as separate bilingual body paragraphs without resetti
     expect(first.tagName).toBe("P");
     expect(first).toHaveClass("intent-context");
     expect(first.nextElementSibling).toHaveTextContent("Second context paragraph.");
-    expect(first.nextElementSibling?.nextElementSibling).toHaveTextContent("Immediately lose 9 EP.");
+    expect(first.nextElementSibling?.nextElementSibling).toHaveTextContent("From the next turn until the battle ends, lose 6 EP after the enemy acts.");
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "zh-CN" } });
     expect(screen.getByText("第一段背景。").nextElementSibling).toHaveTextContent("第二段背景。");
     expect(screen.getByText("回合 1 / 5")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /结束回合/ }));
     expect(screen.queryByText("第一段背景。")).not.toBeInTheDocument();
-    expect(screen.getByText("独自开车完成一次通勤。")).toBeInTheDocument();
+    expect(screen.getByText("独自驾车意味着车辆的燃油消耗和排放由一名出行者承担。在相近的行程中，拼车通常能降低人均排放。")).toBeInTheDocument();
   } finally {
     intent.context = original;
   }
@@ -382,7 +382,7 @@ it("generates fallback cards through normal draws and shows played actions in th
   expect(screen.getAllByRole("heading", { name: "Find Another Way" })).toHaveLength(1);
   fireEvent.click(screen.getAllByRole("button", { name: /^Select card: Walk to Class/ })[0]);
   fireEvent.click(screen.getByRole("button", { name: "Use" }));
-  expect(screen.getByText("107")).toBeInTheDocument();
+  expect(screen.getByText("130")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Discard pile" }));
   const dialog = screen.getByRole("dialog", { name: "Discard pile (1)" });
   expect(within(dialog).getByRole("heading", { name: "Walk to Class" })).toBeInTheDocument();

@@ -18,8 +18,8 @@ export const cards: Record<string, CardDefinition> = {
     effects: [{ type: "ep", amount: 3 }],
     removeAfterUse: true,
     references: {
-      en: ``,
-      "zh-CN": ``
+      en: `When one approach cannot solve an environmental problem, try reducing demand, reusing resources, or choosing a lower-impact alternative. Effective solutions prevent pollution rather than simply moving it elsewhere.`,
+      "zh-CN": `当一种方法无法解决环境问题时，可以尝试减少需求、重复利用资源，或选择环境影响更小的替代方案。有效的解决方案应预防污染，而非仅将污染转移到别处。`
     },
   },
   // Classifications for Card_002–005 are temporary until their themes are defined.

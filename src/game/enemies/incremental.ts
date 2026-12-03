@@ -69,8 +69,8 @@ export const incrementalIntents: EnemyIntent[] = [
       "zh-CN": "立即损失 10 EP。"
     },
     "environmentalDescription": {
-      "en": "Rain carries oil from roads into the ocean, harming water quality and nearby coastal habitats.",
-      "zh-CN": "雨水将道路油污带入海洋，损害水质和附近沿岸栖息地。"
+      "en": "Rainwater can wash oil and other vehicle fluids from roads into storm drains and coastal waters. Repairing leaks and disposing of used oil properly helps prevent this pollution.",
+      "zh-CN": "雨水可能将道路上的油污和其他车辆液体冲入雨水排水系统及沿海水域。修复泄漏并妥善处理废油，有助于防止这类污染。"
     },
     "epLoss": 10,
     "references": []
@@ -88,8 +88,8 @@ export const incrementalIntents: EnemyIntent[] = [
       "zh-CN": "从下一回合起，连续 3 回合在敌人行动后损失 5 EP。"
     },
     "environmentalDescription": {
-      "en": "Discarded plastic reaches the ocean and may break into smaller fragments that marine animals can swallow.",
-      "zh-CN": "丢弃的塑料进入海洋后可能碎裂为海洋动物能够吞食的小碎片。"
+      "en": "Discarded plastic can break into smaller fragments that marine animals may swallow. San Diego County’s 2025 Marine Debris Report found that plastic fragments represented 25% of categorized cleanup items, making them the most frequently recorded trash category.",
+      "zh-CN": "被丢弃的塑料可能碎裂成更小的碎片，被海洋动物吞食。圣迭戈县《2025年海洋垃圾报告》发现，塑料碎片占已分类清理物品的25%，是记录次数最多的垃圾类别。"
     },
     "epLoss": 0,
     "references": [],
@@ -113,8 +113,8 @@ export const incrementalIntents: EnemyIntent[] = [
       "zh-CN": "立即损失 9 EP。"
     },
     "environmentalDescription": {
-      "en": "Stepping on small marine creatures damages vulnerable tide-pool habitats.",
-      "zh-CN": "踩踏小型海洋生物会破坏脆弱的潮池栖息地。"
+      "en": "Walking across tide-pool organisms can crush small animals and damage algae that provide food and shelter. Repeated disturbance adds pressure to an already fragile habitat.",
+      "zh-CN": "踩过潮池生物可能压伤小动物，并破坏提供食物和庇护的藻类。反复干扰会给本已脆弱的栖息地增加压力。"
     },
     "epLoss": 9,
     "references": []
@@ -132,8 +132,8 @@ export const incrementalIntents: EnemyIntent[] = [
       "zh-CN": "立即损失 10 EP。"
     },
     "environmentalDescription": {
-      "en": "Removing crabs and other marine animals disrupts tide-pool ecosystems and reduces local wildlife populations.",
-      "zh-CN": "带走螃蟹及其他海洋动物会干扰潮池生态系统，减少当地野生动物数量。"
+      "en": "Taking marine animals home removes them from the ecosystem they support. A January 2026 report described visitors bringing buckets and taking lobsters and crabs from La Jolla’s tide pools during extreme low tides. The report also documented people stepping on and crushing marine animals.",
+      "zh-CN": "将海洋动物带回家，会使它们离开自己所维系的生态系统。2026年1月的一篇报道描述了游客在极低潮时携带水桶，从拉霍亚潮池带走龙虾和螃蟹的情况。报道还记录了人们踩踏、压伤海洋动物的行为。"
     },
     "epLoss": 10,
     "references": []
@@ -151,8 +151,8 @@ export const incrementalIntents: EnemyIntent[] = [
       "zh-CN": "立即损失 7 EP。"
     },
     "environmentalDescription": {
-      "en": "Some sunscreen ingredients wash into coastal waters and may harm marine life.",
-      "zh-CN": "部分防晒成分被冲入近岸水域后可能损害海洋生物。"
+      "en": "Some sunscreen ingredients can wash into coastal waters and harm aquatic organisms under certain conditions. Sun-protective clothing and shade can help reduce this exposure while remaining part of a complete sun-protection routine.",
+      "zh-CN": "某些防晒成分可能被冲入沿海水域，并在特定条件下伤害水生生物。防晒衣物和遮阴可以作为完整防晒措施的一部分，帮助减少这类暴露。"
     },
     "epLoss": 7,
     "references": []

@@ -19,7 +19,7 @@ function setup(id: string) {
 }
 describe("approved stage balance", () => {
   it("registers isolated Campus and City pools and opens City", () => {
-    expect(campusCardIds).toHaveLength(7);
+    expect(campusCardIds).toHaveLength(8);
     expect(cityCardIds).toHaveLength(7);
     expect(campusIntentIds).toHaveLength(7);
     expect(cityIntentIds).toHaveLength(7);
@@ -34,7 +34,7 @@ describe("approved stage balance", () => {
     const state = initializeBattle(level01, rng);
     expect([state.ep, state.player.energy, state.player.hand.length]).toEqual([100, 3, 3]);
     expect([level01.maxRounds, level01.EPThreshold]).toEqual([5, 100]);
-    expect(cards.Card_001.references).toEqual({ en: "", "zh-CN": "" });
+    expect(cards.Card_001.references.en).toContain("When one approach cannot solve an environmental problem");
   });
   it.each(balanceCards)("applies cost, timing, lifetime and expiration for $id", (card) => {
     const state = setup(card.id);
@@ -89,22 +89,22 @@ describe("approved stage balance", () => {
   });
   it("matches the approved balance table independently of the effect resolver", () => {
     expect(balanceCards.map((card) => [card.cost, card.effects[0].type === "ongoing" ? card.effects[0].amount * card.effects[0].duration : card.effects[0].type === "ep" ? card.effects[0].amount : 0])).toEqual([
-      [2, 15], [1, 9], [2, 12], [2, 13], [0, 4], [3, 28], [3, 24],
-      [1, 7], [2, 12], [1, 8], [0, 4], [1, 8], [3, 28], [3, 24],
+      [3, 48], [1, 16], [2, 18], [2, 20], [3, 27], [3, 30], [2, 10],
+      [1, 7], [2, 12], [1, 8], [0, 4], [1, 8], [3, 28], [3, 24], [1, 0],
     ]);
     expect(balanceIntents.map((intent) => [intent.epLoss, intent.ongoingEffects?.[0]?.amount ?? 0, intent.ongoingEffects?.[0]?.duration ?? 0])).toEqual([
-      [9, 0, 0], [10, 0, 0], [11, 0, 0], [8, 0, 0], [0, -5, 3], [0, -8, 3], [8, -7, 3],
+      [0, -6, 4], [0, -7, 4], [12, -3, 4], [15, -3, 4], [25, 0, 0], [55, 0, 0], [60, 0, 0],
       [8, 0, 0], [10, 0, 0], [0, -6, 2], [7, 0, 0], [8, 0, 0],
     ]);
   });
   it("includes delayed enemy damage in the final threshold check", () => {
     let state = setup("Card_010");
     state.level.maxRounds = 2;
-    state.level.EPThreshold = 95;
+    state.level.EPThreshold = 75;
     state.level.enemyActionSequence = ["EnemyAction_008"];
     state = ok(endTurn(state, rng));
     state = ok(endTurn(state, rng));
-    expect([state.ep, state.result]).toEqual([95, "victory"]);
+    expect([state.ep, state.result]).toEqual([75, "victory"]);
   });
   it("preserves carryover and clamps the City energy penalty", () => {
     const state = setup("Card_010");
@@ -119,13 +119,16 @@ describe("approved stage balance", () => {
     state = ok(endTurn(state, rng));
     state = ok(playCard(state, state.player.hand[0].instanceId, rng));
     state = ok(endTurn(state, rng));
-    expect(state.ep).toBe(105);
-    expect(state.ongoingEffects.map((effect) => effect.remaining)).toEqual([2, 3]);
+    expect(state.ep).toBe(112);
+    expect(state.ongoingEffects.map((effect) => effect.remaining)).toEqual([3, 4]);
     state = ok(endTurn(state, rng));
     state = ok(endTurn(state, rng));
+    expect(state.player.activeEffects).toHaveLength(2);
+    state = ok(endTurn(state, rng));
+    expect(state.ep).toBe(184);
     expect(state.player.activeEffects).toHaveLength(1);
     state = ok(endTurn(state, rng));
-    expect(state.ep).toBe(130);
+    expect(state.ep).toBe(196);
     expect(state.player.activeEffects).toEqual([]);
   });
   it("checks defeat after each reduction before later recovery", () => {
@@ -138,19 +141,19 @@ describe("approved stage balance", () => {
     const next = ok(endTurn(state, rng));
     expect([next.ep, next.result]).toEqual([0, "defeat"]);
     expect(next.ongoingEffects[1].remaining).toBe(3);
-    state.level.enemyActionSequence = ["EnemyAction_004"];
+    state.level.enemyActionSequence = ["EnemyAction_008"];
     state.modifiers.EPChangePerTurn = 100;
     expect(ok(endTurn(state, rng)).ep).toBe(0);
   });
   it("resolves final scheduled EP before threshold and grants no future benefits", () => {
     let state = setup("Card_006");
     state.level.maxRounds = 2;
-    state.level.EPThreshold = 105;
+    state.level.EPThreshold = 112;
     state = ok(playCard(state, state.player.hand[0].instanceId, rng));
     state = ok(endTurn(state, rng));
     state = ok(endTurn(state, rng));
-    expect([state.ep, state.result]).toEqual([105, "victory"]);
-    expect(state.ongoingEffects[0].remaining).toBe(2);
+    expect([state.ep, state.result]).toEqual([112, "victory"]);
+    expect(state.ongoingEffects[0].remaining).toBe(3);
     expect(endTurn(state).success).toBe(false);
     const final = setup("Card_006");
     final.level.maxRounds = 1;
@@ -167,4 +170,34 @@ it("provides bilingual context arrays for every balance intent", () => {
       expect(intent.context?.[language].every((paragraph) => paragraph.trim().length > 0)).toBe(true);
     }
   }
+});
+
+it("matches every Campus component and keeps all action categories as energy", () => {
+  expect(campusCardIds.map((id) => {
+    const card = cards[id];
+    if (card.cardType === "action") expect(card.resourceCategory).toBe("energy");
+    return [card.cost, card.cardType, card.effects];
+  })).toEqual([
+    [3, "event", [{ type: "ongoing", amount: 12, duration: 4 }]],
+    [1, "event", [{ type: "ongoing", amount: 4, duration: 4 }]],
+    [2, "action", [{ type: "ep", amount: 18 }]],
+    [2, "action", [{ type: "ep", amount: 20 }]],
+    [3, "action", [{ type: "ep", amount: 27 }]],
+    [3, "action", [{ type: "ep", amount: 30 }]],
+    [2, "action", [{ type: "ep", amount: 10 }, { type: "ongoing", amount: 3, duration: 4 }]],
+    [1, "action", [{ type: "draw", amount: 2 }]],
+  ]);
+});
+it("reproduces the document example with cards made available independently of draw order", () => {
+  let state = initializeBattle({ ...level01, hardHitRounds: undefined,
+    enemyActionSequence: ["EnemyAction_005", "EnemyAction_004", "EnemyAction_007", "EnemyAction_008", "EnemyAction_010"],
+  }, rng);
+  const turns = [["Card_006"], ["Card_007", "Card_012"], ["Card_011"], ["Card_010"], ["Card_009"]];
+  turns.forEach((ids, index) => {
+    state.player.hand = ids.map((definitionId) => ({ definitionId, instanceId: "example-" + definitionId }));
+    for (const card of [...state.player.hand]) state = ok(playCard(state, card.instanceId, rng));
+    state = ok(endTurn(state, rng));
+    expect(state.ep).toBe([100, 115, 136, 141, 104][index]);
+  });
+  expect(state.result).toBe("victory");
 });
