@@ -136,7 +136,7 @@ it("defaults to English, completes and restarts a battle", () => {
     fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
   expect(screen.getByRole("heading", { name: "Defeat" })).toBeInTheDocument();
   expect(screen.getByRole("button", { name: /End Turn/ })).toBeDisabled();
-  expect(screen.queryByRole("button", { name: "Restart" })).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Restart" })).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Restart level" }));
   fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Restart" }));
   expect(screen.getByText("Round 1 / 5")).toBeInTheDocument();

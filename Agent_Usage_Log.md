@@ -610,3 +610,11 @@
 - Validation: All 3 bilingual intent UI tests, ESLint, TypeScript and production build passed. No browser visual inspection or deployment.
 - Remaining: None in scope.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+## 2026-12-02 — Restart from defeat settlement
+- Request: Add Restart in the defeat settlement at the position corresponding to victory's Next Level, restarting the current level on click.
+- Files: src/app/App.tsx; tests/nextLevel.test.tsx; tests/battleUi.test.tsx; tests/App.test.tsx; README.md; Stages.md; Agent_Usage_Log.md.
+- Changes: Reuse the existing start function directly from a defeat-only bilingual Restart button, sharing the existing settlement layout. This resets the current battle and errors, remounts the hand, scrolls to top and preserves language. The bottom Restart level entry retains its confirmation dialog. No rule, card design, dependency or deployment changes.
+- Validation: 27/29 relevant tests passed, including three new cases for direct restart of each playable level, language preservation, absence of confirmation, restored active play and scroll reset; playing/victory visibility checks also passed. Two existing App assertions failed: obsolete Level 4 placeholder text and Level_01 PNG/JPG path. ESLint and TypeScript/production build passed. No real-browser visual check or full-suite run.
+- Remaining: No unfinished implementation in scope; existing unrelated UI assertions remain.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.

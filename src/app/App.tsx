@@ -237,6 +237,7 @@ export default function App() {
                   {state.level.EPThreshold}
                 </p>
               </div>
+              {state.result === "defeat" && <button onClick={start}>{t.restart}</button>}
               {state.result === "victory" && nextLevel && (
                 <button onClick={() => {
                   setState(null);

@@ -27,12 +27,14 @@ function enterBattle(id: number, victory = true) {
   fireEvent.click(screen.getByRole("button", { name: new RegExp(`^Level ${id} `) }));
   fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
   expect(screen.queryByRole("button", { name: "Next Level" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Restart" })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
 }
 
 it.each([1, 2, 3])("opens the next visible introduction after victory in level %s", (id) => {
   enterBattle(id);
   expect(screen.getByRole("heading", { name: "Victory" })).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Restart" })).not.toBeInTheDocument();
   const calls = vi.mocked(window.scrollTo).mock.calls.length;
   fireEvent.change(screen.getByRole("combobox"), { target: { value: "zh-CN" } });
   fireEvent.click(screen.getByRole("button", { name: "下一关" }));
@@ -55,6 +57,24 @@ it("does not offer the next level after defeat", () => {
   enterBattle(1, false);
   expect(screen.getByRole("heading", { name: "Defeat" })).toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Next Level" })).not.toBeInTheDocument();
+});
+
+it.each([1, 2, 3])("restarts defeated level %s directly from the bilingual settlement control", (id) => {
+  enterBattle(id, false);
+  const restart = screen.getByRole("button", { name: "Restart" });
+  expect(screen.getByRole("status")).toContainElement(restart);
+  fireEvent.change(screen.getByRole("combobox"), { target: { value: "zh-CN" } });
+  expect(restart).toHaveTextContent("重新开始");
+  const calls = vi.mocked(window.scrollTo).mock.calls.length;
+  vi.mocked(initialization.initializeLevel).mockImplementation(initializeLevel);
+  fireEvent.click(restart);
+  expect(initialization.initializeLevel).toHaveBeenLastCalledWith(id);
+  expect(screen.queryByRole("status")).not.toBeInTheDocument();
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(screen.getByText(`回合 1 / ${levels[id - 1].gameplay!.maxRounds}`)).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /结束回合/ })).toBeEnabled();
+  expect(screen.getByRole("combobox")).toHaveValue("zh-CN");
+  expect(window.scrollTo).toHaveBeenCalledTimes(calls + 1);
 });
 
 it("does not offer a hidden successor when no visible level remains", () => {
