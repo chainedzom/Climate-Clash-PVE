@@ -41,8 +41,13 @@ export const levels: readonly LevelEntry[] = [
     illustration: "levels/Level_02.jpg",
     title: { en: "City", "zh-CN": "城市" },
     description: {
-      en: "Level 2 description placeholder. Theme details and educational context will be added here.",
-      "zh-CN": "关卡 2 介绍占位文字。主题详情与教育背景将在此补充。",
+      en: `Beyond campus, the city comes to life. Yet everyday convenience comes with hidden costs: idling cars, discarded food, sprinklers watering sidewalks, 
+        disposable packaging, and air conditioning running in empty homes. Rain washes oil and litter from the streets into rivers and the ocean. 
+        Each wasteful habit adds to the pressure on the environment. Through carpooling, rescuing surplus food, improving public transport, and building rain gardens, 
+        you must make sustainable choices part of city life and stop pollution from spreading.`,
+      "zh-CN": `走出校园，城市的街道逐渐热闹起来。然而，便利的生活背后，浪费与污染也在不断累积——
+          等人时仍在运转的汽车、商店里被丢弃的食物、喷向人行道的洒水器、用完即扔的包装，以及空屋里持续运行的空调，都在消耗资源。
+          雨水冲过街道，还将油污和垃圾带向河流与海洋。从拼车出行、分享余粮，到改善公交和建设雨水花园，你需要让环保行动走进城市的日常，阻止污染继续扩散。`,
     },
     implemented: true,
     gameplay: level02,
@@ -52,8 +57,13 @@ export const levels: readonly LevelEntry[] = [
     illustration: "levels/Level_03.png",
     title: { en: "Ocean", "zh-CN": "海洋" },
     description: {
-      en: "Level 3 description placeholder. Theme details and educational context will be added here.",
-      "zh-CN": "关卡 3 介绍占位文字。主题详情与教育背景将在此补充。",
+      en: `Sea breezes sweep across the La Jolla coast as small creatures shelter in its tide pools. But clear water can hide growing threats. 
+        Urban runoff carries oil and litter into the bay, plastic breaks into smaller fragments, and some sunscreen ingredients wash into the sea. 
+        Along the shore, careless footsteps and wildlife collection disturb fragile tide-pool habitats. Protecting the ocean begins on land: reduce plastic waste, 
+        intercept polluted runoff, and leave marine animals in their natural homes. Every choice you make helps shape the future of this coast.`,
+      "zh-CN": `海风吹过拉霍亚海岸，浪花之间，潮池里的小生命正等待退潮。然而，清澈的海水并不意味着没有威胁——城市径流将油污和垃圾带入海湾，塑料在海浪中碎裂，部分防晒成分也随水进入海中。
+        岸边，游客不经意的踩踏和随手带走的海洋动物，正在扰动脆弱的潮池生态。保护海洋，需要从岸上开始：减少塑料垃圾、拦截污染径流，并让潮池生物留在原本的家园。
+        你的每一次选择，都关系着这片海岸的未来`,
     },
     implemented: true,
     gameplay: level03,

@@ -26,11 +26,11 @@ describe("incremental City and Ocean content", () => {
   it("adds exactly 7 cards and 9 intents with unique IDs and isolated pools", () => {
     expect(oceanCards).toHaveLength(7);
     expect(incrementalIntents).toHaveLength(9);
-    expect(Object.keys(cards)).toHaveLength(26);
+    expect(Object.keys(cards)).toHaveLength(27);
     expect(Object.keys(enemyActions)).toHaveLength(24);
     expect(new Set(oceanCards.map((card) => card.id)).size).toBe(7);
     expect(new Set(incrementalIntents.map((intent) => intent.id)).size).toBe(9);
-    expect(stagePools.Level_01.cardIds).toHaveLength(7);
+    expect(stagePools.Level_01.cardIds).toHaveLength(8);
     expect(stagePools.Level_01.intentIds).toHaveLength(7);
     expect(stagePools.Level_02.cardIds).toHaveLength(7);
     expect(stagePools.Level_02.intentIds).toHaveLength(7);

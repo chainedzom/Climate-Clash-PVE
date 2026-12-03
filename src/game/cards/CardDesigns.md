@@ -1,10 +1,10 @@
 # 当前卡牌设计
 
-更新日期：2026-12-02。以 `balance.ts`、`ocean.ts`、`definitions.ts` 的当前实现为准；修改代码设计后需同步本文件。
+更新日期：2026-12-03。以 `balance.ts`、`ocean.ts`、`definitions.ts` 的当前实现为准；修改代码设计后需同步本文件。
 
 ## 通用规则
 
-- 卡牌 `references` 现为双语补充描述对象 `{ en: "...", "zh-CN": "..." }`，不再保存引用材料数组或生成链接。手牌及抽/弃牌堆详情在原引用位置按界面语言显示，沿用原小字号；当前26张卡牌该字段均为空字符串，待提供正文。`description` 效果说明与 `environmentalDescription` 背景字段保持不变；敌人的引用字段不受影响。
+- 卡牌 `environmentalDescription` 现为双语补充描述对象 `{ en: "...", "zh-CN": "..." }`，不再保存引用材料数组或生成链接。手牌及抽/弃牌堆详情在原引用位置按界面语言显示，沿用原小字号；当前27张卡牌使用该结构；已有补充描述予以保留，其余待提供正文。旧 environmentalDescription 背景字段已删除，本字段由原 references 改名而来；description 数值效果保持不变。敌人原引用空数组也已同名重命名。
 
 - 初始手牌三张，第一回合不额外抽牌；第二回合起基础抽牌数为2。行动牌结算前离开手牌，全部效果结算后移入弃牌堆；同回合重新抽到可再次使用。事件牌进入效果区；Card_001 使用后移出本场战斗。
 - Campus / City / Ocean 牌池内的事件牌从打出后的下一回合开始，在敌人行动后结算持续 EP；各实例独立计时、可以叠加，到期移除。战斗结束后不会补发未触发的收益。
@@ -13,17 +13,19 @@
 
 ## Campus / 校园（当前战斗牌组）
 
-来源：`balance.ts`。共 7 张，每张在当前起始牌组中各一张。
+来源：`balance.ts`。共 8 张，每张各一张。P01–P07 对应 Card_006–012，P08 对应 Card_027（Print Cookbooks / 印制食谱）。持续效果配置4次，覆盖五回合战斗中从下一回合起的全部剩余回合，不补发剩余次数。
 
 | 代码卡牌 ID | English name | 中文卡名 | 类型 | 能量费用 | 当前效果 |
 | --- | --- | --- | --- | --- | --- |
-| `Card_006` | Resident Hall Competition | 宿舍竞赛 | 事件牌 | 2 | 从下一回合起，连续 3 回合在敌人行动后获得 5 EP；最多共 15 EP。 |
-| `Card_007` | Label Trash | 标注垃圾分类 | 事件牌 | 1 | 从下一回合起，连续 3 回合在敌人行动后获得 3 EP；最多共 9 EP。 |
-| `Card_008` | Reduce Plate Waste | 减少餐盘浪费 | 行动牌 | 2 | 立即获得 12 EP。 |
-| `Card_009` | Trade Showerheads | 更换淋浴喷头 | 行动牌 | 2 | 立即获得 13 EP。 |
-| `Card_010` | Walk to Class | 步行上课 | 行动牌 | 0 | 立即获得 4 EP。 |
-| `Card_011` | Green Infrastructure | 绿色基础设施 | 事件牌 | 3 | 从下一回合起，连续 4 回合在敌人行动后获得 7 EP；最多共 28 EP。 |
-| `Card_012` | Electrify Buses | 公交电动化 | 事件牌 | 3 | 从下一回合起，连续 3 回合在敌人行动后获得 8 EP；最多共 24 EP。 |
+| `Card_006` | Resident Hall Competition | 宿舍竞赛 | 事件牌 | 3 | 从下一回合起至战斗结束，每回合在敌人行动后获得 12 EP。 |
+| `Card_007` | Label Trash | 标注垃圾分类 | 事件牌 | 1 | 从下一回合起至战斗结束，每回合在敌人行动后获得 4 EP。 |
+| `Card_008` | Reduce Plate Waste | 减少餐盘浪费 | 行动牌 | 2 | 立即获得 18 EP。 |
+| `Card_009` | Trade Showerheads | 更换淋浴喷头 | 行动牌 | 2 | 立即获得 20 EP。 |
+| `Card_010` | Walk to Class | 步行上课 | 行动牌 | 3 | 立即获得 27 EP。 |
+| `Card_011` | Green Infrastructure | 绿色基础设施 | 行动牌 | 3 | 立即获得 30 EP。 |
+| `Card_012` | Electrify Buses | 公交电动化 | 行动牌 | 2 | 立即获得 10 EP。从下一回合起至战斗结束，每回合在敌人行动后获得 3 EP。 |
+
+| `Card_027` | Print Cookbooks | 印制食谱 | 行动牌 | 1 | 立即抽2张牌，沿用现行抽弃牌规则。 |
 
 ## City / 城市（当前战斗牌组）
 
@@ -63,9 +65,7 @@
 | --- | --- | --- | --- | --- | --- |
 | `Card_001` | Find Another Way | 另辟蹊径 | 事件牌 | 0 | 使用时立即增加3 EP，无持续时间；结算后移出本场战斗，不进入弃牌堆或效果区。 |
 
-中文背景描述：你了解了如此多的环境措施，现在你可以另辟蹊径了
-
-英文背景描述：You have learned so many environmental measures. Now you can find another way.
+当前双语环境正文见 definitions.ts 的 environmentalDescription；旧短背景已删除。
 
 本定义替代原「Awareness campaign for food waste / 进行减少食物浪费的宣传活动」；原持续EP效果及文献链接不再属于当前 Card_001。图片使用统一占位图。
 
@@ -80,15 +80,35 @@
 | `Card_004` | Card_004 | Card_004 | 行动牌 | 0 | 立即获得 2 能量，并抽 1 张牌。 |
 | `Card_005` | Card_005 | Card_005 | 事件牌 | 3 | 全局每回合抽牌 +1、每回合 EP 变化 +5；额外抽牌从下一回合开始，EP 从当回合敌人行动后开始结算，持续至战斗结束，无固定次数限制。 |
 
-## 暂不实现
+## Print Cookbooks 当前状态
 
-Print Cookbooks 已按用户要求暂时移除：当前没有注册卡牌，也没有分配代码 ID，不计入上述 26 张已定义卡牌。
+Print Cookbooks 已由用户指定为 Card_027（印制食谱），加入第一关起始牌池；行动牌 / energy，费用1，立即抽2张。此前暂不实现的状态已被本条取代。
 
-references 编写格式（2026-12-02）：与 name 对象一致，en 和 zh-CN 各自换行缩进，文本值使用反引号模板字符串，允许直接在源码内换行。当前为空值，未增加正文或更改展示样式。
+environmentalDescription 编写格式（2026-12-02）：与 name 对象一致，en 和 zh-CN 各自换行缩进，文本值使用反引号模板字符串，允许直接在源码内换行。当前为空值，未增加正文或更改展示样式。
 
 ```ts
-references: {
+environmentalDescription: {
   en: `English description`,
   "zh-CN": `中文描述`
 }
 ```
+
+
+## 校园补充描述（2026-12-03）
+Card_006–012 的 environmentalDescription 已应用用户提供的七段英文环境说明，并同步简体中文译文，分别说明宿舍节能、垃圾分类标签、餐盘浪费、节水喷头、步行出行、绿色基础设施及公交电动化。完整双语正文以 balance.ts 的 environmentalDescription 为准；效果、费用、类型、energy 分类和牌池不变。
+
+
+## 城市补充描述（2026-12-03）
+Card_013–019 的 environmentalDescription 已应用用户提供的七段英文正文，并同步简体中文译文，依次说明拼车出行、救助剩余食物、合理用水、重复使用物品、家庭节能、连接城市及街道雨水渗透。完整双语正文见 balance.ts；费用、效果、类型、energy 分类及牌池保持不变。
+
+
+## 海洋及通用卡补充描述（2026-12-03）
+Card_020–026及Card_001的environmentalDescription已应用用户提供的8段英文正文并补齐简体中文译文。完整文本以ocean.ts及definitions.ts为准；旧environmentalDescription简短背景已删除，数值description、费用、类型、energy分类、牌池及移除规则不变。用户原文中的项目、年份及报告数字按提供内容录入，本次未独立核验或新增来源链接。
+
+
+## 提案剩余正文补齐（2026-12-03）
+Card_027的environmentalDescription已补写英中双语正文，主题为分享实用食谱、利用已有食材、合理规划份量，以及减少食物浪费和对单独配送餐食的依赖。沿用用户更新后的Print Cookbooks / 印制食谱名称；费用、抽牌效果、energy分类和牌池不变。
+
+
+## 当前字段迁移说明（2026-12-03）
+全部旧environmentalDescription已删除，references统一改名为environmentalDescription。卡牌新字段为必填双语正文，内容取自原references，在原小字号位置显示；不再显示旧短背景。本文历史补充记录以此字段结构为准。费用、类型、牌池和效果不变。

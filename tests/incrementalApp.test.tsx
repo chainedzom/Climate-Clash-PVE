@@ -21,7 +21,7 @@ it("displays both scheduled components, environment context and bilingual durati
     fireEvent.click(screen.getByRole("button", { name: /^Level 1 Campus/ }));
     fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
     expect(screen.getByRole("heading", { name: "Cut Transit Service" })).toBeInTheDocument();
-    expect(screen.getByText(/Reducing public transit routes/)).toBeInTheDocument();
+    expect(screen.queryByText(/Fewer routes and less frequent service/)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Select card: Tide-Pool Protection/ }));
     expect(screen.getByText(oceanCards[6].environmentalDescription!.en)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Use" }));
@@ -45,7 +45,7 @@ it("displays both scheduled components, environment context and bilingual durati
     expect(chinese[1]).toHaveTextContent("敌人行动后");
     expect(screen.getAllByText(/敌人: 削减公交服务/)).toHaveLength(2);
     expect(screen.getByText("第 1 轮：削减公交服务，EP −0")).toBeInTheDocument();
-    expect(incrementalIntents.every((intent) => intent.environmentalDescription?.["zh-CN"])).toBe(true);
+    expect(incrementalIntents.every((intent) => intent.environmentalDescription.length === 0)).toBe(true);
   } finally {
     Object.assign(level01, original);
   }

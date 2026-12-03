@@ -8,8 +8,8 @@ import { cards } from "../src/game/cards/definitions";
 it.each(["drawPile", "discardPile"] as const)("shows localized reference text in hand and %s without links", (pile) => {
   const state = initializeBattle(level01, () => 0.999);
   const card = cards[state.player.hand[0].definitionId];
-  const original = card.references;
-  card.references = { en: "Additional card description.", "zh-CN": "补充卡牌描述。" };
+  const original = card.environmentalDescription;
+  card.environmentalDescription = { en: "Additional card description.", "zh-CN": "补充卡牌描述。" };
   try {
     state.player[pile] = [state.player.hand[0]];
     const before = structuredClone(state);
@@ -27,11 +27,11 @@ it.each(["drawPile", "discardPile"] as const)("shows localized reference text in
     expect(within(dialog).getByText("补充卡牌描述。").tagName).toBe("SMALL");
     expect(within(dialog).queryByRole("link")).not.toBeInTheDocument();
     expect(state).toEqual(before);
-    card.references = { en: "", "zh-CN": "" };
+    card.environmentalDescription = { en: "", "zh-CN": "" };
     view.rerender(<Hand state={state} language="en" onPlay={() => true} />);
     expect(screen.queryByText("Additional card description.")).not.toBeInTheDocument();
     expect(screen.queryByText("Educational references coming soon")).not.toBeInTheDocument();
-  } finally { card.references = original; }
+  } finally { card.environmentalDescription = original; }
 });
 
 beforeEach(() => {

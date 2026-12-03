@@ -54,11 +54,10 @@ export type CardDefinition = CardClassification & {
   id: string;
   name: LocalizedText;
   description: LocalizedText;
-  environmentalDescription?: LocalizedText;
   cost: number;
   effects: CardEffect[];
   removeAfterUse?: boolean;
-  references: LocalizedText;
+  environmentalDescription: LocalizedText;
 };
 export interface CardInstance {
   instanceId: string;
@@ -70,13 +69,12 @@ export interface EnemyIntent {
   id: string;
   name: string;
   description: LocalizedText;
-  environmentalDescription?: LocalizedText;
   epLoss: number;
   displayName?: LocalizedText;
   energyChange?: number;
   ongoingEffects?: ScheduledComponent[];
   modifierChanges?: Partial<GlobalModifiers>;
-  references: EducationalReference[];
+  environmentalDescription: EducationalReference[];
 }
 export interface LevelConfig {
   id: string;
