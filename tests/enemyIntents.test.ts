@@ -7,13 +7,13 @@ import { level02 } from "../src/game/levels/level02";
 import { level03 } from "../src/game/levels/level03";
 import type { LevelConfig } from "../src/game/types";
 
-const heavy = ["EnemyAction_009", "EnemyAction_010", "EnemyAction_016", "EnemyAction_017", "EnemyAction_023", "EnemyAction_024"];
+const heavy = ["EnemyAction_009", "EnemyAction_010", "EnemyAction_016", "EnemyAction_017", "EnemyAction_025", "EnemyAction_026"];
 describe("seeded intent draws without replacement", () => {
   it("classifies every definition explicitly and preserves the corrected existing name", () => {
     expect(Object.values(enemyActions).filter((intent) => intent.Hard_Hit).map((intent) => intent.id).sort()).toEqual(heavy);
     expect(Object.values(enemyActions).every((intent) => typeof intent.Hard_Hit === "boolean")).toBe(true);
     expect(enemyActions.EnemyAction_015.displayName?.en).toBe("Cool an Empty House");
-    expect(enemyActions.EnemyAction_025).toBeUndefined();
+    expect(enemyActions.EnemyAction_025.Hard_Hit).toBe(true);
   });
   it.each([level01, level02, level03])("draws exactly maxRounds unique local intents for $id", (level) => {
     for (let seed = 0; seed < 100; seed++) {

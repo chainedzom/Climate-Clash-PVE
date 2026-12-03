@@ -1,24 +1,25 @@
 import type { CardDefinition } from "../types";
 
-// New Action categories are temporary energy placeholders pending user review.
+// Action resource categories remain temporary energy placeholders.
 export const oceanCards: CardDefinition[] = [
   {
     "id": "Card_020",
-    "cardType": "action",
-    "resourceCategory": "energy",
+    "cardType": "event",
+    "resourceCategory": null,
     "name": {
       "en": "Before the Rain",
       "zh-CN": "雨前清理"
     },
     "description": {
-      "en": "Immediately gain 13 EP.",
-      "zh-CN": "立即获得 13 EP。"
+      "en": "Gain 8 EP after the enemy acts on each remaining turn, starting next turn.",
+      "zh-CN": "从下一回合起至战斗结束，每回合在敌人行动后获得 8 EP。"
     },
-    "cost": 2,
+    "cost": 3,
     "effects": [
       {
-        "type": "ep",
-        "amount": 13
+        "type": "ongoing",
+        "amount": 8,
+        "duration": 6
       }
     ],
     "environmentalDescription": {
@@ -28,21 +29,22 @@ export const oceanCards: CardDefinition[] = [
   },
   {
     "id": "Card_021",
-    "cardType": "action",
-    "resourceCategory": "energy",
+    "cardType": "event",
+    "resourceCategory": null,
     "name": {
       "en": "Ditch Disposables",
       "zh-CN": "告别一次性用品"
     },
     "description": {
-      "en": "Immediately gain 8 EP.",
-      "zh-CN": "立即获得 8 EP。"
+      "en": "Gain 3 EP after the enemy acts on each remaining turn, starting next turn.",
+      "zh-CN": "从下一回合起至战斗结束，每回合在敌人行动后获得 3 EP。"
     },
     "cost": 1,
     "effects": [
       {
-        "type": "ep",
-        "amount": 8
+        "type": "ongoing",
+        "amount": 3,
+        "duration": 6
       }
     ],
     "environmentalDescription": {
@@ -59,14 +61,14 @@ export const oceanCards: CardDefinition[] = [
       "zh-CN": "留意脚下"
     },
     "description": {
-      "en": "Immediately gain 4 EP.",
-      "zh-CN": "立即获得 4 EP。"
+      "en": "Immediately gain 22 EP.",
+      "zh-CN": "立即获得 22 EP。"
     },
-    "cost": 0,
+    "cost": 2,
     "effects": [
       {
         "type": "ep",
-        "amount": 4
+        "amount": 22
       }
     ],
     "environmentalDescription": {
@@ -83,14 +85,14 @@ export const oceanCards: CardDefinition[] = [
       "zh-CN": "观察而不采集"
     },
     "description": {
-      "en": "Immediately gain 7 EP.",
-      "zh-CN": "立即获得 7 EP。"
+      "en": "Immediately gain 30 EP.",
+      "zh-CN": "立即获得 30 EP。"
     },
-    "cost": 1,
+    "cost": 3,
     "effects": [
       {
         "type": "ep",
-        "amount": 7
+        "amount": 30
       }
     ],
     "environmentalDescription": {
@@ -107,14 +109,14 @@ export const oceanCards: CardDefinition[] = [
       "zh-CN": "穿衣防晒"
     },
     "description": {
-      "en": "Immediately gain 7 EP.",
-      "zh-CN": "立即获得 7 EP。"
+      "en": "Immediately gain 31 EP.",
+      "zh-CN": "立即获得 31 EP。"
     },
-    "cost": 1,
+    "cost": 3,
     "effects": [
       {
         "type": "ep",
-        "amount": 7
+        "amount": 31
       }
     ],
     "environmentalDescription": {
@@ -124,22 +126,21 @@ export const oceanCards: CardDefinition[] = [
   },
   {
     "id": "Card_025",
-    "cardType": "event",
-    "resourceCategory": null,
+    "cardType": "action",
+    "resourceCategory": "energy",
     "name": {
       "en": "Stormwater Treatment Network",
       "zh-CN": "雨水处理网络"
     },
     "description": {
-      "en": "Gain 7 EP after the enemy acts on each of the next 4 turns.",
-      "zh-CN": "从下一回合起，连续 4 回合在敌人行动后获得 7 EP。"
+      "en": "Immediately gain 33 EP.",
+      "zh-CN": "立即获得 33 EP。"
     },
     "cost": 3,
     "effects": [
       {
-        "type": "ongoing",
-        "amount": 7,
-        "duration": 4
+        "type": "ep",
+        "amount": 33
       }
     ],
     "environmentalDescription": {
@@ -149,33 +150,107 @@ export const oceanCards: CardDefinition[] = [
   },
   {
     "id": "Card_026",
-    "cardType": "event",
-    "resourceCategory": null,
+    "cardType": "action",
+    "resourceCategory": "energy",
     "name": {
       "en": "Tide-Pool Protection",
       "zh-CN": "潮池保护"
     },
     "description": {
-      "en": "Draw 1 additional card at the start and gain 7 EP after the enemy acts on each of the next 3 turns.",
-      "zh-CN": "从下一回合起，连续 3 回合在回合开始时额外抽 1 张牌，在敌人行动后获得 7 EP。"
+      "en": "Immediately gain 34 EP.",
+      "zh-CN": "立即获得 34 EP。"
     },
     "cost": 3,
     "effects": [
       {
-        "type": "ongoing",
-        "resource": "draw",
-        "amount": 1,
-        "duration": 3
-      },
-      {
-        "type": "ongoing",
-        "amount": 7,
-        "duration": 3
+        "type": "ep",
+        "amount": 34
       }
     ],
     "environmentalDescription": {
       "en": `Visitor education and careful management help protect fragile tide-pool habitats. In San Diego, Cabrillo National Monument launched its Tidepool Protection, Education, and Restoration Program in 1996 after research identified damage from trampling, collecting, and disturbing marine life.`,
       "zh-CN": `游客教育和细致管理有助于保护脆弱的潮池栖息地。在圣迭戈，研究发现踩踏、采集和干扰海洋生物造成了损害后，卡布里约国家纪念地于1996年启动了潮池保护、教育与恢复计划。`
+    }
+  },
+  {
+    "id": "Card_028",
+    "name": {
+      "en": "Choose Mineral Sunscreen",
+      "zh-CN": "选择矿物防晒霜"
+    },
+    "environmentalDescription": {
+      "en": `Choose mineral sunscreen instead of sunscreen containing potentially harmful chemical UV filters to reduce the impact of sunscreen wash-off on marine life.`,
+      "zh-CN": `选择矿物防晒霜，替代含有潜在有害化学紫外线过滤成分的防晒霜，以减少防晒产品被冲入海水后对海洋生物的影响。`
+    },
+    "cardType": "action",
+    "resourceCategory": "energy",
+    "cost": 3,
+    "effects": [
+      {
+        "type": "ep",
+        "amount": 17
+      },
+      {
+        "type": "ongoing",
+        "amount": 3,
+        "duration": 6
+      }
+    ],
+    "description": {
+      "en": "",
+      "zh-CN": ""
+    }
+  },
+  {
+    "id": "Card_029",
+    "name": {
+      "en": "Beach Cleanup",
+      "zh-CN": "海滩清理"
+    },
+    "environmentalDescription": {
+      "en": `Organize a community beach cleanup to remove litter from the coastline before it enters the ocean and harms marine wildlife.`,
+      "zh-CN": `组织社区海滩清理活动，在垃圾进入海洋并危害海洋野生动物之前，将其从海岸线上清除。`
+    },
+    "cardType": "action",
+    "resourceCategory": "energy",
+    "cost": 1,
+    "effects": [
+      {
+        "type": "ep",
+        "amount": 10
+      },
+      {
+        "type": "draw",
+        "amount": 1
+      }
+    ],
+    "description": {
+      "en": "",
+      "zh-CN": ""
+    }
+  },
+  {
+    "id": "Card_030",
+    "name": {
+      "en": "Wash Cars Responsibly",
+      "zh-CN": "负责任地洗车"
+    },
+    "environmentalDescription": {
+      "en": `Wash cars at facilities that collect and manage wastewater instead of letting dirty wash water flow into storm drains and reach the ocean.`,
+      "zh-CN": `在能够收集和管理废水的设施洗车，避免污浊的洗车水流入雨水排水口并最终进入海洋。`
+    },
+    "cardType": "action",
+    "resourceCategory": "energy",
+    "cost": 1,
+    "effects": [
+      {
+        "type": "draw",
+        "amount": 2
+      }
+    ],
+    "description": {
+      "en": "",
+      "zh-CN": ""
     }
   }
 ];

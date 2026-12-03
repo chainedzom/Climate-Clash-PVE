@@ -354,9 +354,10 @@ it("renders intent context as separate bilingual body paragraphs without resetti
     expect(first.tagName).toBe("P");
     expect(first).toHaveClass("intent-context");
     expect(first.nextElementSibling).toHaveTextContent("Second context paragraph.");
-    expect(first.nextElementSibling?.nextElementSibling).toHaveTextContent("From the next turn until the battle ends, lose 6 EP after the enemy acts.");
+    expect(first.previousElementSibling).toHaveTextContent("From the next turn until the battle ends, lose 6 EP after the enemy acts.");
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "zh-CN" } });
     expect(screen.getByText("第一段背景。").nextElementSibling).toHaveTextContent("第二段背景。");
+    expect(screen.getByText("第一段背景。").previousElementSibling).toHaveTextContent("从下一回合起至战斗结束，每回合在敌人行动后损失 6 EP。");
     expect(screen.getByText("回合 1 / 5")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /结束回合/ }));
     expect(screen.queryByText("第一段背景。")).not.toBeInTheDocument();

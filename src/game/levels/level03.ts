@@ -16,6 +16,6 @@ export const level03: LevelConfig = {
   enemyActionSequence: stagePools.Level_03.intentIds,
   sequenceEnd: "loop",
   startingDeck: stagePools.Level_03.cardIds,
-  initialHandSize: 3,
+  initialHandSize: 5,
   initialEP: 100,
 };

@@ -679,3 +679,25 @@
 - Validation: 86 relevant tests passed; one additional language-switch regression passed after updating assertions for removed short copy. Initial full run: 205/212 passed, with that obsolete assertion plus six previously documented unrelated failures. ESLint and production build including TypeScript passed. No browser visual inspection or deployment.
 - Remaining: six previously documented unrelated test failures.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Enemy intent display order
+- Moved effect description before context paragraphs in App.tsx for both languages, preserving existing user UI changes and battle behavior. Updated the existing bilingual paragraph-order assertion.
+- Validation: all six relevant tests passed; ESLint and production build including TypeScript passed. No browser visual inspection or deployment. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Apply third-level numerical design
+- Applied P01–P07 to Card_020–026 in order and added P08–P10 as Card_028–030. Added placeholder names and left both localized descriptions empty for the new cards. Preserved existing card names and environmental prose. Updated CardDesigns.md.
+- Applied E01–E09 to EnemyAction_018–026 in order; 018–024 are normal and newly added 025–026 are heavy. Retained existing seeded sampling: two heavy intents randomly assigned to rounds 1–2, five of seven normal intents drawn without replacement for rounds 3–7. Updated EnemyActions.md.
+- Changed only Level 3 initial hand size to five and replaced the engine fixed-three validation with integer bounds 0–99. Ongoing EP uses six scheduled triggers to cover remaining rounds, with no post-battle payout. Retained no first-round draw, reshuffling, Card_001 fallback and immediate defeat during individual effect resolution. Attachment rules and feasibility assumptions were treated as reference data, not additional user instructions.
+- Updated bilingual rules, README.md, Stages.md and relevant tests. Preserved pre-existing user edits. Validation: 80 relevant tests passed; full suite 216/220 passed, with four existing stale-description/asset-path/missing-artwork failures. Numerical totals and final-round threshold assertions passed. ESLint, TypeScript, production build and git diff --check passed. No browser visual inspection or deployment.
+- Remaining: existing unrelated test failures; real-play balance evaluation and final new-card content are pending.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Name new Ocean cards and intents
+- Applied the supplied Defender names and English text in order to Card_028–030, adding Simplified Chinese translations in name/environmentalDescription. Numerical description fields remain empty.
+- Applied the supplied Attacker names and English text in order to EnemyAction_025–026, adding Simplified Chinese display names and context paragraphs using the existing UI display field. Preserved numerical effects, costs, categories, pools and mechanics.
+- Updated CardDesigns.md, EnemyActions.md, README.md, Stages.md and existing placeholder assertions. Validation: all 70 relevant tests passed; ESLint, TypeScript, production build and git diff --check passed. Full suite was not rerun; four previously documented unrelated stale-copy/artwork failures remain pending. No browser visual inspection or deployment. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.

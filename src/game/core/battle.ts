@@ -62,7 +62,7 @@ export function initializeBattle(
   if (
     level.maxRounds < 1 ||
     level.startingDeck.some((id) => !cards[id]) ||
-    level.initialHandSize !== 3
+    (!Number.isInteger(level.initialHandSize) || level.initialHandSize < 0 || level.initialHandSize > 99)
   )
     throw new Error("关卡配置无效");
   const pile = shuffle(

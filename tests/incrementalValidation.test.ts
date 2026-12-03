@@ -17,8 +17,8 @@ it("matches proposal EP totals and documents every new card with a placeholder a
     if (effect.type === "ep") return sum + effect.amount;
     if (effect.type === "ongoing" && (!effect.resource || effect.resource === "ep")) return sum + effect.amount * effect.duration;
     return sum;
-  }, 0), 0)).toBe(88);
-  for (const [ids, expected] of [[stagePools.Level_02.intentIds, 89], [stagePools.Level_03.intentIds, 105]] as const) {
+  }, 0), 0)).toBe(261);
+  for (const [ids, expected] of [[stagePools.Level_02.intentIds, 89], [stagePools.Level_03.intentIds, 371]] as const) {
     expect(ids.reduce((sum, id) => sum + enemyActions[id].epLoss - (enemyActions[id].ongoingEffects ?? []).reduce((total, effect) => total + ((!effect.resource || effect.resource === "ep") ? effect.amount * effect.duration : 0), 0), 0)).toBe(expected);
   }
   const documentation = readFileSync("src/game/cards/CardDesigns.md", "utf8");
@@ -32,12 +32,12 @@ it("matches proposal EP totals and documents every new card with a placeholder a
 });
 it("expires the final scheduled benefit before evaluating the final threshold", () => {
   const rng = () => 0.999;
-  let state = initializeBattle({ ...level01, hardHitRounds: undefined, maxRounds: 5, EPThreshold: 128,
-    startingDeck: ["Card_025", "Card_020", "Card_021", "Card_022"], enemyActionSequence: [], sequenceEnd: "stop",
+  let state = initializeBattle({ ...level01, hardHitRounds: undefined, maxRounds: 7, EPThreshold: 148,
+    startingDeck: ["Card_020", "Card_020", "Card_021", "Card_022"], enemyActionSequence: [], sequenceEnd: "stop",
   }, rng);
   state = ok(playCard(state, state.player.hand[0].instanceId, rng));
-  for (let i = 0; i < 5; i++) state = ok(endTurn(state, rng));
-  expect([state.ep, state.result]).toEqual([128, "victory"]);
+  for (let i = 0; i < 7; i++) state = ok(endTurn(state, rng));
+  expect([state.ep, state.result]).toEqual([148, "victory"]);
   expect(state.ongoingEffects).toEqual([]);
   expect(state.player.activeEffects).toEqual([]);
 });

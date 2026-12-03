@@ -91,3 +91,23 @@ EnemyAction_004、009、010的context及016、017、023、024的environmentalDes
 
 ## 当前字段迁移说明（2026-12-03）
 全部旧environmentalDescription正文已按用户要求移除，包括016–024；未转存至context。原references空数组改名为environmentalDescription，沿用EducationalReference[]类型；context正文保留，界面不再拼接已删除的旧环境正文。此前各节的旧字段说明由本节取代，意图数值及执行不变。
+
+
+## 第三关当前数值表（2026-12-03）
+本节取代上文第三关旧数值及分类：E01–E09依次对应EnemyAction_018–026。普通池018–024共7项，重击池025–026共2项；前两回合从重击池不放回随机分配，第3–7回合从普通池不放回抽5项。仅应用附件数值，不采用附件固定重击顺序或合并持续结算规则。新增025–026分别为Cigarette Butt Litter / 烟蒂垃圾与Abandoned Fishing Gear / 遗弃渔具；context保存用户英文原文及简体中文译文，内部name继续保留编号。持续污染从下一回合末起至第7回合结束，配置6次，结束不补发，逐实例归零立即失败。
+
+| 文档编号 | 代码编号 | 分类 | 即时损失EP | 后续每回合损失EP |
+| --- | --- | --- | --- | --- |
+| E01 | EnemyAction_018 | 普通 | 0 | 7 |
+| E02 | EnemyAction_019 | 普通 | 0 | 8 |
+| E03 | EnemyAction_020 | 普通 | 12 | 4 |
+| E04 | EnemyAction_021 | 普通 | 16 | 3 |
+| E05 | EnemyAction_022 | 普通 | 22 | 0 |
+| E06 | EnemyAction_023 | 普通 | 26 | 0 |
+| E07 | EnemyAction_024 | 普通 | 30 | 0 |
+| E08 | EnemyAction_025 | 重击 | 60 | 0 |
+| E09 | EnemyAction_026 | 重击 | 55 | 3 |
+
+
+## 海洋新增意图正文（2026-12-03）
+EnemyAction_025、026按顺序采用Cigarette Butt Litter / 烟蒂垃圾、Abandoned Fishing Gear / 遗弃渔具。英中双语正文存于context，每种语言一个完整段落，沿用名称、数值效果、背景正文的展示顺序；epLoss、持续污染、重击分类及意图调度不变。

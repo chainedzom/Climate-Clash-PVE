@@ -58,7 +58,7 @@ const en = {
   nextIntent: "Next intent",
   hardHit: "Hard Hit",
   none: "None",
-  references: "Educational references coming soon",
+  references: "",
   researchReference: "Research reference",
   endTurn: "End Turn",
   victory: "Victory",
@@ -107,7 +107,7 @@ const en = {
   rules: "Game rules",
   concepts: "Game concepts & real-world meaning",
   rulesBody:
-    "Start with 100 EP and three cards; do not draw on round one. Draw 2 cards per turn from round two. Gain 3 energy each turn; unused energy carries over. Action cards are discarded after resolving and may be played again if redrawn in the same round. Event cards enter the active effects zone, except Find Another Way, which gains 3 EP immediately and is removed after use. Reshuffle the discard pile when the draw pile is empty. If both piles are empty, gain one Find Another Way card for each missing draw; the hand limit is 99. After the enemy acts, apply the ongoing EP change, initially 0. EP ≤ 0 causes immediate defeat. After the final round fully resolves, EP ≥ the threshold wins. All content and values are placeholders.",
+    "Start with 100 EP and three cards (five in Level 3); do not draw on round one. Draw 2 cards per turn from round two. Gain 3 energy each turn; unused energy carries over. Action cards are discarded after resolving and may be played again if redrawn in the same round. Event cards enter the active effects zone, except Find Another Way, which gains 3 EP immediately and is removed after use. Reshuffle the discard pile when the draw pile is empty. If both piles are empty, gain one Find Another Way card for each missing draw; the hand limit is 99. After the enemy acts, apply the ongoing EP change, initially 0. EP ≤ 0 causes immediate defeat. After the final round fully resolves, EP ≥ the threshold wins. All content and values are placeholders.",
   time: "Each round provisionally represents a quarter (three months)",
   footer:
     "Level 01 · Numbered prototype · More levels and educational references coming later",
@@ -154,7 +154,7 @@ const zh: typeof en = {
   nextIntent: "下一意图",
   hardHit: "重击",
   none: "无",
-  references: "教育资料待补充",
+  references: "",
   researchReference: "研究文献",
   endTurn: "结束回合",
   victory: "胜利",
@@ -203,7 +203,7 @@ const zh: typeof en = {
   rules: "游戏规则",
   concepts: "概念与现实对应说明",
   rulesBody:
-    "初始 EP 100、起始三张手牌，第一轮不额外抽牌，第二轮起每轮抽 2 张。每轮能量 +3，未使用能量保留。行动牌结算后弃置，若同轮重新抽到可再次使用；事件牌进入效果区，但另辟蹊径立即增加 3 EP 后移出本场战斗。抽牌堆耗尽后重洗弃牌堆；两堆均空时，每缺少一次抽牌获得一张另辟蹊径，手牌上限 99。敌人行动后结算持续 EP 变化，初值为 0。EP ≤ 0 立即失败；最后一轮完整结算后 EP ≥ 阈值获胜。当前所有内容和数值均为占位。",
+    "初始 EP 100、起始三张手牌（第三关五张），第一轮不额外抽牌，第二轮起每轮抽 2 张。每轮能量 +3，未使用能量保留。行动牌结算后弃置，若同轮重新抽到可再次使用；事件牌进入效果区，但另辟蹊径立即增加 3 EP 后移出本场战斗。抽牌堆耗尽后重洗弃牌堆；两堆均空时，每缺少一次抽牌获得一张另辟蹊径，手牌上限 99。敌人行动后结算持续 EP 变化，初值为 0。EP ≤ 0 立即失败；最后一轮完整结算后 EP ≥ 阈值获胜。当前所有内容和数值均为占位。",
   time: "每回合代表一个季度（三个月）",
   footer: "Level 01 · 编号原型 · 后续关卡与真实教育资料待开发",
   gameEnded: "游戏已经结束",

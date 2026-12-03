@@ -207,17 +207,17 @@ export default function App() {
                   : t.ended}
               </h2>
               {state.result === "playing" && intent?.current()?.Hard_Hit && <span className="badge hard-hit-badge">{t.hardHit}</span>}
-              {state.result === "playing" && intent?.current()?.context?.[language].map((paragraph, index) => (
-                <p className="intent-context" key={index}>{paragraph}</p>
-              ))}
               <p>
                 {state.result === "playing"
                   ? intent?.current()?.description[language]
                   : t.locked}
               </p>
+              {state.result === "playing" && intent?.current()?.context?.[language].map((paragraph, index) => (
+                <p className="intent-context" key={index}>{paragraph}</p>
+              ))}
               <small>
                 {t.nextIntent}: {intent?.next()?.displayName?.[language] ?? intent?.next()?.name ?? t.none}
-                {intent?.next()?.Hard_Hit ? ` (${t.hardHit})` : ""} ·{" "}
+                {intent?.next()?.Hard_Hit ? ` (${t.hardHit})` : ""} {" "}
                 {t.references}
               </small>
             </div>
