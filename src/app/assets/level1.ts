@@ -11,11 +11,11 @@ export const level1CardArtwork: Record<string, string> = {
 };
 
 export const level1EnemyArtwork: Record<string, string> = {
-  EnemyAction_004: "enemy-actions/EnemyAction_004.png",
-  EnemyAction_005: "enemy-actions/EnemyAction_005.png",
-  EnemyAction_006: "enemy-actions/EnemyAction_006.png",
-  EnemyAction_007: "enemy-actions/EnemyAction_007.png",
-  EnemyAction_008: "enemy-actions/EnemyAction_008.png",
-  EnemyAction_009: "enemy-actions/EnemyAction_009.png",
-  EnemyAction_010: "enemy-actions/EnemyAction_010.png",
+  EnemyAction_004: "cards/Level1/30minshower.png",
+  EnemyAction_005: "cards/Level1/solo commute.png",
+  EnemyAction_006: "cards/Level1/fast fashion.png",
+  EnemyAction_007: "cards/Level1/Contaminate Trash.png",
+  EnemyAction_008: "cards/Level1/Leave Electronics Plugged.png",
+  EnemyAction_009: "cards/Level1/Ruin Dining Halls.png",
+  EnemyAction_010: "cards/Level1/parking lot.png",
 };

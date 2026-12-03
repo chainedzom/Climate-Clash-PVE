@@ -1,5 +1,10 @@
 # 开发阶段
 
+## 第一关新增敌人插图引用（2026-12-03）
+- 根据名称将新增的30minshower、solo commute、fast fashion、Contaminate Trash、Leave Electronics Plugged、Ruin Dining Halls、parking lot图片依次接入EnemyAction_004–010，维护于src/app/assets/level1.ts。
+- 同步素材映射测试，检查第一、二关相关意图图片路径及文件存在性；9项素材测试、lint、TypeScript及生产构建通过。同步README与英文使用日志。
+- 未修改图片、卡牌设计、数值或规则；未进行浏览器视觉检查，未部署。本次引用范围无未完成事项。
+
 ## 胜利后进入下一关（2026-12-02）
 - 胜利结算框右侧新增双语「Next Level / 下一关」，窄屏改为文字下方；沿用现有按钮样式，不视为最终视觉设计。
 - 点击清除已结束战斗及错误，按目录顺序进入下一未隐藏关卡介绍，回到页首并保留语言，不自动开战或弹出离开确认。第3关进入第4关待开发介绍，开始仍禁用；失败、战斗中、无后续可见关卡均不显示。
@@ -485,3 +490,8 @@ Card_031–033、EnemyAction_027–028已删除，定义、自动派生牌池、
 - tests/artwork.test.tsx仅从文件存在性检查中排除Card_002–005，其他卡牌路径、占位图尺寸与图片回退测试保留；不删除定义、素材引用或其他测试。
 - AGENTS.md与README当前季度解释统一为三个月，替代历史四个月说明；每回合能量和所有游戏数值保持原样。历史日志不覆盖。
 - 验证：全量22个测试文件、259项测试全部通过，lint、TypeScript与生产构建及diff空白检查通过。此前剩余3项失败已解决。其他已报告的敌人/第4、5关缺图引用仍保留，由现有占位图回退处理；本次未生成或修改素材，未做浏览器视觉检查，未部署。本次范围无未完成事项。
+
+## 第三关新增插图引用（2026-12-03）
+- 按名称将Choose Mineral Sunscreen、beach cleanup、Wash Cars Responsibly接入Card_028–030，将Runoff Surge、Cigarette Butt Litter接入EnemyAction_023、025；维护于src/app/assets/level3.ts，保留原图片文件名。
+- tests/artwork.test.tsx补充5项映射及文件存在性断言；10项素材测试、lint、TypeScript与生产构建通过。同步README与英文使用日志。
+- EnemyAction_024、026尚无对应图片，保留空引用及现有占位回退。未改动卡牌设计、数值、规则或其他关卡引用，未进行浏览器视觉检查，未部署。本次新增图片引用已全部完成。
