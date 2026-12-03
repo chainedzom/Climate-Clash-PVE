@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { oceanCards, oceanCardIds } from "../src/game/cards/ocean";
-import { oceanIntentIds } from "../src/game/enemies/incremental";
+import { level3Cards as oceanCards, level3CardIds as oceanCardIds } from "../src/game/cards/level3";
+import { level3IntentIds as oceanIntentIds } from "../src/game/enemies/level3";
 import { enemyActions } from "../src/game/enemies/definitions";
 import { initializeBattle, playCard, endTurn } from "../src/game/core/battle";
 import { level01 } from "../src/game/levels/level01";
@@ -44,8 +44,8 @@ describe("Ocean numerical design", () => {
       ][index]);
       expect(card.description).toEqual([
   {
-    "en": "Immediately gain 17 EP. Gain 3 EP after the enemy acts on each remaining turn, starting next turn.",
-    "zh-CN": "立即获得 17 EP。从下一回合起至战斗结束，每回合在敌人行动后获得 3 EP。"
+    "en": "Immediately gain 17 EP. Gain 3 EP after the enemy acts on each remaining turn.",
+    "zh-CN": "立即获得 17 EP。每回合在敌人行动后获得 3 EP。"
   },
   {
     "en": "Immediately gain 10 EP and draw 1 card.",
@@ -68,7 +68,7 @@ describe("Ocean numerical design", () => {
     expect(next.player.hand).toHaveLength(2 + draw);
     expect(next.player.activeEffects).toHaveLength(i < 2 ? 1 : 0);
     expect(next.player.discardPile).toHaveLength(i < 2 ? 0 : 1);
-    expect(next.ongoingEffects.map(e => [e.amount, e.startRound, e.remaining])).toEqual(ongoing ? [[ongoing, 2, 6]] : []);
+    expect(next.ongoingEffects.map(e => [e.amount, e.startRound, e.remaining])).toEqual(ongoing ? [[ongoing, 1, 6]] : []);
     expect(oceanCards[i].cost).toBe(cost);
     expect(oceanCards[i].cardType).toBe(i < 2 ? "event" : "action");
     s.player.energy = cost - 1;

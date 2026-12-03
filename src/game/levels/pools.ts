@@ -1,12 +1,12 @@
-import { campusCardIds, cityCardIds } from "../cards/balance";
-import { campusIntentIds, cityIntentIds } from "../enemies/balance";
+import { level1CardIds } from "../cards/level1";
+import { level2CardIds } from "../cards/level2";
+import { level3CardIds } from "../cards/level3";
+import { level1IntentIds } from "../enemies/level1";
+import { level2IntentIds } from "../enemies/level2";
+import { level3IntentIds } from "../enemies/level3";
 
-import { oceanCardIds } from "../cards/ocean";
-import { oceanIntentIds } from "../enemies/incremental";
-
-// Each playable level uses its own card and intent pool.
 export const stagePools = {
-  Level_01: { cardIds: campusCardIds, intentIds: campusIntentIds },
-  Level_02: { cardIds: cityCardIds, intentIds: cityIntentIds },
-  Level_03: { cardIds: oceanCardIds, intentIds: oceanIntentIds },
+  Level_01: { cardIds: level1CardIds, intentIds: level1IntentIds },
+  Level_02: { cardIds: level2CardIds, intentIds: level2IntentIds },
+  Level_03: { cardIds: level3CardIds, intentIds: level3IntentIds },
 };

@@ -2,8 +2,10 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import App from "../src/app/App";
 import { level01 } from "../src/game/levels/level01";
-import { oceanCards } from "../src/game/cards/ocean";
-import { incrementalIntents } from "../src/game/enemies/incremental";
+import { level3Cards as oceanCards } from "../src/game/cards/level3";
+import { level3Intents } from "../src/game/enemies/level3";
+import { level2Intents } from "../src/game/enemies/level2";
+const incrementalIntents = [...level2Intents.slice(5), ...level3Intents];
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 it("displays player and enemy scheduled effects and bilingual durations without resetting", () => {
   const original = structuredClone(level01);
@@ -42,7 +44,7 @@ it("displays player and enemy scheduled effects and bilingual durations without 
     expect(chinese[0]).toHaveTextContent("剩余回合: 6");
     expect(screen.getAllByText(/敌人: 削减公交服务/)).toHaveLength(2);
     expect(screen.getByText("第 1 轮：削减公交服务，EP −0")).toBeInTheDocument();
-    expect(incrementalIntents.every((intent) => intent.environmentalDescription.length === 0)).toBe(true);
+    expect(incrementalIntents.every((intent) => typeof intent.environmentalDescription.en === "string")).toBe(true);
   } finally {
     Object.assign(level01, original);
   }

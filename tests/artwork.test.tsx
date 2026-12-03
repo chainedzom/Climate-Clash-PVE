@@ -1,9 +1,11 @@
-import { balanceIntents } from "../src/game/enemies/balance";
+import { level1Intents } from "../src/game/enemies/level1";
+import { level2Intents } from "../src/game/enemies/level2";
 import { existsSync, readFileSync } from "node:fs";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
 import { ArtworkImage } from "../src/app/ArtworkImage";
 import { cardArtwork, getArtworkPath, placeholderArtwork, publicAssetUrl } from "../src/app/assets/artwork";
+const balanceIntents = [...level1Intents, ...level2Intents.slice(0, 5)];
 
 afterEach(cleanup);
 

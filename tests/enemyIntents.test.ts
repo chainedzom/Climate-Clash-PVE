@@ -12,7 +12,7 @@ describe("seeded intent draws without replacement", () => {
   it("classifies every definition explicitly and preserves the corrected existing name", () => {
     expect(Object.values(enemyActions).filter((intent) => intent.Hard_Hit).map((intent) => intent.id).sort()).toEqual(heavy);
     expect(Object.values(enemyActions).every((intent) => typeof intent.Hard_Hit === "boolean")).toBe(true);
-    expect(enemyActions.EnemyAction_015.displayName?.en).toBe("Cool an Empty House");
+    expect(enemyActions.EnemyAction_015.name?.en).toBe("Cool an Empty House");
     expect(enemyActions.EnemyAction_025.Hard_Hit).toBe(true);
   });
   it.each([level01, level02, level03])("draws exactly maxRounds unique local intents for $id", (level) => {
@@ -42,7 +42,7 @@ describe("seeded intent draws without replacement", () => {
     if (played.success) expect(played.state.enemy.intentSchedule).toEqual(first.enemy.intentSchedule);
     const next = endTurn(first, () => 0.9);
     if (!next.success) throw new Error(next.error);
-    expect(next.state.log.find((entry) => entry.type === "enemy")).toMatchObject({ name: intentManager(first).current()!.name });
+    expect(next.state.log.find((entry) => entry.type === "enemy")).toMatchObject({ name: intentManager(first).current()!.id });
     expect(intentManager(next.state).current()).toEqual(intentManager(first).next());
     expect(next.state.enemy.intentSchedule).toEqual(first.enemy.intentSchedule);
   });

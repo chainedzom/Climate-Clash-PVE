@@ -32,6 +32,7 @@ it.each(["en", "zh-CN"])("sums active EP effects with legacy modifiers and hides
   show(state);
   if (language === "zh-CN") fireEvent.change(screen.getByRole("combobox"), { target: { value: language } });
   expect(screen.getByText(language === "en" ? /EP after enemy action \+10/ : /敌人行动后 EP \+10/)).toBeInTheDocument();
+  expect(screen.getByText(language === "en" ? "(per turn +10)" : "（每回合+10）")).toBeInTheDocument();
   expect(screen.queryByText(language === "en" ? /^Delayed effects:/ : /^延迟效果:/)).not.toBeInTheDocument();
 });
 it("updates the summary as effects start and expire without changing battle settlement", () => {
@@ -40,11 +41,14 @@ it("updates the summary as effects start and expire without changing battle sett
     effect(-3, { remaining: 1, source: { kind: "enemy", id: "EnemyAction_018" } })];
   show(state);
   expect(screen.getByText(/EP after enemy action -3/)).toBeInTheDocument();
+  expect(screen.getByText("(per turn -3)")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
   expect(screen.getByText(/EP after enemy action \+8/)).toBeInTheDocument();
+  expect(screen.getByText("(per turn +8)")).toBeInTheDocument();
   expect(screen.getByText("97")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
   expect(screen.getByText(/EP after enemy action \+0/)).toBeInTheDocument();
+  expect(screen.getByText("(per turn +0)")).toBeInTheDocument();
   expect(screen.getByText("105")).toBeInTheDocument();
 });
 it("continues to display actual delayed effects in both languages", () => {
@@ -53,4 +57,17 @@ it("continues to display actual delayed effects in both languages", () => {
   expect(screen.getByText("Delayed effects: Start of round 2: EP +20")).toBeInTheDocument();
   fireEvent.change(screen.getByRole("combobox"), { target: { value: "zh-CN" } });
   expect(screen.getByText("延迟效果: 第 2 轮开始 EP +20")).toBeInTheDocument();
+});
+it("updates the EP rate immediately after playing an ongoing card and pays it at this turn's end", () => {
+  const state = fixture();
+  state.player.hand = [{ instanceId: "now", definitionId: "Card_006" }];
+  show(state);
+  fireEvent.click(screen.getByRole("button", { name: /Select card: Resident Hall Competition/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Use" }));
+  expect(screen.getByText("100")).toBeInTheDocument();
+  expect(screen.getByText("(per turn +12)")).toBeInTheDocument();
+  expect(screen.getByText(/Player: Resident Hall Competition/)).toHaveTextContent("Starts in round: 1");
+  fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
+  expect(screen.getByText("112")).toBeInTheDocument();
+  expect(screen.getByText(/Player: Resident Hall Competition/)).toHaveTextContent("turns remaining: 3");
 });

@@ -721,3 +721,32 @@
 - Hide the delayed-effects row when empty, retaining actual scheduled delayed effects in both languages. Updated README.md and Stages.md; no card designs changed.
 - Added four regression cases in effectsUi.test.tsx covering bilingual totals, opposing effects, legacy modifiers, eligibility, activation/expiration and actual delayed-effect rendering. All nine relevant UI tests passed; ESLint, TypeScript and production build passed. No full-suite rerun, browser visual inspection or deployment. No unfinished work within this request.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Organize card and intent definitions by level
+- Split each of cards/ and enemies/ into four ordered definition files: placeholders.ts, level1.ts, level2.ts, level3.ts. Retained definitions.ts as a registry only, changed stage pools to direct level exports, and removed obsolete balance.ts/ocean.ts/incremental.ts data files. Preserved generic fallback and legacy placeholder content outside playable starting pools.
+- Standardized field order and bilingual template-string formatting. Unified enemy displayName into localized name, migrated context paragraphs into localized environmentalDescription separated by blank lines, and removed the redundant string name, empty reference arrays and unused EducationalReference type. Execution/log identity now reads id; UI and translated logs read localized name. Retained functional optional effect fields.
+- Updated consumers, tests, README.md, DataPath.md, CardDesigns.md, EnemyActions.md and Stages.md. Preserved user changes present at task start. Compared all 30 cards and 26 intents against normalized pre-refactor definitions: all values, effects, classifications and localized text were preserved exactly. Documented actual executable designs without altering pre-existing description/effect inconsistencies.
+- Validation: all 91 focused tests passed, including two new grouping/schema regression tests. Full suite before and after migration: 213/224 passed, with the same 11 failing test names and no new failures. Existing failures concern stale copy, missing artwork and outdated numerical expectations. ESLint, TypeScript and production build passed. No browser visual inspection or deployment.
+- Remaining: pre-existing test failures and pre-existing mismatches between numerical descriptions and effects; requested refactor is complete.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Display per-turn change beside battle EP
+- Added a compact localized per-turn amount beside the battle EP value in App.tsx, reusing the existing ongoingEP summary and existing small-text styling. Added English and Simplified Chinese templates in i18n.ts. Supports positive, negative and zero amounts and follows effect activation/expiration without changing battle rules.
+- Extended existing effects UI assertions and updated README.md and Stages.md. All eight relevant UI tests passed; ESLint, TypeScript and production build passed. No full-suite rerun, browser visual inspection or deployment. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Activate player ongoing effects in their play round
+- Changed GlobalEffectManager scheduling so card-sourced effects start in the current round while enemy effects retain next-round activation. All current ongoing card components are EP effects: they immediately enter the displayed per-turn total, then receive their first tick after the enemy acts this round. Preserved amounts, trigger counts, individual settlement and immediate defeat. No extra EP tick is granted during card play.
+- Removed the requested delayed-start phrases and equivalent timing wording from player card descriptions. Preserved other user-edited numerical copy and environmental text. Updated CardDesigns.md, README.md and existing timing assertions.
+- Added 14 rule cases covering all ten ongoing cards, trigger lifetime, expiration, stacking, final-round victory, unchanged enemy delays and immediate defeat. Added one UI regression for immediate rate display and end-turn payout. All 14 rule cases and five effect UI cases passed; Campus balance UI also passed. Full suite before: 196/226 passed, 30 failures; after: 211/241 passed, the same 30 failing test names and no new failures. ESLint, TypeScript and production build passed.
+- Remaining: existing stale-copy/resource/numerical-expectation failures; requested timing and description changes are complete. No browser visual inspection or deployment.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Split artwork references by level
+- Created src/app/assets/level1.ts, level2.ts and level3.ts with per-level card and enemy artwork mappings. Preserved existing paths; added empty strings for Card_027–030 and EnemyAction_016–026, using the existing UI placeholder behavior. Kept generic/legacy mappings and public lookup APIs in artwork.ts. Updated README.md and Stages.md; no card designs or battle rules changed.
+- Validation: all three mappings match their card/intent definitions exactly. Artwork tests before and after: 8/9 passed, with the same pre-existing missing-image failure. ESLint, TypeScript and production build passed. No browser visual inspection or deployment. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.

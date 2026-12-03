@@ -14,7 +14,7 @@ export const defaultModifiers: GlobalModifiers = {
 
 export class GlobalEffectManager {
   static schedule(state: GameState, source: ModifierSource, amount: number, duration: number, instanceId?: string, resource?: ScheduledResource) {
-    state.ongoingEffects.push({ source, amount, remaining: duration, startRound: state.round + 1, instanceId, resource });
+    state.ongoingEffects.push({ source, amount, remaining: duration, startRound: state.round + (source.kind === "card" ? 0 : 1), instanceId, resource });
   }
 
   static resolveTurnStart(state: GameState, draw: (amount: number) => void) {

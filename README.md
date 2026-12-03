@@ -251,3 +251,21 @@ App 将所选数字 ID 显式传给 `src/game/core/initializeLevel.ts` 的 initi
 
 ## 效果区EP汇总（2026-12-03）
 效果区“敌人行动后 EP”显示本回合已生效的持续EP净变化：EPChangePerTurn加上已到开始回合且仍有剩余次数的玩家/敌人EP持续组件，包含显式ep及旧省略resource的组件；排除未来效果、已到期效果、能量与抽牌组件。此值仅为显示汇总，实际结算仍逐实例执行并在归零时立即失败。没有延迟效果时隐藏该行；存在延迟效果时继续显示触发回合和数值。
+
+
+## 当前配置文件组织（2026-12-03）
+玩家卡牌和敌人意图分别在src/game/cards与src/game/enemies下按placeholders.ts、level1.ts、level2.ts、level3.ts四个文件维护，每个文件按编号升序；各自definitions.ts只汇总索引，levels/pools.ts引用各关显式导出的编号列表，不再依赖跨关卡数组切片。旧balance.ts、ocean.ts、incremental.ts已删除。
+
+两类定义统一使用双语name、description、environmentalDescription，固定字段顺序与多行反引号文本格式。敌人displayName合入name，context正文迁入environmentalDescription并以空行分段；重复编号字段和空资料数组删除，内部编号统一读取id。所有现有数值、正文、关卡归属及行为保持不变，历史字段说明以本节为准。通用生成牌Card_001与旧原型Card_002–005、EnemyAction_001–003归入placeholders，不加入关卡起始牌池。详细数据见CardDesigns.md与EnemyActions.md。
+
+
+## EP栏每回合变化（2026-12-03）
+战斗状态栏在EP数值之后显示“（每回合+n）”，英文为“(per turn +n)”。正、负及零值均显示符号，复用效果区本回合已生效的持续EP净变化；未来效果生效、持续效果到期或语言切换时同步刷新，不改变战斗规则。
+
+
+## 玩家持续效果当回合生效（2026-12-03）
+带ongoing的玩家卡牌在打出后立即生效，EP数值旁及效果区的每回合变化同步计入；第一次持续EP在当回合敌人行动后结算，打出瞬间不额外重复发放。amount、duration均保留，第一次结算占一次持续次数，到期按原规则移除；末回合打出的卡牌也参与当回合结算，战斗结束不补发剩余次数。敌人持续效果仍从下一回合开始。卡牌description已移除指定的中英文延后生效短语及等价表述；历史下一回合生效说明以本节为准。
+
+
+## 按关卡维护素材引用（2026-12-03）
+素材引用分别维护于 src/app/assets/level1.ts、level2.ts、level3.ts 的 levelNCardArtwork 与 levelNEnemyArtwork，artwork.ts 继续汇总映射及公共函数，并保留通用牌与旧原型引用。已有路径保留，其余本关卡牌及敌人行动填写空字符串，界面显示统一占位图。后续填写相对 public/ 的路径即可配图；此前集中配置说明以本节为准。

@@ -265,7 +265,7 @@ it.each([2, 3])("starts, restarts and leaves newly opened level %s", (id) => {
   fireEvent.click(screen.getByRole("button", { name: new RegExp(`^Level ${id} `) }));
   fireEvent.click(screen.getByRole("button", { name: "Start Game" }));
   expect(screen.getByText(`Round 1 / ${maxRounds}`)).toBeInTheDocument();
-  expect(screen.getByRole("heading", { name: intentManager(expected.state).current()!.displayName!.en })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: intentManager(expected.state).current()!.name!.en })).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
   expect(screen.getByText(`Round 2 / ${maxRounds}`)).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: "Restart level" }));
@@ -345,9 +345,9 @@ it("shares a configured PNG between hand and effect artwork", () => {
 it("renders intent context as separate bilingual body paragraphs without resetting battle", () => {
   level01.enemyActionSequence = ["EnemyAction_004", "EnemyAction_005"];
   const intent = enemyActions.EnemyAction_004;
-  const original = intent.context;
+  const original = intent.environmentalDescription;
   try {
-    intent.context = { en: ["First context paragraph.", "Second context paragraph."], "zh-CN": ["第一段背景。", "第二段背景。"] };
+    intent.environmentalDescription = { en: "First context paragraph.\n\nSecond context paragraph.", "zh-CN": "第一段背景。\n\n第二段背景。" };
     render(<App />);
     startLevel();
     const first = screen.getByText("First context paragraph.");
@@ -363,7 +363,7 @@ it("renders intent context as separate bilingual body paragraphs without resetti
     expect(screen.queryByText("第一段背景。")).not.toBeInTheDocument();
     expect(screen.getByText("独自驾车意味着车辆的燃油消耗和排放由一名出行者承担。在相近的行程中，拼车通常能降低人均排放。")).toBeInTheDocument();
   } finally {
-    intent.context = original;
+    intent.environmentalDescription = original;
   }
 });
 it("generates fallback cards through normal draws and shows played actions in the discard inspector", () => {

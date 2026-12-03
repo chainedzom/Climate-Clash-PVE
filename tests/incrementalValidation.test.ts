@@ -1,13 +1,15 @@
 import { getArtworkPath } from "../src/app/assets/artwork";
 import { expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
-import { oceanCards } from "../src/game/cards/ocean";
-import { incrementalIntents } from "../src/game/enemies/incremental";
+import { level3Cards as oceanCards } from "../src/game/cards/level3";
+import { level3Intents } from "../src/game/enemies/level3";
+import { level2Intents } from "../src/game/enemies/level2";
 import { enemyActions } from "../src/game/enemies/definitions";
 import { stagePools } from "../src/game/levels/pools";
 import { initializeBattle, playCard, endTurn } from "../src/game/core/battle";
 import { level01 } from "../src/game/levels/level01";
 import type { ActionResult, GameState } from "../src/game/types";
+const incrementalIntents = [...level2Intents.slice(5), ...level3Intents];
 function ok(result: ActionResult<GameState>) {
   if (!result.success) throw new Error(result.error);
   return result.state;
@@ -28,7 +30,7 @@ it("matches proposal EP totals and documents every new card with a placeholder a
     expect(documentation).toContain(card.name["zh-CN"]);
     expect(existsSync(`public/${getArtworkPath("card", card.id)}`)).toBe(true);
   }
-  expect(incrementalIntents.filter((intent) => intent.displayName?.en === "Cool an Empty Toss")).toHaveLength(0);
+  expect(incrementalIntents.filter((intent) => intent.name?.en === "Cool an Empty Toss")).toHaveLength(0);
 });
 it("expires the final scheduled benefit before evaluating the final threshold", () => {
   const rng = () => 0.999;

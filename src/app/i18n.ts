@@ -89,6 +89,7 @@ const en = {
   energyPerTurn: "Energy per turn",
   drawPerTurn: "Cards per turn",
   ongoingEP: "EP after enemy action",
+  epPerTurn: "(per turn {amount})",
   active: "Active cards",
   effectArt: "Global modifier artwork",
   delayed: "Delayed effects",
@@ -185,6 +186,7 @@ const zh: typeof en = {
   energyPerTurn: "每轮能量",
   drawPerTurn: "每轮抽牌",
   ongoingEP: "敌人行动后 EP",
+  epPerTurn: "（每回合{amount}）",
   active: "持续卡牌",
   effectArt: "全局效果卡图",
   delayed: "延迟效果",
@@ -262,8 +264,8 @@ export function formatLog(entry: BattleLog, language: Language): string {
         : `Round ${entry.round}: played ${cards[entry.cardId].name[language]}`;
     case "enemy":
       return chinese
-        ? `第 ${entry.round} 轮：${enemyActions[entry.name]?.displayName?.[language] ?? entry.name}，EP −${entry.amount}`
-        : `Round ${entry.round}: ${enemyActions[entry.name]?.displayName?.[language] ?? entry.name}, EP −${entry.amount}`;
+        ? `第 ${entry.round} 轮：${enemyActions[entry.name]?.name?.[language] ?? entry.name}，EP −${entry.amount}`
+        : `Round ${entry.round}: ${enemyActions[entry.name]?.name?.[language] ?? entry.name}, EP −${entry.amount}`;
     case "ongoing":
       return chinese
         ? `持续效果：EP ${signed(entry.amount)}`
