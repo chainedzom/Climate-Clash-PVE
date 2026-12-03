@@ -22,6 +22,8 @@ export const resourceCategories: Record<ResourceCategory, LocalizedText> = {
   ocean: { en: "OCEAN", "zh-CN": "海洋" },
 };
 const en = {
+  scanToPlay: "Scan the QR code to start playing",
+  gameQrAlt: "QR code to open Climate Clash",
   subtitle: "UCSD · Environmental education card game",
   version: "v0.2.1",
   tagline: "ACT · PLAN · MAKE A LASTING IMPACT",
@@ -119,6 +121,8 @@ const en = {
   unknownError: "This action could not be completed",
 };
 const zh: typeof en = {
+  scanToPlay: "扫描二维码开始游戏",
+  gameQrAlt: "打开 Climate Clash 的二维码",
   subtitle: "UCSD · 环境教育卡牌游戏",
   version: "v0.2.1",
   tagline: "行动 · 规划 · 持续影响",

@@ -75,7 +75,7 @@ export function Hand({ state, language, onPlay, endTurnControl }: {
           <small>{t.energy}</small>
           <strong aria-live="polite">{state.player.energy} <small>/ 999</small></strong>
         </div>
-        <button disabled={!instance || !!reason || !!drag.preview} onClick={() => {
+        <button className="use-card" disabled={!instance || !!reason || !!drag.preview} onClick={() => {
           if (instance && onPlay(instance.instanceId)) setSelectedId(null);
         }}>{t.useCard}</button>
         <button disabled={!instance} onClick={() => setSelectedId(null)}>{t.cancelCard}</button>

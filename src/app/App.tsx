@@ -14,7 +14,7 @@ import type { Language } from "./i18n";
 import { Hand } from "./Hand";
 import { CardClassificationLabel } from "./CardClassificationLabel";
 import { ArtworkImage } from "./ArtworkImage";
-import { placeholderArtwork, getArtworkPath } from "./assets/artwork";
+import { placeholderArtwork, getArtworkPath, publicAssetUrl } from "./assets/artwork";
 
 const postSurveyUrl = "https://docs.google.com/forms/d/e/1FAIpQLSdZPQ80nPx5BlvbLNHrgYXArbIe1MxZZCGydhRH_UvxUl7S_Q/viewform";
 
@@ -373,6 +373,12 @@ export default function App() {
         </details>
       </aside>
       <footer>{t.footer}</footer>
+      <aside className="game-qr" aria-label={t.scanToPlay}>
+        <details open>
+          <summary>{t.scanToPlay}</summary>
+          <img src={publicAssetUrl("climate-clash-qr.png")} alt={t.gameQrAlt} width={720} height={720} />
+        </details>
+      </aside>
     </main>
   );
 }
