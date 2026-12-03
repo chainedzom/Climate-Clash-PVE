@@ -16,13 +16,13 @@ it("plays the real Campus pool and translates duration, enemy names and history 
   fireEvent.click(screen.getByRole("button", { name: "Use" }));
   expect(screen.getByText(/Player: Resident Hall Competition/)).toHaveTextContent("turns remaining: 4");
   fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
-  expect(screen.getByText("85")).toBeInTheDocument();
+  expect(screen.getByText("97")).toBeInTheDocument();
   fireEvent.change(screen.getByRole("combobox"), { target: { value: "zh-CN" } });
   expect(screen.getByText("回合 2 / 5")).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "独自驾车通勤" })).toBeInTheDocument();
-  expect(screen.getByText(/玩家: 宿舍竞赛/)).toHaveTextContent("剩余回合: 4");
+  expect(screen.getByText(/玩家: 宿舍竞赛/)).toHaveTextContent("剩余回合: 3");
   expect(screen.getByText("第 1 轮：污染垃圾分类，EP −15")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /结束回合/ }));
-  expect(screen.getByText(/玩家: 宿舍竞赛/)).toHaveTextContent("剩余回合: 3");
-  expect(screen.getByText("94")).toBeInTheDocument();
+  expect(screen.getByText(/玩家: 宿舍竞赛/)).toHaveTextContent("剩余回合: 2");
+  expect(screen.getByText("106")).toBeInTheDocument();
 });

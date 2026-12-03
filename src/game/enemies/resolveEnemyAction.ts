@@ -12,7 +12,7 @@ export function resolveEnemyAction(state: GameState): string | null {
     state.log.push({
       type: "enemy",
       round: state.round,
-      name: intent.name,
+      name: intent.id,
       amount: intent.epLoss,
     });
   }

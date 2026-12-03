@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { ActionResult, GameState } from "../game/types";
+import type { ActionResult, GameState, ModifierSource } from "../game/types";
 import {
   playCard,
   endTurn,
@@ -63,6 +63,16 @@ export default function App() {
     } else setError(result.error);
   };
   const intent = state ? intentManager(state) : null;
+  // Derive temporary event artwork from live instances so expiration removes it.
+  const effectArtworkSources = new Map<string, ModifierSource>();
+  if (state) {
+    for (const source of state.modifierSources) {
+      effectArtworkSources.set(`${source.kind}:${source.id}`, source);
+    }
+    for (const card of state.player.activeEffects) {
+      effectArtworkSources.set(`card:${card.definitionId}`, { kind: "card", id: card.definitionId });
+    }
+  }
   const ongoingEP = state ? state.modifiers.EPChangePerTurn + state.ongoingEffects
     .filter((effect) => effect.remaining > 0 && effect.startRound <= state.round &&
       (!effect.resource || effect.resource === "ep"))
@@ -195,7 +205,10 @@ export default function App() {
             </div>
             <div>
               <small>{t.ep}</small>
-              <strong aria-live="polite">{state.ep}</strong>
+              <strong aria-live="polite">
+                <span>{state.ep}</span>{" "}
+                <small>{t.epPerTurn.replace("{amount}", signed(ongoingEP))}</small>
+              </strong>
             </div>
             <div>
               <small>{t.threshold}</small>
@@ -207,7 +220,7 @@ export default function App() {
               <p className="eyebrow">{state.enemy.id}</p>
               <h2>
                 {state.result === "playing"
-                  ? (intent?.current()?.displayName?.[language] ?? intent?.current()?.name ?? t.noAction)
+                  ? (intent?.current()?.name[language] ?? t.noAction)
                   : t.ended}
               </h2>
               {state.result === "playing" && intent?.current()?.Hard_Hit && <span className="badge hard-hit-badge">{t.hardHit}</span>}
@@ -216,11 +229,11 @@ export default function App() {
                   ? intent?.current()?.description[language]
                   : t.locked}
               </p>
-              {state.result === "playing" && intent?.current()?.context?.[language].map((paragraph, index) => (
+              {state.result === "playing" && intent?.current()?.environmentalDescription[language].split("\n\n").filter(Boolean).map((paragraph, index) => (
                 <p className="intent-context" key={index}>{paragraph}</p>
               ))}
               <small>
-                {t.nextIntent}: {intent?.next()?.displayName?.[language] ?? intent?.next()?.name ?? t.none}
+                {t.nextIntent}: {intent?.next()?.name[language] ?? t.none}
                 {intent?.next()?.Hard_Hit ? ` (${t.hardHit})` : ""} {" "}
                 {t.references}
               </small>
@@ -229,7 +242,7 @@ export default function App() {
               path={state.result === "playing" && intent?.current()
                 ? getArtworkPath("enemy", intent.current()!.id) : placeholderArtwork}
               alt={state.result === "playing" && intent?.current()
-                ? `${t.intentIllustration}: ${intent.current()?.displayName?.[language] ?? intent.current()?.name}`
+                ? `${t.intentIllustration}: ${intent.current()?.name[language]}`
                 : t.intentIllustrationEnded} />
           </section>
           {state.result !== "playing" && (
@@ -276,7 +289,7 @@ export default function App() {
                 .join(", ") || t.none}
             </p>
             <ul className="effect-art-list" aria-label={t.effectArt}>
-              {state.modifierSources.map(({ kind, id }) => (
+              {Array.from(effectArtworkSources.values()).map(({ kind, id }) => (
                 <li key={`${kind}:${id}`}>
                   <ArtworkImage
                     className="card-art"
@@ -299,7 +312,7 @@ export default function App() {
                 <li key={index}>
                   {effect.source.kind === "card" ? t.playerSource : t.enemySource}: {effect.source.kind === "card"
                     ? cards[effect.source.id].name[language]
-                    : enemyActions[effect.source.id].displayName?.[language] ?? effect.source.id}
+                    : enemyActions[effect.source.id].name?.[language] ?? effect.source.id}
                   {` · ${effect.resource === "energy" ? t.energy : effect.resource === "draw" ? t.drawPerTurn : "EP"} ${signed(effect.amount)} · ${t.remaining}: ${effect.remaining} · ${t.begins}: ${effect.startRound} · ${effect.resource && effect.resource !== "ep" ? t.turnStart : t.afterEnemy}`}
                 </li>
               ))}

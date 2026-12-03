@@ -4,12 +4,6 @@ export type BattleLog =
   | { type: "card"; round: number; cardId: string }
   | { type: "enemy"; round: number; name: string; amount?: number }
   | { type: "ongoing"; amount: number };
-export interface EducationalReference {
-  title: string;
-  url: string;
-  sourceName: string;
-  description?: string;
-}
 export interface GlobalModifiers {
   cardsDrawnPerTurn: number;
   energyGainedPerTurn: number;
@@ -65,16 +59,14 @@ export interface CardInstance {
 }
 export interface EnemyIntent {
   Hard_Hit: boolean;
-  context?: { en: string[]; "zh-CN": string[] };
   id: string;
-  name: string;
+  name: LocalizedText;
   description: LocalizedText;
   epLoss: number;
-  displayName?: LocalizedText;
   energyChange?: number;
   ongoingEffects?: ScheduledComponent[];
   modifierChanges?: Partial<GlobalModifiers>;
-  environmentalDescription: EducationalReference[];
+  environmentalDescription: LocalizedText;
 }
 export interface LevelConfig {
   id: string;

@@ -22,12 +22,12 @@ it.each([1, 2, 3])("previews actual seeded intents and no next action on the las
   for (let index = 0; index < schedule.length; index++) {
     const intent = enemyActions[schedule[index]];
     const next = schedule[index + 1] ? enemyActions[schedule[index + 1]] : undefined;
-    expect(screen.getByRole("heading", { name: intent.displayName!.en })).toBeInTheDocument();
-    expect(screen.getByText(/^Next intent:/)).toHaveTextContent("Next intent: " + (next?.displayName!.en ?? messages.en.none));
+    expect(screen.getByRole("heading", { name: intent.name!.en })).toBeInTheDocument();
+    expect(screen.getByText(/^Next intent:/)).toHaveTextContent("Next intent: " + (next?.name!.en ?? messages.en.none));
     expect(screen.queryByText("Hard Hit", { exact: true }) !== null).toBe(intent.Hard_Hit);
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "zh-CN" } });
-    expect(screen.getByRole("heading", { name: intent.displayName!["zh-CN"] })).toBeInTheDocument();
-    expect(screen.getByText(/^下一意图:/)).toHaveTextContent("下一意图: " + (next?.displayName!["zh-CN"] ?? messages["zh-CN"].none));
+    expect(screen.getByRole("heading", { name: intent.name!["zh-CN"] })).toBeInTheDocument();
+    expect(screen.getByText(/^下一意图:/)).toHaveTextContent("下一意图: " + (next?.name!["zh-CN"] ?? messages["zh-CN"].none));
     expect(screen.queryByText("重击", { exact: true }) !== null).toBe(intent.Hard_Hit);
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "en" } });
     fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));

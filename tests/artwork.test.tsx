@@ -1,9 +1,11 @@
-import { balanceIntents } from "../src/game/enemies/balance";
+import { level1Intents } from "../src/game/enemies/level1";
+import { level2Intents } from "../src/game/enemies/level2";
 import { existsSync, readFileSync } from "node:fs";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it } from "vitest";
 import { ArtworkImage } from "../src/app/ArtworkImage";
 import { cardArtwork, getArtworkPath, placeholderArtwork, publicAssetUrl } from "../src/app/assets/artwork";
+const balanceIntents = [...level1Intents, ...level2Intents.slice(0, 5)];
 
 afterEach(cleanup);
 
@@ -50,8 +52,10 @@ it("uses the placeholder immediately for an empty path", () => {
   expect(screen.getByAltText("")).toHaveAttribute("src", publicAssetUrl(placeholderArtwork));
 });
 
-it("maps every balance intent to its numbered PNG without requiring the file yet", () => {
+it("maps balance intent artwork to its configured PNG location", () => {
   for (const { id } of balanceIntents) {
-    expect(getArtworkPath("enemy", id)).toBe(`enemy-actions/${id}.png`);
+    const cityIntent = level2Intents.find((intent) => intent.id === id);
+    const path = cityIntent ? `cards/Level2/${cityIntent.name.en}.png` : `enemy-actions/${id}.png`;
+    expect(getArtworkPath("enemy", id)).toBe(path);
   }
 });

@@ -8,8 +8,8 @@
 | --- | --- | --- |
 | 领域数据类型 | `src/game/types/index.ts` | `CardDefinition`、`LevelConfig`、`EnemyIntent`、`GlobalModifiers`、`GameState` 等类型 |
 | 卡牌数据 | `src/game/cards/definitions.ts` | `cards`；每张卡的编号、双语名称/描述、费用、行动/事件分类（`cardType`）、资源类别、效果和资料字段 |
-| 卡牌费用 | `src/game/cards/definitions.ts` | 各 `Card_###` 的 `cost` 字段；卡牌使用时由 `src/game/core/battle.ts` 校验并扣除 |
-| 卡牌效果 | `src/game/cards/definitions.ts` | 各卡的 `effects` 字段；效果执行由 `src/game/core/battle.ts` 分派 |
+| 卡牌费用 | `src/game/cards/placeholders.ts`、`level1.ts`、`level2.ts`、`level3.ts` | 各 `Card_###` 的 `cost` 字段；卡牌使用时由 `src/game/core/battle.ts` 校验并扣除 |
+| 卡牌效果 | `src/game/cards/placeholders.ts`、`level1.ts`、`level2.ts`、`level3.ts` | 各卡的 `effects` 字段；效果执行由 `src/game/core/battle.ts` 分派 |
 | 敌人行为数据 | `src/game/enemies/definitions.ts` | `enemyActions`，包含编号、双语描述、`epLoss` 和可选的 `modifierChanges` |
 | 敌人行为结算 | `src/game/enemies/resolveEnemyAction.ts` | `resolveEnemyAction`，由 `endTurn` 调用 |
 | 敌人候选池与重击回合 | `src/game/levels/level01.ts`、`level02.ts`、`level03.ts` | `enemyActionSequence`、`hardHitRounds`、`maxRounds`；意图的 `Hard_Hit` 在 enemies 定义中配置，EnemyIntentManager 生成不重复意图表，战斗状态保存 `enemy.intentSeed` 与 `enemy.intentSchedule` |
@@ -38,7 +38,7 @@
 ## 牌堆与随机数据
 
 - 起始牌堆的卡牌编号和数量位于 `src/game/levels/level01.ts` 的 `startingDeck`。
-- Card_001 为双堆耗尽时按缺少抽牌数生成的「另辟蹊径」，定义于 `src/game/cards/definitions.ts`；不加入起始牌组，使用后立即增加3 EP并移出战斗。实例编号由 `GameState.nextCardInstanceId` 单调分配。
+- Card_001 为双堆耗尽时按缺少抽牌数生成的「另辟蹊径」，定义于 `src/game/cards/placeholders.ts`；不加入起始牌组，使用后立即增加3 EP并移出战斗。实例编号由 `GameState.nextCardInstanceId` 单调分配。
 - 行动牌在全部效果结算后移入弃牌堆，同回合重新抽到可再次使用。
 - 卡牌实例、初始抽取、抽牌、弃牌堆重洗位于 `src/game/core/battle.ts`。
 - Fisher–Yates 洗牌函数为 `shuffle`，随机源可由调用方注入；类型定义位于 `src/game/types/index.ts` 的 `RandomSource`。
@@ -46,3 +46,9 @@
 ## 运行时组装关系
 
 `src/game/core/battle.ts` 的 `initializeBattle` 读取关卡配置、卡牌定义和全局默认效果，组装 `GameState`。战斗进行中，卡牌效果通过 `GlobalEffectManager` 修改全局修正，敌人行动通过 `EnemyIntentManager` 读取关卡中的行为序列；React 界面从 `src/app/App.tsx` 读取状态并通过 `src/app/i18n.ts` 展示文案。
+
+
+## 按关卡维护定义（2026-12-03）
+卡牌配置位于src/game/cards/{placeholders,level1,level2,level3}.ts，敌人配置位于src/game/enemies下同名四文件。每文件按id升序，definitions.ts仅汇总索引。关卡编号列表直接由对应数组导出，levels/pools.ts统一引用。旧balance.ts、ocean.ts、incremental.ts不再存在。
+
+两类配置的name、description、environmentalDescription均为双语字符串对象；敌人不再有displayName、context或空引用数组。引擎与战斗日志读取敌人id，界面读取name[language]；环境正文按双空行分段显示。effects、ongoingEffects、energyChange、modifierChanges等运行时字段保持原含义与数值。
