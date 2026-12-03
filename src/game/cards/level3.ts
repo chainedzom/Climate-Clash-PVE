@@ -66,7 +66,7 @@ export const level3Cards: CardDefinition[] = [
       "zh-CN": `海岸岩石上的小动物和藻类可能不易察觉。请小心踩在裸露岩石或沙地上，避免踩伤海洋生物。`,
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "wildlife",
     cost: 2,
     effects: [
       {
@@ -90,7 +90,7 @@ export const level3Cards: CardDefinition[] = [
       "zh-CN": `观察潮池动物，不将它们带离栖息地。让动物、贝壳和岩石留在原处，有助于保护维系这一生态系统的栖息环境和相互关系。`,
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "wildlife",
     cost: 1,
     effects: [
       {
@@ -143,7 +143,7 @@ export const level3Cards: CardDefinition[] = [
       "zh-CN": `在受污染的径流到达海岸前将其收集并过滤。在拉霍亚海滩，圣迭戈的凯洛格公园绿色停车场项目旨在收集、过滤停车区域及附近街道的径流，并让其下渗，以帮助保护沿海水域。`,
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "water",
     cost: 4,
     effects: [
       {
@@ -167,7 +167,7 @@ export const level3Cards: CardDefinition[] = [
       "zh-CN": `游客教育和细致管理有助于保护脆弱的潮池栖息地。在圣迭戈，研究发现踩踏、采集和干扰海洋生物造成了损害后，卡布里约国家纪念地于1996年启动了潮池保护、教育与恢复计划。`,
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "wildlife",
     cost: 3,
     effects: [
       {
@@ -195,7 +195,7 @@ export const level3Cards: CardDefinition[] = [
       "zh-CN": `选择矿物防晒霜，替代含有潜在有害化学紫外线过滤成分的防晒霜，以减少防晒产品被冲入海水后对海洋生物的影响。`,
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "ocean",
     cost: 3,
     effects: [
       {
@@ -249,7 +249,7 @@ export const level3Cards: CardDefinition[] = [
       "zh-CN": `在能够收集和管理废水的设施洗车，避免污浊的洗车水流入雨水排水口并最终进入海洋。`,
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "water",
     cost: 1,
     effects: [
       {

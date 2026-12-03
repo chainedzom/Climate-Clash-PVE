@@ -70,7 +70,7 @@ export const level1Cards: CardDefinition[] = [
       "zh-CN": `按自己的食量取餐，需要时再添。减少剩餐也能节约种植、加工和运输食物所需的水和能源。`,
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "food",
     cost: 2,
     effects: [
       {
@@ -94,7 +94,7 @@ export const level1Cards: CardDefinition[] = [
       "zh-CN": `节水型淋浴喷头可减少使用时的水流量。减少热水用量既能节约用水，也能节省加热热水所需的能源。`,
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "water",
     cost: 2,
     effects: [
       {
@@ -166,7 +166,7 @@ export const level1Cards: CardDefinition[] = [
       "zh-CN": `电动公交车不产生尾气排放，有助于改善校园道路沿线的空气质量。共享公共交通还能减少出行所需的车辆数量。`,
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "air",
     cost: 2,
     effects: [
       {
@@ -195,7 +195,7 @@ export const level1Cards: CardDefinition[] = [
       "zh-CN": `分享实用食谱，帮助学生自己做饭并利用已有食材。合理规划份量，并在条件允许时在家烹饪，可以减少食物浪费和对单独配送餐食的依赖。`,
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "food",
     cost: 1,
     effects: [
       {

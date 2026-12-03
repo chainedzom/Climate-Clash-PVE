@@ -66,7 +66,7 @@ export const level2Cards: CardDefinition[] = [
       "zh-CN": `修复漏水，将喷头对准植物而非路面。仅在需要时浇水，可以节约淡水并减少不必要的径流。`
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "water",
     cost: 3,
     effects: [
       {
@@ -90,7 +90,7 @@ export const level2Cards: CardDefinition[] = [
       "zh-CN": `持续重复使用袋子、杯子和容器，减少选择一次性用品。延长使用时间可以减少垃圾，以及制造替代用品所需的资源。`
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "materials",
     cost: 3,
     effects: [
       {
@@ -172,7 +172,7 @@ export const level2Cards: CardDefinition[] = [
       "zh-CN": `雨水花园和透水地面有助于雨水渗入土壤，减少将油污、垃圾和其他污染物带入水道的径流。`
     },
     cardType: "action",
-    resourceCategory: "energy",
+    resourceCategory: "water",
     cost: 1,
     effects: [
       {

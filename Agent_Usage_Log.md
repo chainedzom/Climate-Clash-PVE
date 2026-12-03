@@ -801,3 +801,10 @@
 - Files: cards/level2.ts, enemies/level2.ts, levels/level02.ts, CardDesigns.md, EnemyActions.md; tests/level2Balance, enemyIntents, balance, incremental and incrementalValidation; README.md, Stages.md and this log. Prior deletion changes to artwork/configuration tests retained. Unrelated user edits preserved.
 - Validation: 48 targeted tests passed, including seven card execution cases, final pollution/threshold, removed IDs and 100-seed scheduling. Full suite before: 208 passed/42 failed; after: 209 passed/42 failed, identical failure names (one extra parameterized case from new ongoing card configuration). Eight additional focused cases subsequently passed. ESLint, TypeScript and production build passed. Existing unrelated failures remain; no browser visual inspection, commit or deployment.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+
+
+## 2026-12-03 — Assign action cards to natural resources
+- Assigned one primary resource category per themed action card using existing environmental descriptions across cards/level1.ts, level2.ts and level3.ts. Food actions use food; water conservation/runoff/wastewater use water; reusables use materials; tide-pool life protection uses wildlife; mineral sunscreen uses ocean; electric buses use air. Energy-related travel and infrastructure retain energy. Events and unthemed legacy placeholders retain their categories. No costs, effects or battle rules changed.
+- Updated CardDesigns.md, README.md and Stages.md; corrected the stale Card_006 effect table entry to match existing code.
+- Validation: 24 related configuration, City balance, hand and pile tests passed; ESLint and TypeScript/Vite production build passed. Full suite and browser visual inspection not run; no deployment. No unfinished work within this request.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
