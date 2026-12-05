@@ -5,4 +5,10 @@ coverage/
 .env*
 !.env.example
 .vercel
-.env*
+.local-tools/
+*.log
+.DS_Store
+Thumbs.db
+*.pem
+*.key
+*.pfx

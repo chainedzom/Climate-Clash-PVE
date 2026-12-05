@@ -14,7 +14,7 @@ it("resolves newly supplied Ocean illustrations with their exact filenames", () 
     ["card", "Card_028", "Choose Mineral Sunscreen.png"],
     ["card", "Card_029", "beach cleanup.png"],
     ["card", "Card_030", "Wash Cars Responsibly.png"],
-    ["enemy", "EnemyAction_023", "Runoff Surge.png"],
+    ["enemy", "EnemyAction_026", "Runoff Surge.png"],
     ["enemy", "EnemyAction_025", "Cigarette Butt Litter.png"],
   ] as const;
   for (const [kind, id, filename] of entries) {

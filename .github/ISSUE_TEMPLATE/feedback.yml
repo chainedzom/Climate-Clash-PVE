@@ -1,0 +1,10 @@
+name: General or documentation feedback
+description: Share feedback, ask a usage question or report unclear documentation.
+body:
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Feedback or question
+      description: Include the relevant screen or document. Do not include personal survey responses.
+    validations:
+      required: true

@@ -505,3 +505,34 @@ Card_031–033、EnemyAction_027–028已删除，定义、自动派生牌池、
 - 将用户提供的二维码原图复制到public/climate-clash-qr.png，App.tsx全局挂载右下侧固定浮窗，覆盖所有页面与战斗状态；提供英中提示与替代文本，可折叠展开。
 - styles.css沿用现有配色，桌面宽180px、窄屏140px及底部留白为本次临时布局参数，不视为最终视觉设计。未改变规则、卡牌或数值。
 - 新增tests/gameQr.test.tsx验证静态资源、初始展开、导航至战斗及语言切换后保留二维码与战斗。1项相关测试、lint、TypeScript及生产构建通过。未进行真实浏览器视觉或实机扫码检查，未部署；同步README与英文日志。
+
+
+## 开源准备与审查（2026-12-04）
+- 根据OpenSource.md完成本地与GitHub现状审查；新增CI、Dependabot、Issue/PR模板、英文贡献/支持/安全文档、README.en.md、AI致谢、第三方权利审查记录和docs/OpenSourceSetupReport.md。保留中文README与所有根目录文档。
+- 通过GitHub官方CLI登录确认仓库Private、用户Admin、仅一名协作者；更新简介、5个主题与feedback标签。经用户单独确认启用Dependabot Alerts及Security Updates并验证。不改变部署、权限、合并策略或仓库可见性；未提交、推送或发布。
+- 扫描本地refs可达57个提交中的535个文本版本，常见凭据模式无命中；57个二进制版本未做内容审查。历史存在非匿名邮箱，素材/课程内容授权、QR目的地和Vercel fork/环境隔离仍待人工确认。用户明确暂不添加LICENSE；不能标记公开安全审查完成。
+- 兼容范围依赖更新后漏洞15→7（5 moderate、2 critical，均开发工具链）；生产依赖审计0。剩余修复需评估Vitest主版本升级，未强制更新。私有仓库分支保护API返回套餐限制403，待公开获批后再配置，无付费服务。
+- 同步两项旧图片测试断言（Runoff Surge当前为EnemyAction_026，Card_028已有实图），未改游戏代码、规则、素材或设计。验证：23个文件261项测试全部通过；lint、TypeScript/Vite构建通过；npm ci --ignore-scripts安装通过；本地首页/入口HTTP200，未做浏览器视觉检查。CI及Issue模板为本地准备，尚未远程运行。
+
+
+## 版权范围、贡献署名与安全修复（2026-12-04）
+- 用户确认全部软件开发与代码实现由本人负责，MIT版权署名采用chainedzom；新增标准LICENSE和LICENSE_SCOPE.md，将有权授权的原创实现代码纳入MIT，非代码文案/图片/设计与课程文档排除，嵌于源码中的非代码文本亦单独审查。package元数据明确指向范围说明。
+- 中英文README分设Software Development and Maintenance、Project Contributors及Generative AI Acknowledgements；团队的构思、建议、讨论与优化方向单独致谢，未确认个人署名采用集体占位，不强制GitHub账号。新增docs/Contributors.md供逐人确认公开署名与内容授权，保留AI_ACKNOWLEDGEMENTS及旧日志，不编造提交或共同作者，不改变历史或仓库权限。
+- 独立盘点非代码内容：docs/NonCodeRightsReview.md、51项静态资源SHA-256及选定元数据标记清单、43项含文案/设计文件清单；权属、许可和公开授权仍待确认，未将记录等同于授权通过。未改动卡牌设计、文案正文、素材或游戏规则。
+- Vitest与coverage-v8同步升级至5.1.2（Vite保持7.3.7），明确Node支持范围；审计由剩余7项降为0。CI改为完整覆盖率测试，测试worker限制2避免覆盖率并行负载超时，未延长5秒限制或放宽断言。
+- 验证：普通全量261项通过；首次覆盖率1项超时，限制worker后261项全部通过。语句96.89%、分支93.94%、函数95.86%、行97.47%（新版统计口径，不与旧报告直接比较）；lint、TypeScript/Vite构建、YAML及文档相对链接检查通过。最终安装与验证结果见开源报告。
+- 保持仓库私有，未提交、推送、部署、打Tag或发布；远程CI仍待合并后验证，公开前仍须用户最终确认。团队署名和非代码权限、历史身份公开及Vercel fork/环境隔离审查未完成。
+- 最终正常npm ci干净安装成功（安装261包、审计0项）；npm 11提示esbuild脚本授权警告，未批量放行脚本，不声明全部生命周期脚本已执行。51个素材哈希、LICENSE署名及锁文件一致性检查通过。
+- 干净安装后再次执行TypeScript/Vite生产构建通过，最终diff空白及文档相对链接检查通过。
+
+
+## 已确认团队署名（2026-12-04）
+- 按用户确认将软件开发、维护及MIT版权署名统一为Yuxuan Wang；团队贡献者列为Joshua Chin、Devin Lee、Hanyin Liu，成员已同意署名，不推断个人分工。同步中英文README、LICENSE、许可范围、第三方审查记录、贡献记录与开源报告；GitHub仓库URL与账户标识保持实际值。
+- 署名确认不等于非代码内容公开或再许可授权，该审查与最终Public确认仍待完成。保留AI致谢及历史日志，不修改Git历史、权限或部署。
+- 验证：全量261项测试、lint、TypeScript/Vite构建及diff空白检查通过；署名一致性检查确认LICENSE仅列Yuxuan Wang。未提交、推送或公开。
+
+
+## 私有准备分支提交前检查（2026-12-04）
+- 用户授权检查遗留工作并创建分支提交推送；本地与远程main一致，31项待提交文件的常见凭据模式、YAML与相对链接检查无阻塞。图片/课程内容授权及历史身份等仍属正式公开前待办，不妨碍私有准备分支提交。
+- 使用codex/open-source-setup；CI增加该分支push触发，以便不合并main即可验证。新分支可能触发现有Vercel自动预览，未手动部署、修改生产配置或公开仓库。提交前运行完整覆盖率、lint、类型检查及构建，结果见后续记录。
+- 提交前最终验证：23个测试文件261项覆盖率测试通过，lint、TypeScript/Vite构建及暂存diff空白检查通过；npm audit为0。31个文件纳入准备提交，本地.env.local、.vercel与.local-tools均排除。
