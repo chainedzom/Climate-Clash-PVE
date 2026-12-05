@@ -77,7 +77,7 @@ it("falls back for failed event artwork and clears it on restart", () => {
   fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Restart" }));
   expect(artwork).toBeEmptyDOMElement();
 });
-it("keeps shared artwork until the last event instance expires and supports unconfigured artwork", () => {
+it("keeps shared artwork until the last event instance expires", () => {
   const state = fixture();
   state.player.activeEffects = [
     { instanceId: "first", definitionId: "Card_028" },
@@ -89,7 +89,7 @@ it("keeps shared artwork until the last event instance expires and supports unco
   ];
   show(state);
   const artwork = screen.getByRole("list", { name: "Global modifier artwork" });
-  expect(within(artwork).getByAltText("")).toHaveAttribute("src", publicAssetUrl(placeholderArtwork));
+  expect(within(artwork).getByAltText("")).toHaveAttribute("src", publicAssetUrl(getArtworkPath("card", "Card_028")));
   fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));
   expect(within(artwork).getAllByRole("listitem")).toHaveLength(1);
   fireEvent.click(screen.getByRole("button", { name: /End Turn/ }));

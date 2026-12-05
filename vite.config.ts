@@ -4,6 +4,7 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: "jsdom",
+    maxWorkers: 2,
     setupFiles: ["./tests/setup.ts"],
     coverage: {
       include: ["src/**/*.{ts,tsx}"],

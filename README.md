@@ -1,5 +1,9 @@
 # Climate Clash
 
+[English overview](README.en.md) · [贡献指南](CONTRIBUTING.md) · [反馈与支持](SUPPORT.md) · [安全报告](SECURITY.md) · [开源设置报告](docs/OpenSourceSetupReport.md)
+
+开源准备（2026-12-04）：仓库仍为 Private。经本人确认，有权授权的原创实现代码采用 [MIT License](LICENSE)，版权署名为 Yuxuan Wang；具体范围见 [LICENSE_SCOPE.md](LICENSE_SCOPE.md)。图片、卡牌及教育文案、设计/课程文档的授权与历史身份公开仍待确认，不表示整个游戏资源均已获得MIT许可。已增加 CI、Dependabot、Issue/PR 模板与英文公开文档，配置随开源准备分支提交，尚未合并main；远程CI结果以实际运行记录为准。Node.js 支持22.12+的22系列、24系列或26及以上，推荐22 LTS，本地验证使用24.18.0；无需应用环境变量。现有 [Vercel 原型](https://climate-clash-pve.vercel.app) 的部署配置保留，本次未部署。Vitest及覆盖率工具已升级至5.1.2，依赖审计0项；完成非代码权利与隐私审查并获得最终确认后才可公开。
+
 第一关新增插图已接入（2026-12-03）：`src/app/assets/level1.ts` 将 EnemyAction_004–010 按意图名称对应到 `public/cards/Level1/` 的7张 PNG，保留原文件名（含空格和大小写）。
 
 面向 UCSD 学生和周边居民的环境教育卡牌策略网页原型，以有限回合行动展示个人行动与持续环境影响的关系。当前已完成可游玩的编号占位原型，核心规则与界面流程已通过自动化测试。
@@ -314,3 +318,16 @@ Card_031–033、EnemyAction_027–028已删除，定义、自动派生牌池、
 
 ## 游戏二维码浮窗（2026-12-03）
 页面右下侧固定显示用户提供的public/climate-clash-qr.png原图，菜单、问卷、选关、关卡介绍及战斗共用，滚动时保留。提示默认英文“Scan the QR code to start playing”，切换中文显示“扫描二维码开始游戏”；图片替代文本同步切换。点击提示可折叠/展开，不重置战斗。窄屏缩小浮窗，页面底部留出空间便于滚动查看内容。
+
+
+## Software Development and Maintenance
+
+**Yuxuan Wang**：负责全部软件开发、代码实现与维护。LICENSE仅列经确认的代码版权持有人；生成式AI辅助使用见下方致谢。
+
+## Project Contributors
+
+**Joshua Chin、Devin Lee、Hanyin Liu**：参与项目构思、启发性建议、设计讨论及优化方向，未直接参与代码编写；署名已由项目负责人确认获得成员同意，不推断个人分工，不要求GitHub账号或链接。详见 [贡献记录](docs/Contributors.md)。此署名确认不替代非代码内容的公开及再许可授权，也不自动产生代码版权、Git共同作者记录或仓库访问权限。
+
+## Generative AI Acknowledgements
+
+保留课程要求的 [生成式AI致谢](AI_ACKNOWLEDGEMENTS.md) 与英文 [Agent使用日志](Agent_Usage_Log.md)，说明开发中的AI辅助；未知模型、token及耗时不估算。非代码内容按 [独立权利审查](docs/NonCodeRightsReview.md) 和逐项清单确认。
