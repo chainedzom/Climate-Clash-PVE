@@ -1,8 +1,18 @@
 # Open Source Setup Report
 
-Review date: 2026-12-04 (America/Los_Angeles). Repository: [chainedzom/Climate-Clash-PVE](https://github.com/chainedzom/Climate-Clash-PVE). This report records executed work separately from proposals. Public release is **not approved or complete**.
+## Educational-text authorization update (2026-12-06)
 
-## Private preparation branch handoff
+The maintainer explicitly authorized CC BY 4.0 for original game educational text in English and Simplified Chinese. [LICENSE_SCOPE.md](../LICENSE_SCOPE.md) lists exact fields and document reproductions; [LICENSE-CONTENT.md](../LICENSE-CONTENT.md) provides the notice, official terms and collective attribution. Original implementation remains MIT. This supersedes earlier blanket statements that all educational text lacks a selected license. Historical records and pending provenance evidence remain intact; authorization is not independent proof of individual authorship or third-party permission. Images, third-party excerpts, survey wording and other course/design/document prose remain outside this grant.
+
+Review date: 2026-12-04 (America/Los_Angeles). Repository: [chainedzom/Climate-Clash-PVE](https://github.com/chainedzom/Climate-Clash-PVE). This report records executed work separately from proposals. GitHub visibility and merge status were verified on 2026-12-06.
+
+## Public repository status (2026-12-06)
+
+GitHub reports public visibility and default branch `main`. The comparison API confirms that preparation commit `5dc72e7` is an ancestor of `main`. CI, Dependabot configuration and community templates are on the default branch. Individual non-code permissions, historical identity review and deployment settings remain tracked separately. The [AI Use Policy](ai-policy.md) links to the existing usage log.
+
+The sections below preserve the earlier private setup record.
+
+## Historical private preparation branch handoff
 
 The owner authorized pre-commit review and a new branch commit/push. The preparation branch is codex/open-source-setup; main and repository visibility remain unchanged. The previous no-commit/no-push statements below record earlier work only. CI now also runs on pushes to this preparation branch so hosted validation does not require a merge or PR. Actual remote results are reported after push. Dependabot configuration and default community templates take effect after merge to the default branch. Remaining non-code permissions, historical identity disclosure and Vercel security review are publication gates, not blockers to this private preparation push. Existing Vercel integration may automatically create a preview for a non-production branch; no production deployment or manual deployment is requested.
 

@@ -6,7 +6,7 @@ An environmental education single-player PvE card-game prototype for UCSD studen
 
 [Play the deployed prototype](https://climate-clash-pve.vercel.app) · [Repository](https://github.com/chainedzom/Climate-Clash-PVE) · [Issues](https://github.com/chainedzom/Climate-Clash-PVE/issues) · [Pull requests](https://github.com/chainedzom/Climate-Clash-PVE/pulls) · [Releases](https://github.com/chainedzom/Climate-Clash-PVE/releases)
 
-The repository is currently private; GitHub links require access. Original implementation code the maintainer has the right to license is covered by [MIT](LICENSE), within [LICENSE_SCOPE.md](LICENSE_SCOPE.md). Non-code assets, narrative/educational wording (including embedded text), design/course materials and prose documentation are excluded pending separate authorization. No release has been published. Rights/privacy review and final owner approval are required before Public visibility. See [the setup report](docs/OpenSourceSetupReport.md).
+The GitHub repository is public and the open-source setup is merged into the default branch, `main`. Original implementation code the maintainer has the right to license is covered by [MIT](LICENSE), within [LICENSE_SCOPE.md](LICENSE_SCOPE.md). Original English and Simplified Chinese game educational text is licensed under [CC BY 4.0](LICENSE-CONTENT.md); exact fields and document reproductions are listed in [LICENSE_SCOPE.md](LICENSE_SCOPE.md). Code remains MIT. Credit the Climate Clash project contributors, link the source and license, and indicate changes. Images, third-party excerpts and other course/design/document content are outside this grant pending separate authorization. No release has been published. See [the setup report](docs/OpenSourceSetupReport.md).
 
 ## Features and limitations
 
@@ -57,4 +57,4 @@ Use the [contribution guide](CONTRIBUTING.md) and [issue forms](SUPPORT.md). See
 
 ## Generative AI Acknowledgements
 
-The course-related [Generative AI Acknowledgements](AI_ACKNOWLEDGEMENTS.md) and [agent usage log](Agent_Usage_Log.md) are retained. Unavailable metrics are not estimated. Non-code rights remain tracked independently in [the rights review](docs/NonCodeRightsReview.md).
+See the [AI Use Policy](docs/ai-policy.md). The course-related [Generative AI Acknowledgements](AI_ACKNOWLEDGEMENTS.md) and [agent usage log](Agent_Usage_Log.md) are retained. Unavailable metrics are not estimated. Non-code rights remain tracked independently in [the rights review](docs/NonCodeRightsReview.md).
