@@ -903,3 +903,24 @@
 - Preparation branch: codex/open-source-setup. Extended CI push trigger to this branch for hosted validation without merging main or creating a PR. Updated handoff docs; existing Vercel Git integration may create a preview automatically. No manual/production deployment or visibility change requested. Final validation and push results are reported after execution.
 - Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
 - Pre-commit validation: all 261 coverage tests across 23 files, ESLint, TypeScript/Vite build and staged whitespace checks passed; npm audit returned zero. Exactly 31 preparation files staged; local environment/deployment/tool files excluded.
+
+
+## 2026-12-06 — Document public repository status and AI use
+
+- Tool: OpenAI Codex (GPT-6.2 Sol).
+- Verified public visibility and that the preparation commit is included in main. Updated the repository documentation and drafted the AI Use Policy using the supplied document as a format reference. Linked the existing usage log and acknowledgements.
+- Validation: 261 tests passed. ESLint, TypeScript/Vite build, relative documentation links and whitespace checks passed.
+
+
+## 2026-12-06 — License game educational text under CC BY 4.0
+- Applied the user's explicit authorization through LICENSE-CONTENT.md and field-level LICENSE_SCOPE.md. Covered original English/Simplified Chinese card/enemy text, level introductions, concepts and document reproductions; retained MIT for code and exceptions for images, third-party material and other prose.
+- Synchronized both READMEs, rights review/inventory, third-party notices and setup report, preserving prior work/history. Collective credit does not infer individual authorship or prove third-party clearance. No gameplay, design, text body, commit, push or deployment changes.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable. Validation follows.
+- Validation: all 261 tests across 23 files passed; ESLint, TypeScript/Vite build, 65 relative documentation links and whitespace checks passed. MIT text retained. Content-license documentation complete; source-specific provenance and excluded asset permissions remain separately tracked.
+
+## 2026-12-06 — Expand AI use policy
+- Expanded docs/ai-policy.md with actual development and translation assistance, prototype-value limitations, human content review, validation boundaries, asset provenance, license references, privacy and usage-record requirements. Retained the original policy entry and marked this expansion pending maintainer review.
+- Updated Stages.md; preserved all prior working changes. No gameplay, card design, licensing scope, commit, push or deployment changes.
+- Model: Unavailable. Tokens: Unavailable. Elapsed time: Unavailable.
+- Validation: policy relative links and initial whitespace checks passed; test, lint and build results follow.
+- Final validation: all 261 tests across 23 files, ESLint and TypeScript/Vite production build passed. Policy relative links passed. No unfinished policy implementation; maintainer review remains pending.

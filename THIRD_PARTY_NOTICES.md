@@ -1,6 +1,6 @@
 # Third-party materials: review status
 
-This is an inventory and review record, not a complete redistribution notice bundle. Original implementation code is licensed under [MIT](LICENSE) by the confirmed code rights holder, Yuxuan Wang, within [LICENSE_SCOPE.md](LICENSE_SCOPE.md). Non-code content has no new blanket license and is excluded pending separate clearance. Team acknowledgement is not code ownership or a content license.
+This is an inventory and review record, not a complete redistribution notice bundle. Original implementation code is licensed under [MIT](LICENSE) by the confirmed code rights holder, Yuxuan Wang, within [LICENSE_SCOPE.md](LICENSE_SCOPE.md). Original game educational text identified in [LICENSE_SCOPE.md](LICENSE_SCOPE.md) is licensed under [CC BY 4.0](LICENSE-CONTENT.md). Other non-code content remains excluded pending separate clearance. Third-party excerpts and linked works are not relicensed. Team acknowledgement is not code ownership or a content license.
 
 ## Software dependencies
 

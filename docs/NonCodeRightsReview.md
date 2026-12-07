@@ -1,5 +1,9 @@
 # Non-code rights review
 
+## Educational-text authorization update (2026-12-06)
+
+The maintainer explicitly authorized CC BY 4.0 for original game educational text in English and Simplified Chinese. [LICENSE_SCOPE.md](../LICENSE_SCOPE.md) lists exact fields and document reproductions; [LICENSE-CONTENT.md](../LICENSE-CONTENT.md) provides the notice, official terms and collective attribution. Original implementation remains MIT. This supersedes earlier blanket statements that all educational text lacks a selected license. Historical records and pending provenance evidence remain intact; authorization is not independent proof of individual authorship or third-party permission. Images, third-party excerpts, survey wording and other course/design/document prose remain outside this grant.
+
 The maintainer has confirmed responsibility for software implementation, and reports that other team members contributed ideas, suggestions, design discussions and improvement directions without directly writing code. That statement does not establish ownership or publication permission for every non-code work. Those rights are reviewed separately from the MIT source-code license and public attribution.
 
 ## Reviewed material categories
@@ -29,8 +33,8 @@ The maintainer has confirmed responsibility for software implementation, and rep
 | Approved public credit / license notice | [Pending confirmation; name, nickname or GitHub username allowed] |
 | Approval date and public-consent status | [Pending confirmation] |
 
-Keep private permission evidence outside Git. Public attribution consent and permission to publish/relicense a work are separate approvals. If a material cannot be cleared, obtain permission or remove/replace it with authorized material before publication; history copies require their own review and any cleanup requires explicit authorization. Do not remove or replace assets, change card designs or rewrite history merely to mark this checklist complete.
+Keep private permission evidence outside Git. Public attribution consent and permission to publish/relicense a work are separate approvals. If a material cannot be cleared, obtain permission or remove/replace it with authorized material and review any copies already public; history copies require their own review and any cleanup requires explicit authorization. Do not remove or replace assets, change card designs or rewrite history merely to mark this checklist complete.
 
-## Publication gate
+## Public repository follow-up
 
-Original code is covered by MIT within LICENSE_SCOPE.md. Non-code content has no new blanket license, and unresolved rows remain blockers to publishing the repository as a whole. The owner must separately confirm final Public visibility after security, privacy and rights review. Attribution placeholders do not block unrelated dependency/CI work and do not imply team consent.
+The repository is public. MIT covers original code within the [license scope](../LICENSE_SCOPE.md). Continue to document permissions for each unresolved non-code item and review any material already public.
